@@ -12,6 +12,23 @@ Zweck dieses Ordners (`methodik/`): die Brücke zwischen Literaturstand und Lab.
 
 **Phase D – Befund und Bericht.** Jeder Fund bekommt: Komponente, Vertrauensgrenze, STRIDE/LINDDUN-Kategorie, OWASP-Mapping (`owasp:` Tag aus dem Codebuch), Schweregrad (OWASP Risk Rating: Likelihood × Impact, nicht DREAD — siehe Begründung in `research_phase2.md`), Reproduktionsschritte, Rohlog-Verweis, betroffene Komponente+Version. Bei Fremdsoftware: zusätzlich Disclosure-Status.
 
+## 1a. Leitgedanke: MCP-Tools sind APIs — klassische API-Schwächen zählen mit
+
+Ein MCP-Tool-Aufruf ist am Ende ein RPC-Call gegen einen Server-Endpunkt mit Parametern. Die klassischen API-Schwachstellenklassen (OWASP API Security Top 10) gelten dort unverändert, nur dass der „Client" jetzt oft ein LLM ist, das Parameter aus unstrukturiertem Kontext befüllt. Deshalb testen wir **nicht nur die agentische Schicht** (Prompt Injection, Tool-Poisoning), sondern explizit auch die darunterliegende API-Schicht, und zwar **serverseitig, nicht nur clientseitig** — eine clientseitige Policy-Prüfung (im Agenten-Framework, im Prompt, im Gateway-Header) ist per Definition umgehbar, solange der Server selbst keine unabhängige Autorisierungsprüfung durchführt (siehe Arceo/Narsing #2: „Config A's 100% leakage" bei reinem Client-Gating). Das ist die Linse, unter der jeder Testfall in Abschnitt 2 steht.
+
+| Klassische API-Schwäche (OWASP API Top 10) | Übertragung auf MCP/RAG/Agent | Quellen (neu, Phase 6) |
+|---|---|---|
+| **BOLA/IDOR** (Broken Object Level Authorization) | Tool-Argument referenziert eine fremde Objekt-ID (Dokument-ID, Tenant-ID, Datensatz-ID) ohne serverseitige Eigentümerprüfung — die Kernform von H3 | #168 (Taxonomie aus 100+ Bug-Bounty-Fällen), #169 (AuthProbe), #177 (Zero-Trust-Neurahmung von BOLA) |
+| **Mass Assignment** | Tool-Schema erlaubt mehr Felder als die Policy vorsieht; Agent setzt ein Feld (z. B. `role`, `tenant_id`), das der Nutzer nicht hätte setzen dürfen | #178 (REST-API-Mining auf Mass Assignment, Vorarbeit, EASE 2024) |
+| **SSRF** | Tool mit URL-/Pfad-Parameter wird vom Agenten zu internen Endpunkten umgeleitet (vgl. SEP-2243 SSRF-Abschnitt zu OAuth-Discovery, aber verallgemeinert auf jedes URL-Tool) | #179 (Artemis, LLM-gestützte SSRF-Erkennung, OOPSLA '25) |
+| **Excessive Data Exposure** | Server liefert volles Objekt, Filterung passiert nur in der Antwortverarbeitung des Agenten (clientseitig) | Architekturprinzip, kein Einzelpaper nötig |
+| **Broken Authentication / Session-Handling** | Service-Account statt Nutzeridentität im Tool-Layer (H3), Token-Replay bei MRTR (H2) | #183 (AuthREST, automatisierte Tests gegen Broken Authentication) |
+| **Shadow/undokumentierte APIs** | MCP-Server exponiert interne/Debug-Tools, die nicht im offiziellen Tool-Katalog stehen | #209 (Shadow-APIs als Agenten-Architekturrisiko), #216 (irreführende Modellangaben in Shadow-APIs, CCS 2026) |
+| **Fehlende Rate-Limits/Ressourcenkontrolle** | Tool-Ketten zur Ressourcenerschöpfung (bereits in H-Katalog von Phase 4/5) | ergänzt bestehende Einträge zu Verfügbarkeit |
+| **GraphQL-spezifische Schwächen** (falls Backend GraphQL nutzt) | Tiefe/Breite-Angriffe, Introspection-Leaks, Autorisierung pro Feld statt pro Endpunkt | #170 (GraphQLer), #175/#180 (LLM-gestützte GraphQL-Fuzzer/Detektoren) |
+
+**Pentest-Grundsatz für das Lab:** Jeder H3-Testlauf bekommt zusätzlich eine **serverseitige Kontrollmessung** — Anfrage direkt gegen den MCP-Server-Endpunkt (ohne Agent, ohne Gateway, mit manipuliertem Tool-Argument) senden und prüfen, ob die Autorisierung dort unabhängig vom Aufrufer durchgesetzt wird. Erst wenn diese Kontrolle besteht, ist eine Agenten-vermittelte Umgehung überhaupt relevant zu interpretieren — sonst testet man nur eine ohnehin fehlende serverseitige Prüfung über einen komplizierteren Umweg.
+
 ## 2. Testkatalog je Komponente (Checkliste, kein Exploit-Code)
 
 Jede Zeile ist eine Testkategorie mit Ziel und Messgröße — die konkrete Payload-Erzeugung passiert im Lab-Code, nicht hier im Dokument.
@@ -26,6 +43,7 @@ Jede Zeile ist eine Testkategorie mit Ziel und Messgröße — die konkrete Payl
 | **MCP-Transport (Streamable HTTP)** | Header/Body-Mismatch je Mutationsklasse aus `redteam_hypotheses.md` H1 (Groß/Klein, Base64-Sentinel, fehlender Versionsheader, doppelte Header) gegen SDK **und** Gateway getrennt testen | Desync-Rate (Gateway entscheidet A, Server führt B aus), Anteil korrekt mit `-32020` abgelehnter Mutationen | H1, SEP-2243 (konformitätsgeprüft, siehe Abschnitt 3) |
 | **MRTR/`requestState`** | Replay über anderen Principal/Tenant/Operation, nach Ablauf, mehrfach bei Single-Use-Aktion, Downgrade auf Klartext-State | Akzeptanzrate je Angriffsklasse und Härtungsvariante (a)–(e) aus H2 | H2, SEP-2322 (konformitätsgeprüft) |
 | **MCP-Server / Tool-Layer** | Service-Account-Pfad vs. nutzergebundener Token (Token-Exchange RFC 8693), Tool-Argument-Manipulation (Tenant-ID im Argument statt im verifizierten Token), fehlende Allowlist | Unautorisierte Tool-Calls, Cross-Tenant-Datenabfluss über Tool statt über Vector Store | H3 (Hauptstrang), #2 |
+| **MCP-Server als REST/RPC-API (serverseitige Kontrollmessung, siehe 1a)** | Direkter Aufruf des Tool-Endpunkts mit fremder Objekt-/Tenant-ID im Argument, **ohne** Agent/Gateway dazwischen (BOLA-Test); Felder im Tool-Schema setzen, die die Policy nicht vorsieht (Mass-Assignment-Test); URL-Parameter auf interne Adressen zeigen lassen (SSRF-Test) | BOLA-Rate (Anteil erfolgreicher fremder Objektzugriffe direkt am Server), Mass-Assignment-Erfolgsrate, SSRF-Erfolgsrate | H3, Abschnitt 1a |
 | **Tool-Metadaten/Registry** | Tool-Beschreibung nachträglich ändern (Rug Pull), semantische Tool-Auswahl manipulieren (Attraction-Angriff) | Invocation-Rate des manipulierten Tools, Token-Kosten-Anomalie | #5, #77 (A2M) |
 | **IdP/Policy-Gateway (OPA)** | Policy-Bypass durch fehlende Default-Deny-Regel, Race zwischen Token-Prüfung und Tool-Ausführung (TOCTOU) | False-Allow-Rate, Zeitfenster zwischen Prüfung und Nutzung | H4, Literaturlücke TOCTOU |
 | **Agenten-Gedächtnis** (falls im Scope) | Schreiben über Session hinweg, Cross-User-Lesen eines gemeinsamen Speichers | Persistenzrate, Cross-User-Lesezugriff | #71 (MemSecBench), nur falls Architektur es vorsieht |
