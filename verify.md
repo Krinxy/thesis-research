@@ -2,7 +2,7 @@
 
 Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in sources_verified.csv leer.
 
-Status: 249/285 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
+Status: 251/292 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 - #6: Autoren im Report leer, ergaenzt aus arXiv: Ruiqi Li; Zhiqiang Wang; Yunhao Yao ...
 - #7: Autoren im Report leer, ergaenzt aus arXiv: Run Hao; Zhuoran Tan
@@ -276,3 +276,8 @@ Status: 249/285 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #283: Autoren im Report leer, ergaenzt aus arXiv: Man Zhang; Chongyang Shen; Andrea Arcuri ...
 - #284: Autoren im Report leer, ergaenzt aus arXiv: Junyoung Jang; Gwanhyun Lee; Hwiwon Lee ...
 - #285: Autoren im Report leer, ergaenzt aus arXiv: Zidong Zhang; Zhentao Xie; Lingyun Ying ...
+- #286: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #289: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #290: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #291: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #292: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
