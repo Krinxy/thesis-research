@@ -39,7 +39,7 @@ def main():
             "item_type": item_type,
             "target_collection": "01_Inbox",
             "planned_corpus_collections": ";".join(planned),
-            "title": r["v_title"] if r["v_status"] == "ok" else r["title"],
+            "title": r["v_title"] if (r["v_status"] == "ok" or not r["title"]) else r["title"],
             "authors": r["v_authors"] if use_v else r["authors"],
             "year": r["v_year"] if use_v else (r["year"] if r["year"].isdigit() else ""),
             "doi": r["v_doi"] or r["doi"],
