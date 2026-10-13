@@ -29,3 +29,8 @@ Blog/Spec/OWASP -> webpage (URL + accessDate + Wayback-Link im Feld Extra)
 - Alle 47 Quellen starten in 01_Inbox mit scr:unsicher (Screening ist noch nicht passiert).
 - OWASP-Mapping der Gap-Matrix wird manuell vom Autor vergeben, nicht abgeleitet.
 - Stand der Quelle: report_phase1.md, 07.10.2026.
+
+## Zotero-Zugang (lokale API)
+- Zotero 10 laeuft lokal, API unter http://localhost:23119/api/users/0. Lesen ohne Key; Schreiben braucht einen Key aus POST /api/local/authorize (Body {"appName": "...", "remember": true}, Header Zotero-Server-ID aus einer API-Antwort).
+- Der Key kommt aus ZOTERO_LOCAL_KEY oder der Datei in ZOTERO_LOCAL_KEY_FILE und liegt NIE im Repo.
+- tools/zotero_push.py: Dry-Run ist Standard, --apply schreibt, --ids waehlt Bereich; prueft Duplikate (DOI, arXiv-ID, Titel). Stand 13.10.2026: alle 66 Quellen in 01_Inbox mit scr:unsicher.
