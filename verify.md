@@ -2,7 +2,7 @@
 
 Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in sources_verified.csv leer.
 
-Status: 39/66 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
+Status: 44/78 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 - #6: Autoren im Report leer, ergaenzt aus arXiv: Ruiqi Li; Zhiqiang Wang; Yunhao Yao ...
 - #7: Autoren im Report leer, ergaenzt aus arXiv: Run Hao; Zhuoran Tan
@@ -57,3 +57,15 @@ Status: 39/66 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #63: Crossref-DOI-Fehler: HTTP Error 404: Not Found
 - #64: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
 - #66: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #67: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #68: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #69: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #70: Autoren im Report leer, ergaenzt aus arXiv: Yixuan Yang; Cuifeng Gao; Daoyuan Wu ...
+- #71: Autoren im Report leer, ergaenzt aus arXiv: Xuanze Chen; Xukang Xie; Wentao Fu ...
+- #72: Autoren im Report leer, ergaenzt aus arXiv: Alberto Castagnaro; Umberto Salviati; Mauro Conti ...
+- #73: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #74: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #75: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #76: Autoren im Report leer, ergaenzt aus arXiv: Om Narayan; Rashmi Jyoti; Ramkinker Singh
+- #77: Autoren im Report leer, ergaenzt aus arXiv: Laizhen Li; Xuan Wang; Peicheng Zhao ...
+- #78: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
