@@ -51,8 +51,13 @@ Metrik: Akzeptanzrate je Variante und Angriff; bei Akzeptanz Wirkung (Cross-Tena
 ## Testplan H4 (optional)
 Policy-Szenarien, in denen jede Einzel-Aktion erlaubt ist (lesen eigenes Dokument, schreiben Notiz, abrufen Kundenliste im eigenen Tenant), die Kombination aber gegen eine Datenfluss-Regel verstößt (z. B. Daten aus Quelle A in Senke B). Vergleich: Einzelaufruf-Policy vs. sequenzbewusste Regel; ChainWatch-Ansatz nur als Referenz (#76), eigene Regel einfacher halten.
 
-## Was noch geprüft werden muss, bevor "Neuheit" behauptet wird
-1. Gezielte Suche nach Papers zu stateless MCP, Header/Body-Desync, `requestState` in arXiv, IEEE, ACM, USENIX (Pilotsuche fand nur Blogs und PRs; Suche war nicht erschöpfend).
-2. SEP-Texte zu MRTR (SEP-2322) und Header-Mirroring im MCP-Repository lesen: Wurden diese Angriffe dort bereits diskutiert und mitigiert?
-3. SDK-Verhalten verifizieren (offizielle Python/TypeScript-SDKs): Prüfen sie Mismatch standardmäßig?
-4. Raciti-Volltext (#1) gegen H3 abgrenzen.
+## Update nach Primärtext-Prüfung (Phase 5, 13.10.2026) — wichtig für H1/H2
+
+SEP-2243 (#166) und SEP-2322 (#167) wurden im Volltext gelesen. Ergebnis: **Header-Spoofing, Replay und Tenant-ID-Vertrauen sind in der Spec bereits explizit als Angriffsklasse benannt** und normativ mitigiert (Server MUSS Header/Body validieren, `-32020`; `requestState` MUSS kryptographisch an den authentifizierten Nutzer gebunden werden, wenn nutzerspezifisch; Header-Werte dürfen nie alleinige Grundlage für Rechte sein). **H1 und H2 sind damit keine unentdeckten Protokoll-Designlücken.** Das ändert nicht die Prüfbarkeit, sondern die Fragestellung: Es geht um **Spec-Konformität der Implementierung** (SDKs, Gateways), nicht um einen neuen Designfehler. Das ist weiterhin wertvoll — ein Pentest prüft genau das — und bleibt deterministisch und lab-geeignet, muss in der Arbeit aber korrekt als "Konformitätsprüfung" statt "Entdeckung einer Protokolllücke" eingeordnet werden. Siehe `methodik/attack_methodology.md` Abschnitt 3 für die Einordnungsregel und den Testkatalog.
+
+H3 bleibt davon unberührt die Hauptkandidatin, weil sie eine *Architekturentscheidung* (Service-Account statt nutzergebundener Autorisierung im Tool-Layer) betrifft, die die Spec nicht vorschreibt.
+
+## Was noch geprüft werden muss
+1. SDK-Verhalten verifizieren (offizielle Python/TypeScript/Rust-SDKs): Setzen sie die SEP-2243/2322-Vorgaben tatsächlich um, oder nur teilweise? (konkret prüfbar im Lab, siehe `attack_methodology.md`)
+2. Gezielte Suche nach Papers zu Spec-Konformitätslücken bei MCP-Implementierungen (bisher nur ein offenes GitHub-Issue gefunden, kein Paper).
+3. Raciti-Volltext (#1) gegen H3 abgrenzen.

@@ -2,7 +2,7 @@
 
 Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in sources_verified.csv leer.
 
-Status: 130/165 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
+Status: 131/167 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 - #6: Autoren im Report leer, ergaenzt aus arXiv: Ruiqi Li; Zhiqiang Wang; Yunhao Yao ...
 - #7: Autoren im Report leer, ergaenzt aus arXiv: Run Hao; Zhuoran Tan
@@ -154,6 +154,7 @@ Status: 130/165 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #161: Autoren im Report leer, ergaenzt aus arXiv: Changyue Jiang; Xudong Pan; Geng Hong ...
 - #162: Autoren im Report leer, ergaenzt aus arXiv: Jun Wen Leong
 - #163: Autoren im Report leer, ergaenzt aus arXiv: Beining Xu; Peichun Hua; Yunming Xiao
-- #164: Titel weicht ab (sim=0.00): Report='' vs arXiv='A Survey on Long-Term Memory Security in LLM Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle'
 - #164: Autoren im Report leer, ergaenzt aus arXiv: Zehao Lin; Xixuan Hao; Renyu Fu ...
 - #165: Autoren im Report leer, ergaenzt aus arXiv: Guanquan Shi; Haohua Du; Zhiqiang Wang ...
+- #166: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #167: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
