@@ -3,6 +3,8 @@ import difflib
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,8 +17,15 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as ex:
+            retryable = not isinstance(ex, urllib.error.HTTPError) or ex.code in (429, 500, 502, 503, 504)
+            if not retryable or attempt == 4:
+                raise
+            time.sleep(10 * (attempt + 1))
 
 
 def norm(t):

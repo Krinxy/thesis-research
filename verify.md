@@ -2,7 +2,7 @@
 
 Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in sources_verified.csv leer.
 
-Status: 27/47 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
+Status: 39/66 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 - #6: Autoren im Report leer, ergaenzt aus arXiv: Ruiqi Li; Zhiqiang Wang; Yunhao Yao ...
 - #7: Autoren im Report leer, ergaenzt aus arXiv: Run Hao; Zhuoran Tan
@@ -50,3 +50,10 @@ Status: 27/47 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #46: Autoren im Report leer, ergaenzt aus arXiv: Fariha Tanjim Shifat; Hariswar Baburaj; Ce Zhou ...
 - #47: Kein Crossref-Treffer mit Titelaehnlichkeit >= 0.9
 - #47: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #48: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #49: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #50: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #62: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #63: Crossref-DOI-Fehler: HTTP Error 404: Not Found
+- #64: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
+- #66: Keine Metadaten-Quelle (kein arXiv/DOI); Autoren, Jahr, Venue per Hand pruefen
