@@ -91,6 +91,26 @@ Rohlog:             Pfad
 Disclosure:         n/a (eigener Lab-Code) | eingeleitet an <Hersteller> am <Datum>
 ```
 
+## 6a. Unterliegende Ebene: OS/Netzwerk/Supply-Chain unter dem Agenten (Phase 7)
+
+Die Komponenten in Abschnitt 2 setzen auf einem Betriebssystem, einem Netzwerkpfad und einer Lieferkette auf, die selbst Angriffsfläche sind — besonders relevant, weil das Lab produktionsnah (H100, On-Prem-Blueprint) aufgebaut wird. Diese Ebene testen wir nicht, um ein bestimmtes kommerzielles Sicherheitsprodukt zu umgehen, sondern um zu verstehen, **welche Kontrolle ein Angreifer mit MCP-Server-Codeausführung bereits hätte** — das ist der realistische Endpunkt einer erfolgreichen H3-Kette.
+
+| Thema | Bezug zum Lab | Quellen (Phase 7) |
+|---|---|---|
+| EDR-/Endpoint-Evasion (akademisch) | Wenn ein MCP-Server-Prozess kompromittiert ist: welche Erkennungslücken sind in der Literatur dokumentiert? Nur zum Verständnis der Verteidigungsgrenze, nicht zum Nachbau gegen ein benanntes Produkt | #219–222 (HookChain, Mutate-to-Bypass Multi-Agent, API-Import-Injection, RL-Hardening) |
+| WAF-/IDS-Bypass (adversarial) | Gateway/Policy-Layer ist faktisch eine WAF vor dem MCP-Server — dieselbe Forschung zu adversarialen Payloads gilt | #228–233 (WAFBOOSTER, GenXSS, RAT, AdvSQLi, WAPP, ModSec-AdvLearn), #243–248 (NIDS-Evasion) |
+| Zero-Trust-Grenzen | Zero-Trust wird oft als Lösung genannt, ist aber in der Literatur selbst mit dokumentierten Lücken (SLR, Praxis-Readiness) — wichtig für die Architekturbegründung, nicht als Marketingbegriff übernehmen | #234–237 |
+| TLS/mTLS zwischen Diensten | Egress-Kontrolle MCP-Server → Backend, Service-Mesh-mTLS-Overhead/-Fehlkonfiguration | #238–241 |
+| Side-/Covert-Channels in geteilter Hardware | Relevant für Multi-Tenant-Serving auf derselben H100 (Cache/Memory-Timing zwischen Tenant-Workloads) | #244–247 (Cache/RowHammer/PIM), #250–254 (Covert Channels) |
+| Zero-Day-Forschung (Methodik, nicht Produktion) | Wie Zero-Days in der Literatur systematisch analysiert/vorhergesagt werden — als methodisches Vorbild für unsere eigene Lücken-Klassifikation, nicht um selbst Zero-Days gegen Drittsoftware zu entwickeln | #255–257 |
+| Firmware-/Software-Supply-Chain | Lieferketten-Risiko der Lab-Komponenten selbst (Docker-Images, npm/PyPI-Abhängigkeiten) | #258–265 |
+| Container-/TEE-/OS-Isolation | Trägt direkt zur Frage bei, ob Tenant-Isolation auf OS-Ebene (nicht nur Anwendungsebene) hält | #266–270 |
+| Credential Stuffing | Try-and-Error gegen den Auth-Endpunkt des Gateways/IdP | #271–273 |
+| Agentenbasierte Kernel-Exploit-Generierung | Grenzlinie Agentic-AI/OS-Security — nur als Einordnung, nicht als Vorlage | #284 |
+| OAuth-Missbrauch in der Praxis | empirischer Beleg für Auth-Fehlkonfiguration, Bezug zu H2/H3 | #285 |
+
+**Bewusste Abgrenzung:** Wir katalogisieren hier publizierte, akademische Forschung zu diesen Themen für die Literaturbasis und die Bedrohungsmodellierung. Wir bauen keine Bypass-Tools gegen ein konkret benanntes kommerzielles Sicherheitsprodukt und entwickeln keine neuen Zero-Days gegen Drittsoftware — das würde die Einsatzregeln aus `design/redteam_hypotheses.md` verletzen (nur eigenes Lab, Coordinated Disclosure, keine funktionsfähigen Exploits gegen reale Produkte in der Arbeit). Was im Lab tatsächlich gebaut wird, bleibt: Testfälle gegen die eigene MCP/RAG-Architektur, nicht gegen fremde Endpoint-Security-Suiten.
+
 ## 7. Nächste konkrete Schritte im Lab
 1. Phase A (Mapping) für die reale Lab-Konfiguration ausfüllen, sobald Keycloak/pgvector/OPA/MCP-SDK-Versionen feststehen.
 2. H1 und H2 zuerst (deterministisch, kein GPU-Bedarf) — Ergebnis bestimmt, ob H3 auf dem offiziellen SDK oder einem gehärteten Fork aufbaut.
