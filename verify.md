@@ -337,3 +337,10 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - Relevanz-Einordnung (Stufe 3-7) in notes ist meine Lesart, nicht aus den Papern verifiziert. Keine owasp:-Tags vergeben (manuell vom Autor).
 - tools/zotero_push.py: Itemtyp book (DOI, publisher) ergaenzt.
 - Nicht aufgenommen (Randtreffer): ThreatGPT, AAGATE, A2A-Paper, Robotik-Threat-Modeling; bei Bedarf nachziehen.
+
+## PASTA-Runde 2 (22.10.2026)
+- #360-379: 12 arXiv (API) + 8 Crossref (DOI), Dry-Run 0 Duplikate, gepusht in 01_Inbox mit scr:unsicher.
+- Crossref-Items peer:yes nur aus Crossref-Typ (journal-article/proceedings-article); Review-Verfahren nicht einzeln geprueft. Titel/Autoren aus Crossref.
+- #368 (Cisco-Report) ist Vendor-Report auf arXiv; src ggf. auf grey umstellen. #361 (CNTMF) ist nicht LLM-bezogen, nur PASTA-Beispiel.
+- Crossref nicht aufgenommen: Naik (TechRxiv-Vergleich STRIDE/DREAD/VAST/PASTA/OCTAVE, Preprint ausserhalb arXiv), Thakur (IoT), Davis (Wasser), SSRN-Treffer; bei Bedarf nachziehen.
+- Mapping auf PASTA-Stufen in notes = meine Lesart.
