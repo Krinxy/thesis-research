@@ -344,3 +344,7 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #368 (Cisco-Report) ist Vendor-Report auf arXiv; src ggf. auf grey umstellen. #361 (CNTMF) ist nicht LLM-bezogen, nur PASTA-Beispiel.
 - Crossref nicht aufgenommen: Naik (TechRxiv-Vergleich STRIDE/DREAD/VAST/PASTA/OCTAVE, Preprint ausserhalb arXiv), Thakur (IoT), Davis (Wasser), SSRN-Treffer; bei Bedarf nachziehen.
 - Mapping auf PASTA-Stufen in notes = meine Lesart.
+
+## Vollstaendiger Push (22.10.2026)
+- Alle 376 Zeilen aus dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
+- Darunter 31 "unverifiziert" und 10 "titel-abweichung": in Zotero, aber Metadaten dort nicht belegt; vor Nutzung im Text manuell pruefen (siehe jeweilige Eintraege oben).
