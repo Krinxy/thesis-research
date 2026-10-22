@@ -360,3 +360,9 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #394 (IJISRT): Venue niedrige Reputation, kritisch lesen. peer:yes bei allen Crossref-Items nur aus Crossref-Typ.
 - Nicht aufgenommen: ~250 OpenAlex-Treffer (IoT, Fahrzeuge, Energie, Zenodo-Records zu PASTA fuer Forschungsrepositories); bei Bedarf nachziehen.
 - Semantic Scholar: HTTP 429 (Rate-Limit) in allen Versuchen, nicht ausgewertet.
+
+## PASTA-Runde 5, Snowballing (22.10.2026)
+- Methode: OpenAlex-Referenzlisten von 8 Seeds (Thremolia, Konev-Survey, Nweke-Review, 2506.23260 u. a.; bei 4 Seeds lieferte OpenAlex keine Referenzen) plus 60 Werke, die das PASTA-Buch ab 2024-06 zitieren. Daraus 14 handverlesen, Metadaten per Crossref.
+- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
+- Uebersprungen, weil Itemtyp bookSection im Push-Skript fehlt: 10.1007/978-3-031-92833-8_14 (Automation vs. Mensch im Threat Modeling) und 10.1007/978-3-032-05188-2_15 (Threat-Extraktion mit LLM-Agenten). Auf Wunsch Skript erweitern.
+- PASTA-Bezug aus Zitationsbeziehung, nicht aus Volltext geprueft.
