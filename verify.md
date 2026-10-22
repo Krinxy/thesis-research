@@ -348,3 +348,8 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 ## Vollstaendiger Push (22.10.2026)
 - Alle 376 Zeilen aus dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
 - Darunter 31 "unverifiziert" und 10 "titel-abweichung": in Zotero, aber Metadaten dort nicht belegt; vor Nutzung im Text manuell pruefen (siehe jeweilige Eintraege oben).
+
+## PASTA-Runde 3 (22.10.2026)
+- #380-388: 9 arXiv-Quellen (API-geprueft), 0 Duplikate, in 01_Inbox mit scr:unsicher.
+- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/pasta_threat_modeling.md.
+- Semantic-Scholar-Abfrage lieferte in diesem Lauf kein Ergebnis (Timeout); nicht ausgewertet.

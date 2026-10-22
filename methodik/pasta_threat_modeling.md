@@ -54,6 +54,6 @@ Was das Repo laut README und `AGENTS.md` ist (nur diese beiden Dateien gelesen):
 
 - [ ] Dry-Run-CSV für die 4 arXiv-Paper, nach Freigabe pushen.
 - [ ] Crossref/Verlag für UcedaVélez & Morana 2015.
-- [ ] Volltext 2508.10043 prüfen (PASTA-Kritik).
+- [x] Volltext 2508.10043 geprüft (22.10.2026, arXiv-PDF): Das Paper wendet MAESTRO an (7 Layer). PASTA kritisiert es nur im Related Work und in der Einleitung: PASTA sei prozessorientiert, aber mit festen Systemgrenzen, setze vorab feste Angreiferziele und feste Datenflüsse voraus und passe daher schlecht zu lernenden, adaptiven Agenten. Es stützt sich dabei auf eine zitierte Quelle ([11], Juuso) und liefert keine eigene Messung. Beleg also schwach, aber als Gegenposition für Stufe 3/4 zitierbar.
 - [ ] Systematische Suche "PASTA + LLM/agentic/MCP/RAG".
 - [ ] fly-brain: `docs/guide/what-the-wiring-gives.md`, `docs/guide/sources.md`, `LAWS.bend` lesen, sobald der Autor den Blickwinkel nennt.
