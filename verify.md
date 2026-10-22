@@ -353,3 +353,10 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #380-388: 9 arXiv-Quellen (API-geprueft), 0 Duplikate, in 01_Inbox mit scr:unsicher.
 - #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/pasta_threat_modeling.md.
 - Semantic-Scholar-Abfrage lieferte in diesem Lauf kein Ergebnis (Timeout); nicht ausgewertet.
+
+## PASTA-Runde 4 (22.10.2026)
+- #389-406: 13 Crossref-DOIs (Metadaten per Crossref) + 5 arXiv (API). Fund ueber OpenAlex-Suche (6 Suchstrings zu PASTA/risk-centric, 2 Seiten je String, 269 Treffer ohne Duplikat, daraus 18 handverlesen). 0 Duplikate, gepusht in 01_Inbox, scr:unsicher.
+- PASTA-Bezug dieser Items nur aus dem Suchtreffer abgeleitet, Volltext nicht geprueft. Items mit klarem PASTA im Titel: #393, #394.
+- #394 (IJISRT): Venue niedrige Reputation, kritisch lesen. peer:yes bei allen Crossref-Items nur aus Crossref-Typ.
+- Nicht aufgenommen: ~250 OpenAlex-Treffer (IoT, Fahrzeuge, Energie, Zenodo-Records zu PASTA fuer Forschungsrepositories); bei Bedarf nachziehen.
+- Semantic Scholar: HTTP 429 (Rate-Limit) in allen Versuchen, nicht ausgewertet.
