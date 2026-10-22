@@ -329,3 +329,11 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #338: Autoren im Report leer, ergaenzt aus arXiv: Merlin Stein
 - #339: Autoren im Report leer, ergaenzt aus arXiv: Xuanqi Gao; Siyi Xie; Juan Zhai ...
 - #340: Autoren im Report leer, ergaenzt aus arXiv: Javier Noé Ramos Silva; Peter J. Burke
+
+## PASTA-Quellenrunde (22.10.2026)
+- #341-359 (ohne #342, #349, #353, bereits in Zotero): Metadaten per arXiv-API bzw. Crossref (Buch #359). Noch nicht gepusht.
+- #359 (PASTA-Buch): Crossref schreibt Ucedavélez, die Notiz bisher UcedaVélez; Volltext und Peer-Review-Status nicht geprueft (peer:no als Vorsicht).
+- #344: Abstract nennt MAESTRO (7 Layer), nicht PASTA-Stufen; "STRIDE/PASTA statisch" nur aus Suchtreffer, Volltext offen.
+- Relevanz-Einordnung (Stufe 3-7) in notes ist meine Lesart, nicht aus den Papern verifiziert. Keine owasp:-Tags vergeben (manuell vom Autor).
+- tools/zotero_push.py: Itemtyp book (DOI, publisher) ergaenzt.
+- Nicht aufgenommen (Randtreffer): ThreatGPT, AAGATE, A2A-Paper, Robotik-Threat-Modeling; bei Bedarf nachziehen.

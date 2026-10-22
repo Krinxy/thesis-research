@@ -92,13 +92,15 @@ def build_item(r, collection_key):
         item["date"] = r["year"]
     if r["url"]:
         item["url"] = r["url"]
-    if r["doi"] and t in ("conferencePaper", "journalArticle", "preprint"):
+    if r["doi"] and t in ("conferencePaper", "journalArticle", "preprint", "book"):
         item["DOI"] = r["doi"]
     if t == "preprint" and r["arxiv"]:
         item["repository"] = "arXiv"
         item["archiveID"] = "arXiv:" + r["arxiv"]
     if t in ("conferencePaper", "journalArticle") and r["venue"]:
         item["proceedingsTitle" if t == "conferencePaper" else "publicationTitle"] = r["venue"]
+    if t == "book" and r["venue"]:
+        item["publisher"] = r["venue"]
     if t == "webpage":
         item["accessDate"] = "2026-10-13"
     extra = [f"report_id: {r['id']}", f"verify: {r['verify_status']}"]
