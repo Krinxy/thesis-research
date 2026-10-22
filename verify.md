@@ -366,3 +366,8 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
 - Uebersprungen, weil Itemtyp bookSection im Push-Skript fehlt: 10.1007/978-3-031-92833-8_14 (Automation vs. Mensch im Threat Modeling) und 10.1007/978-3-032-05188-2_15 (Threat-Extraktion mit LLM-Agenten). Auf Wunsch Skript erweitern.
 - PASTA-Bezug aus Zitationsbeziehung, nicht aus Volltext geprueft.
+
+## PASTA-Runde 6, Suche entlang der 7 Stufen (22.10.2026)
+- 25 arXiv-Suchstrings, je 3-4 pro Stufe (Folie), jeweils mit LLM/Agent/MCP/RAG-Kontext; Zeitfenster ab 2024-09. #419-440 (22 Quellen) per arXiv-API geprueft, gepusht in 01_Inbox, scr:unsicher.
+- Die Stufen-Zuordnung in notes (Stufe 1-7) ist meine Lesart aus Titel/Abstract-Treffer, nicht aus dem Volltext. Stufe 1 und 2 sind duenn belegt (Compliance/Scope-Literatur fuer Agenten kaum vorhanden), Stufe 5 (Vulnerability/CVSS) ebenfalls: nur 2 passende Treffer.
+- Nicht aufgenommen: Randtreffer ohne Security-/Threat-Bezug (Finanz-, Medizin-, Fahrzeug-Agenten), Code-Vulnerability-Detection-Paper.
