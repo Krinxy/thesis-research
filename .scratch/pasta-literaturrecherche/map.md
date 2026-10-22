@@ -10,3 +10,6 @@ Stand: 22.10.2026. Ziel: Literatur zum PASTA-Prinzip (7 Stufen, `methodik/pasta_
 ## Fog
 - Reicht Grey Literature (OWASP, ENISA, BSI, NIST) fuer Stufe 1/2?
 - Wie viele der 116 haben PASTA wirklich im Volltext?
+
+## Hilfsmaterial
+- `vendor/` enthaelt Agent-Skills (Recherche, Tickets, Triage, Reverse Engineering), siehe `vendor/README.md`.
