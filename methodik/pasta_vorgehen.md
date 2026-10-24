@@ -57,3 +57,43 @@ Verbindung zum Muster aus `design/consistent_attack_pattern.md`: Verteidigungen 
 - Soll Anthropic (Claude, MCP-Spezifikation, Connectors) als **konkretes** P3 dienen oder nur als Beispiel für "Anbieter-Ökosystem"? Konkret braucht belegte Primärquellen und Stand-Datum, weil Produkte sich schnell ändern.
 - Wo sitzt STRIDE endgültig (Stufe 3, 4 oder 6)? Vorschlag: Stufe 4, mit Begründung, dass die Folie es dort führt.
 - Risikoskala: OWASP Risk Rating (steht bereits in `attack_methodology.md`) oder CVSS/CWSS aus Stufe 5?
+
+## 6. Stufen 1 und 2 je Profil, Entwurf Session 1 (24.10.2026)
+
+Belege für P2/P3 stehen in `methodik/quellen_p2_p3.md` (Quellen-ID in Klammern). Mittel-Konfidenz-Aussagen dort sind vor wörtlichem Zitat am Original zu prüfen. P1-Zeilen sind Annahmen aus `design/architecture_sketch.md`, nicht extern belegt.
+
+### Stufe 1: Objectives (Schutzgüter und Compliance)
+
+| | P1 On-Prem | P2 gehostete API | P3 Anbieter-Ökosystem |
+|---|---|---|---|
+| Schutzgüter | Vertraulichkeit Mandantendaten, Integrität der Tool-Aktionen, Modellherkunft | wie P1, zusätzlich: was im Kontext die Organisation verlässt | Vertraulichkeit über Connector-Grenzen, Integrität der vom Agenten ausgelösten Aktionen |
+| Rechtsgrundlage | eigene Verantwortung (DSGVO) | DPA mit EU-SCC Teil der Commercial Terms (Q11, Q12) | wie P2, zusätzlich Bedingungen der Drittdienste hinter den Connectors (Q10) |
+| Datenresidenz | frei wählbar | `inference_geo` nur `us`/`global`, Workspace-Geo nur `us`; EU-Region in der Doku nicht aufgeführt (Q7) | wie P2, Drittdienste ggf. außerhalb der USA (Q10) |
+| Retention | eigene Policy | 30 Tage Standard, ZDR pro Organisation nach Vereinbarung (Q4, Q6) | Admin-Policy in der Organisation (Q6) |
+
+Folgerung (Hypothese): Wer EU-Residenz fordert, kann P2/P3 nach aktueller Doku nicht belegt erfüllen; das ist ein Stufe-1-Befund und kein Lab-Thema.
+
+### Stufe 2: Technical Scope (wer kontrolliert was)
+
+| Komponente | P1 | P2 | P3 |
+|---|---|---|---|
+| Modell | selbst | Anbieter | Anbieter |
+| Orchestrator | selbst | selbst | Anbieter-Client |
+| MCP-Server | selbst, lokal (STDIO möglich) | remote, öffentlich per HTTP erreichbar; der MCP-Connector der API ist beta und nicht ZDR-geeignet (Q6, Q8) | Custom Connector, Aufruf aus Anthropics Cloud, nicht vom Gerät, "not verified by Anthropic" (Q9, Q10) |
+| Token / Credential | eigener IdP | OAuth-Token geht als `authorization_token` an die API (Q8) | Shared-Key-Connector gibt allen Nutzern dieselben Rechte (Q9, Q10) |
+| Tool-Liste | selbst fixiert | Pinning per Beta-Header möglich (Q8) | Server-Entwickler können Tool-Verhalten ohne Ankündigung ändern (Q9) |
+| Admin-Kontrolle | volle | Workspace-Geo-Vorgaben (Q7) | je Tool "Always allow"/"Needs approval"/"Blocked" (Q10) |
+
+### Neue Trust Boundaries (Vorschlag)
+
+- **TB7 Modellbeschaffung** (P1, aus RAGLeak).
+- **TB8 Anbieter/Egress**: Kontext, Tool-Definitionen, Tool-Ergebnisse und OAuth-Token verlassen das Netz (P2), bzw. laufen über Anthropics Cloud zum Connector (P3).
+
+### MCP-Spezifikation als Gegenmaßnahmenbasis (Stufe 7, P3)
+
+Autorisierung ist in MCP optional; `resource`-Parameter, Audience-Prüfung und PKCE sind vorgeschrieben, Token Passthrough verboten, Confused Deputy wird per Consent je Client adressiert (Q1 bis Q3, Q14; Teile nur im Draft). Ob die Anbieter-Clients das umsetzen, ist nicht geprüft.
+
+### Offene Punkte aus diesem Abschnitt
+- Draft-Seiten der MCP-Spezifikation durch datierte Version ersetzen.
+- Nicht abgerufen: Subprozessor-Liste, Trust Center, Bedrock/Vertex, Claude Code/Desktop.
+- Stufen 3 bis 7 je Profil weiterhin offen.

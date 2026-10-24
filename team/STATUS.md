@@ -14,3 +14,16 @@
 - 43 arXiv-verifizierte Kandidaten: `paper_ratings.xlsx`, `dryrun_ragleak.csv` (nicht gepusht).
 - PASTA-Vorgehen mit drei Profilen: `methodik/pasta_vorgehen.md`.
 - Offen: Primärquellen P2/P3, systematische Suche "PASTA + LLM/Agent/MCP/RAG", Stufen 1/2/7 je Profil füllen.
+
+### 2026-10-24 (Session 1, Team: Quellen-P2/P3, Paper-Scout, Doku)
+- Quellen-P2/P3: `methodik/quellen_p2_p3.md`, 14 Quellen, ca. 50 Aussagen mit URL und Abrufdatum. Kernbefunde: MCP-Connector der Messages API nicht ZDR-geeignet (30 Tage Retention); Custom Connectors laufen aus Anthropics Cloud; `inference_geo` nur `us`/`global`, keine EU-Region in der Doku; DPA mit EU-SCC Teil der Commercial Terms.
+- Paper-Scout: 25 neue arXiv-Kandidaten, jetzt 68 Zeilen in `paper_ratings.xlsx` und `dryrun_ragleak.csv` (nicht gepusht; CSV-IDs 341 bis 408 neu vergeben, Backups in `cache/`). Suchprotokoll: `methodik/suchlog_pasta_llm.md` (33 Suchstrings). Negativbefund: keine arXiv-Arbeit wendet PASTA auf LLM-Agenten, MCP oder RAG an (nur Titel/Abstract-Suche).
+- Doku: `methodik/pasta_vorgehen.md` Abschnitt 6 (Stufen 1 und 2 je Profil, TB7/TB8).
+- Offen:
+  - MCP-Spezifikation: Draft-Seiten durch datierte Version ersetzen.
+  - Mittel-Konfidenz-Aussagen (Retention, Training, DPA, Hilfeseiten) am Original prüfen.
+  - Nicht abgerufen: Subprozessor-Liste, Trust Center, Bedrock/Vertex, Claude Code/Desktop.
+  - "Erstmals"-Anspruch nur als "nach arXiv-Abstract-Suche, Stand 24.10.2026"; Google Scholar, Semantic Scholar, IEEE, ACM, Springer offen.
+  - Venue/DOI/Peer-Review der Kandidaten (Crossref nicht abgefragt).
+  - Stufen 3 bis 7 je Profil.
+- Autor entscheidet: die vier offenen Punkte oben (P2/P3, Anthropic als P3, STRIDE-Stufe, Risikoskala), Sterne in der Excel, EU-Residenz als Stufe-1-Befund so übernehmen?

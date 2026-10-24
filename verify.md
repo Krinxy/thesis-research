@@ -329,3 +329,12 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #338: Autoren im Report leer, ergaenzt aus arXiv: Merlin Stein
 - #339: Autoren im Report leer, ergaenzt aus arXiv: Xuanqi Gao; Siyi Xie; Juan Zhai ...
 - #340: Autoren im Report leer, ergaenzt aus arXiv: Javier Noé Ramos Silva; Peter J. Burke
+
+## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/suchlog_pasta_llm.md)
+
+- 25 neue Kandidaten in dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
+- Leer gelassen, nicht verifiziert: DOI (nicht von arXiv geliefert, Crossref nicht abgefragt), Venue und Peer-Review-Status (alle als Preprint, peer:no; einen Venue-Hinweis im arXiv-Kommentar uebernimmt das Skript nur in die Notiz, nicht ins Feld venue).
+- ev:, owasp:, stride: bewusst leer (manuell vom Autor). Bereich, PASTA-Stufe, Themen, Naehe = Vorschlaege aus dem Abstract.
+- 2606.22214 (TRACE) nennt PASTA nur im Vergleich, kein LLM-Bezug; als Rahmen-Kandidat aufgenommen, Relevanz unsicher.
+- 2607.25479 (VLM-Supply-Chain) und 2601.15528, 2510.19324 mit niedriger Naehe aufgenommen; Autor entscheidet beim Screening.
+- Negativbefund PASTA+LLM/Agent/MCP/RAG gilt nur fuer arXiv-Abstract-Suche (keine Volltext-, Scholar-, IEEE-, ACM-Suche).
