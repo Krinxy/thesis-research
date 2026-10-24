@@ -32,3 +32,5 @@
 - Alle 437 Zotero-Items haben jetzt genau ein `layer:`-Tag (allg-it 98, llm 56, rag 61, mcp 126, hw 20, querschnitt 76). 46 Randthemen zusätzlich `scope:rand`. Heuristik-Treffer mit unsicherer Zuordnung tragen `layer-pruefen`.
 - Skripte: `tools/propose_tags.py` (Vorschlag, `tag_vorschlag.csv`), `tools/apply_layer_tags.py`, `tools/apply_layer_manual.py`. Key liegt in `~/.zotero_local_key`, nicht im Repo.
 - Noch nicht in Zotero: die 68 Kandidaten aus `dryrun_ragleak.csv`; `pasta:`, `stride:`, `prof:` noch leer.
+- Nachtrag: die 68 Kandidaten sind in Zotero (01_Inbox, scr:unsicher), mit `layer:` und `pasta:` (aus den Scout-Notizen). Bibliothek jetzt 505 Items. `tools/zotero_push.py` hat `--csv` und liest den Key auch aus `~/.zotero_local_key`.
+- Bewusst leer: `stride:`, `owasp:`, `prof:` (laut CLAUDE.md vergibt der Autor; `pasta:` für die 437 Altquellen fehlt, weil Abstracts nicht vorliegen).

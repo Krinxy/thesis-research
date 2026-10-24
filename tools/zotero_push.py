@@ -23,6 +23,8 @@ def key():
     f = os.environ.get("ZOTERO_LOCAL_KEY_FILE")
     if not k and f:
         k = Path(f).read_text().strip()
+    if not k and (Path.home() / ".zotero_local_key").exists():
+        k = (Path.home() / ".zotero_local_key").read_text().strip()
     if not k:
         sys.exit("ZOTERO_LOCAL_KEY oder ZOTERO_LOCAL_KEY_FILE fehlt (POST /api/local/authorize liefert einen Key)")
     return k
@@ -84,10 +86,24 @@ def creators(authors, itype_g):
     return out
 
 
+def extra_tags(r):
+    """layer: aus tag_vorschlag.csv, pasta: aus 'PASTA 4,6' in den Notizen."""
+    out = []
+    p = ROOT / "tag_vorschlag.csv"
+    if p.exists():
+        for x in csv.DictReader(open(p, encoding="utf-8")):
+            if x["quelle"] == "dryrun" and x["title"] == r["title"] and x["layer_vorschlag"]:
+                out.append(x["layer_vorschlag"])
+    m = re.search(r"PASTA ([\d,]+)", r["notes"])
+    if m:
+        out += [f"pasta:{n}" for n in m.group(1).split(",") if n]
+    return out
+
+
 def build_item(r, collection_key):
     t = r["item_type"]
     item = {"itemType": t, "title": r["title"], "creators": creators(r["authors"], t == "webpage"), "collections": [collection_key],
-            "tags": [{"tag": x} for x in r["tags"].split("|") if x]}
+            "tags": [{"tag": x} for x in r["tags"].split("|") if x] + [{"tag": x} for x in extra_tags(r)]}
     if r["year"]:
         item["date"] = r["year"]
     if r["url"]:
@@ -118,11 +134,12 @@ def main():
     global KEY, SERVER_ID
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="1-5", help="z.B. 1-5 oder 1,3,7-9 oder all")
+    ap.add_argument("--csv", default="dryrun.csv", help="Quelle, z.B. dryrun_ragleak.csv")
     ap.add_argument("--apply", action="store_true", help="ohne Flag nur Dry-Run")
     a = ap.parse_args()
     KEY = key()
     SERVER_ID = urllib.request.urlopen("http://localhost:23119/api/users/0/collections?limit=1").headers["Zotero-Server-ID"]
-    rows = list(csv.DictReader(open(ROOT / "dryrun.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / a.csv, encoding="utf-8")))
     if a.ids != "all":
         want = set()
         for p in a.ids.split(","):
