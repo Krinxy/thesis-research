@@ -1,0 +1,59 @@
+# PASTA-Vorgehen für RAG + MCP + Agenten in drei Einsatzprofilen (Entwurf, 24.10.2026)
+
+Baut auf `pasta_threat_modeling.md` (7 Stufen laut Folie), `design/architecture_sketch.md` (Lab, TB1-TB6, Härtung C0-C4) und `methodik/attack_methodology.md` auf. Alles hier ist ein **Vorschlag zur Diskussion**; Aussagen über Anthropic-Produkte sind Annahmen, die vor Verwendung an Primärquellen (Doku, Spezifikation, Datenschutz-/Trust-Seiten) geprüft werden müssen.
+
+## 1. Kernidee: ein PASTA, drei Profile, ein Delta
+
+Statt drei getrennte Threat Models zu bauen: **Stufen 3 bis 6 einmal** auf einer gemeinsamen Referenzarchitektur, **Stufen 1, 2 und 7 pro Profil**. Das Profil entscheidet, *wer welche Komponente kontrolliert* und damit, welche Vertrauensgrenzen existieren und welche Gegenmaßnahmen überhaupt möglich sind.
+
+| | P1 Enterprise On-Prem / lokal | P2 Enterprise + gehostete Modell-API (z. B. Anthropic API) | P3 Anbieter-Ökosystem (z. B. Claude-Clients/-Agenten mit MCP-Connectors, remote MCP-Server) |
+|---|---|---|---|
+| Modell | Open-Weight, selbst betrieben (Ollama/vLLM) | beim Anbieter, per API | beim Anbieter, im Produkt |
+| Orchestrator/Agent | selbst gebaut | selbst gebaut | Anbieter-Client oder -Harness |
+| MCP-Server | selbst, lokal | selbst oder Dritte | oft Dritte/remote, vom Nutzer verbunden |
+| RAG/Vektor-DB, Daten | on-prem | on-prem, aber Kontext verlässt das Netz an die API | teils beim Anbieter/Dritten |
+| Identität | eigener IdP (Keycloak, RFC 8693) | eigener IdP + API-Key des Anbieters | Anbieter-Konto/OAuth zum MCP-Server |
+| Vertrauensanker | eigene Infrastruktur und Modellbeschaffung | Vertrag/AVV, Anbieter-Zusagen | Produkt-Defaults, Nutzer-Zustimmung |
+| Dominantes Risiko (Hypothese) | Lieferkette (Gewichte/Adapter, Image, Pakete), Eigenbau-Fehler | Datenabfluss über Kontext, Egress, Anbieter als Vertrauensgrenze | Tool-/Connector-Vertrauen, Consent, Confused Deputy, fehlende Kontrolle über den Harness |
+
+Bezug zu RAGLeak: im Profil **P1** ist ein heruntergeladener Generator/LoRA-Adapter genau der beschriebene Angriffsvektor. In **P2/P3** liegt das Modell beim Anbieter, RAGLeak greift dort nur, wenn eigene Fine-Tunes/Adapter genutzt werden; das Risiko verschiebt sich zur Frage, wie weit dem Anbieter und dem Transport vertraut wird (nicht durch RAGLeak abgedeckt).
+
+## 2. Die Stufen konkret
+
+| Stufe | Frage | Pro Profil oder gemeinsam | Artefakt | Hauptquellen im Korpus (Kategorien) |
+|---|---|---|---|---|
+| 1 Objectives | Welches Geschäftsziel, welche Compliance (DSGVO, Mandantentrennung, Auditierbarkeit)? | **pro Profil** | je Profil 1 Seite: Ziel, Schutzgüter (Vertraulichkeit Mandantendaten, Integrität Tool-Aktionen), Impact-Skala | ENTERPRISE_ONPREM, Standards/Grey t1 |
+| 2 Tech. Scope | Was ist in/außerhalb der Grenze, welche Abhängigkeiten (Modell, Pakete, MCP-Server, Embedding)? | **pro Profil** | Scope-Tabelle mit "kontrolliere ich / Anbieter / Dritte" pro Komponente | Lieferkette (Gruppe D der Excel), AIBOM |
+| 3 Decomposition | Akteure, Assets, Entry Points, DFD, Trust Boundaries | **gemeinsam**, Boundaries je Profil markiert | DFD aus `architecture_sketch.md`, erweitert um **TB7 Modellbeschaffung** und **TB8 Anbieter/Egress** (nur P2/P3) | Threat-Model-Papers (Gruppe F) |
+| 4 Threat Analysis | Welche Bedrohungen je Boundary? | gemeinsam, Anwendbarkeit je Profil | STRIDE je Prozess/Datenfluss, LINDDUN je Speicher; Katalog mit ID | Gruppen B, E, F |
+| 5 Vuln/Weakness | Welche konkreten Schwächen/CVEs/CWE passen zu den Bedrohungen? | gemeinsam | Tabelle Bedrohung → Schwäche → Beleg (CVE/CWE/Paper), Scoring-Methode festlegen (CVSS vs. CWSS) | Grey Literature, CVE-Advisories |
+| 6 Attack Modeling | Wie sieht der Angriff als Baum aus, welcher wird nachgespielt? | gemeinsam, Lab = P1 | Attack Trees, 3 bis 5 Szenarien (Cross-Tenant über MCP, RAG-Poisoning, Supply-Chain-Backdoor à la RAGLeak, Agent-als-Pivot) | Gruppen B, D, E |
+| 7 Risk & Impact | Risiko = Likelihood × Impact, welche Gegenmaßnahme, Restrisiko? | **pro Profil** | Risikoregister je Profil; Vorher/Nachher aus dem Lab (C0 bis C4) | Gruppe C, MITIGATIONS |
+
+Warum so geschnitten: Das Lab ist (laut Skizze) P1. P2 und P3 lassen sich im Lab nicht ohne Weiteres messen, ohne fremde Dienste anzugreifen (Einsatzregeln in `design/redteam_hypotheses.md`). Sie werden **analytisch** über dasselbe Modell behandelt: gleiche Angriffsbäume, aber mit eingetragener Kontrollverteilung und den Gegenmaßnahmen, die dort verfügbar sind. Das ist ehrlich als Grenze der Arbeit zu benennen.
+
+## 3. Wie die Profile die Gegenmaßnahmen verändern (Hypothesen für Stufe 7)
+
+- **P1**: volle Kontrolle, also alle Stufen C1 bis C4 umsetzbar; zusätzlich Modell-Attestierung/Hash-Pinning, Adapter-Scan, Sandbox/Egress-Block für den Generator.
+- **P2**: Egress-Kontrolle und Kontext-Minimierung vor dem API-Aufruf (was verlässt das Netz?), Maskierung, Zero-Retention/Region-Optionen des Anbieters (zu belegen), eigene Policy vor jedem Tool-Call. Modellseitige Kontrollen entfallen.
+- **P3**: nur Konfiguration und Auswahl: welche Connectors, welche Scopes, Allowlist vertrauenswürdiger MCP-Server, Consent-Dialoge, Tenant-Admin-Einstellungen. Die Gegenmaßnahmen sind schwächer und stärker an Anbieter-Zusagen gebunden; hier sind Grey-Literature-Quellen der Anbieter nötig (`src:grey-t1/t2`, mit AACODS-Tier).
+
+Verbindung zum Muster aus `design/consistent_attack_pattern.md`: Verteidigungen werden einzeln und nicht-adaptiv gemessen. PASTA Stufe 6/7 liefert die Struktur, um sie **kombiniert und gegen einen adaptiven Angreifer** zu wiederholen (derselbe Baum, jede Härtungsstufe).
+
+## 4. Reihenfolge der Arbeit
+
+1. Profil-Tabelle (oben) mit dem Autor abstimmen; Namen und Zuschnitt von P2/P3 festlegen.
+2. Stufe 1 und 2 je Profil (kurz, je eine Seite), Compliance-Anforderungen belegen.
+3. DFD erweitern um TB7 und TB8; Akteure und Assets listen.
+4. Bedrohungskatalog aus Gruppen B, D, E (Excel) plus bestehendem Korpus füllen; jede Zeile mit Quelle.
+5. Stufe 5: Mapping auf CWE/CVE; Scoring-Methode festlegen.
+6. Stufe 6: Attack Trees für die 3 bis 5 Szenarien; eines davon (Cross-Tenant-Leakage) im Lab C0 nachspielen.
+7. Stufe 7: Härtung C1 bis C4, derselbe Angriff, Zahlen; Risikoregister je Profil.
+8. Systematische Suche "PASTA + LLM/Agent/MCP/RAG" abschließen; erst dann den Anspruch "erstmals" formulieren.
+
+## 5. Offene Entscheidungen für den Autor
+
+- Sind P2 und P3 gewollt, oder reichen On-Prem (P1) plus ein Abschnitt "Abgrenzung zu gehosteten Diensten"? Mehr Profile heißt mehr analytische, aber weniger gemessene Teile.
+- Soll Anthropic (Claude, MCP-Spezifikation, Connectors) als **konkretes** P3 dienen oder nur als Beispiel für "Anbieter-Ökosystem"? Konkret braucht belegte Primärquellen und Stand-Datum, weil Produkte sich schnell ändern.
+- Wo sitzt STRIDE endgültig (Stufe 3, 4 oder 6)? Vorschlag: Stufe 4, mit Begründung, dass die Folie es dort führt.
+- Risikoskala: OWASP Risk Rating (steht bereits in `attack_methodology.md`) oder CVSS/CWSS aus Stufe 5?
