@@ -27,3 +27,8 @@
   - Venue/DOI/Peer-Review der Kandidaten (Crossref nicht abgefragt).
   - Stufen 3 bis 7 je Profil.
 - Autor entscheidet: die vier offenen Punkte oben (P2/P3, Anthropic als P3, STRIDE-Stufe, Risikoskala), Sterne in der Excel, EU-Residenz als Stufe-1-Befund so übernehmen?
+
+### 2026-10-24 (Session 1, Nachtrag: Zotero-Tags)
+- Alle 437 Zotero-Items haben jetzt genau ein `layer:`-Tag (allg-it 98, llm 56, rag 61, mcp 126, hw 20, querschnitt 76). 46 Randthemen zusätzlich `scope:rand`. Heuristik-Treffer mit unsicherer Zuordnung tragen `layer-pruefen`.
+- Skripte: `tools/propose_tags.py` (Vorschlag, `tag_vorschlag.csv`), `tools/apply_layer_tags.py`, `tools/apply_layer_manual.py`. Key liegt in `~/.zotero_local_key`, nicht im Repo.
+- Noch nicht in Zotero: die 68 Kandidaten aus `dryrun_ragleak.csv`; `pasta:`, `stride:`, `prof:` noch leer.
