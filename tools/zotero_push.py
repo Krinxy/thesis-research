@@ -116,10 +116,12 @@ def build_item(r, collection_key):
     if t in ("conferencePaper", "journalArticle") and r["venue"]:
         item["proceedingsTitle" if t == "conferencePaper" else "publicationTitle"] = r["venue"]
     if t == "webpage":
-        item["accessDate"] = "2026-10-13"
+        item["accessDate"] = r.get("accessdate") or "2026-10-13"
     extra = [f"report_id: {r['id']}", f"verify: {r['verify_status']}"]
     if r["arxiv"] and t != "preprint":
         extra.append(f"arXiv: {r['arxiv']}")
+    if r.get("wayback"):
+        extra.append("Wayback: " + r["wayback"])
     if r["notes"]:
         extra.append("note: " + r["notes"])
     item["extra"] = "\n".join(extra)

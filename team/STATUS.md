@@ -34,3 +34,11 @@
 - Noch nicht in Zotero: die 68 Kandidaten aus `dryrun_ragleak.csv`; `pasta:`, `stride:`, `prof:` noch leer.
 - Nachtrag: die 68 Kandidaten sind in Zotero (01_Inbox, scr:unsicher), mit `layer:` und `pasta:` (aus den Scout-Notizen). Bibliothek jetzt 505 Items. `tools/zotero_push.py` hat `--csv` und liest den Key auch aus `~/.zotero_local_key`.
 - Bewusst leer: `stride:`, `owasp:`, `prof:` (laut CLAUDE.md vergibt der Autor; `pasta:` für die 437 Altquellen fehlt, weil Abstracts nicht vorliegen).
+
+### 2026-11-01 (Session 2: Zotero-Abgleich, Leseplan, ADS)
+- Abgleich Lokal vs. Zotero (505 Items): alle 340 + 68 CSV-Zeilen sind drin. Es fehlten die 13 Anbieter-Primaerquellen aus `methodik/quellen_p2_p3.md` (nur Q14 war drin). Dry-Run: `dryrun_p2p3.csv` (IDs 409-421, Titel live von der Seite, accessDate 2026-10-24, Wayback nur echte Snapshots, 13/13 vorhanden). **Nicht gepusht**, wartet auf Freigabe: `python -I tools/zotero_push.py --csv dryrun_p2p3.csv --ids all --apply`.
+- `tools/zotero_push.py`: liest jetzt `accessdate` und `wayback` aus der CSV (Wayback ins Feld Extra).
+- Annahme: `src:grey-t1` fuer Anbieter-Primaerdoku und `ctx:p2-p3`; bitte bestaetigen.
+- `paper_ratings.xlsx`: neues Blatt `Leseplan` (68 neue + 340 Altkorpus, Batches a 6 = Tagesabschnitt; Status-Dropdown, Datum, Notiz; Sterne per Formel aus den anderen Blaettern). Neu bauen mit `python -I tools/build_leseplan.py <Batchgroesse>`; Handeingaben bleiben erhalten. Backup in `cache/`.
+- ADS: `tools/ads_enrich.py` (Bibcode/Venue/Zitationen pro arXiv-ID) liegt bereit, aber **ungetestet**: braucht `ADS_API_TOKEN` als Umgebungsvariable.
+- Offen/Entscheidung Autor: Batchgroesse (6?), Freigabe Push der 13 Webseiten, ADS-Token, Sterne vergeben.
