@@ -1,5 +1,5 @@
-"""Exportiert Zotero (lokale API) nach zotero_library.json und zotero_extras.csv
-(Items, die nicht in dryrun.csv stehen). Nur Lesen, kein Key noetig."""
+"""Exportiert Zotero (lokale API) nach data/zotero_library.json und data/zotero_extras.csv
+(Items, die nicht in data/dryrun.csv stehen). Nur Lesen, kein Key noetig."""
 import csv, json, re, urllib.request
 from pathlib import Path
 
@@ -27,17 +27,17 @@ def arx(x):
 
 items = fetch("items/top?format=json")
 cols = {c["key"]: c["data"]["name"] for c in fetch("collections?format=json")}
-(ROOT / "zotero_library.json").write_text(json.dumps(
+(ROOT / "data" / "zotero_library.json").write_text(json.dumps(
     {"collections": cols, "items": [i["data"] for i in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
 
-rows = list(csv.DictReader(open(ROOT / "dryrun.csv", encoding="utf-8")))
+rows = list(csv.DictReader(open(ROOT / "data" / "dryrun.csv", encoding="utf-8")))
 D = {r["doi"].lower() for r in rows if r["doi"]}
 A = {re.sub(r"v\d+$", "", r["arxiv"].replace("arXiv:", "")) for r in rows if r["arxiv"]}
 T = {norm(r["title"]) for r in rows}
 extras = [i["data"] for i in items
           if not ((i["data"].get("DOI") or "").lower() in D and i["data"].get("DOI"))
           and not (arx(i["data"]) & A) and norm(i["data"].get("title")) not in T]
-with open(ROOT / "zotero_extras.csv", "w", newline="", encoding="utf-8") as f:
+with open(ROOT / "data" / "zotero_extras.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["key", "itemType", "title", "creators", "date", "DOI", "url", "publication", "collections", "tags", "extra"])
     for x in extras:

@@ -1,4 +1,4 @@
-"""Dry-Run: schlaegt layer:-Tags nach Titel-Schluesselwoertern vor. Schreibt nur tag_vorschlag.csv, nichts nach Zotero."""
+"""Dry-Run: schlaegt layer:-Tags nach Titel-Schluesselwoertern vor. Schreibt nur data/tag_vorschlag.csv, nichts nach Zotero."""
 import csv
 import json
 import re
@@ -28,12 +28,12 @@ def layer(title):
 
 
 rows = []
-for i in json.load(open(ROOT / "zotero_library.json", encoding="utf-8"))["items"]:
+for i in json.load(open(ROOT / "data" / "zotero_library.json", encoding="utf-8"))["items"]:
     rows.append(("zotero", i["key"], i["title"], "|".join(t["tag"] for t in i.get("tags", []))))
-for r in csv.DictReader(open(ROOT / "dryrun_ragleak.csv", encoding="utf-8")):
+for r in csv.DictReader(open(ROOT / "data" / "dryrun_ragleak.csv", encoding="utf-8")):
     rows.append(("dryrun", r["id"], r["title"], r["tags"]))
 
-with open(ROOT / "tag_vorschlag.csv", "w", newline="", encoding="utf-8") as f:
+with open(ROOT / "data" / "tag_vorschlag.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["quelle", "id_oder_key", "title", "bestehende_tags", "layer_vorschlag", "status", "treffer", "pasta", "stride", "prof"])
     for q, k, t, tags in rows:

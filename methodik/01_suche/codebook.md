@@ -1,5 +1,7 @@
 # Codebuch für Zotero-Tags (Version 0.1, 13.10.2026)
 
+> Stand 13.10.2026, teils überholt (Quellenzahl, Tags). Aktueller Zählstand: team/STATUS.md.
+
 Regeln
 1. Jede Quelle erhält genau **eine Primärkategorie** (Collection unter `03_Korpus`); Mehrfachzuordnung nur über zusätzliche Collections, nicht über Tags.
 2. Tags sind klein geschrieben, Format `präfix:wert`. Versionen stehen im Wert (`owasp:LLM09:2026`).

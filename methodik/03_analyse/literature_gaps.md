@@ -1,9 +1,9 @@
 # Literaturdichte und ausdrücklich genannte Lücken (Phase 4, Stand 13.10.2026)
 
-Ziel: Red-Team-Literatur erweitern und dabei anhand der Limitations-/Future-Work-Aussagen der SoKs sowie einer Dichteauswertung herausfinden, welche Themen kaum bearbeitet sind. Quellen mit # verweisen auf `sources.csv` (IDs 79 bis 165 sind neu).
+Ziel: Red-Team-Literatur erweitern und dabei anhand der Limitations-/Future-Work-Aussagen der SoKs sowie einer Dichteauswertung herausfinden, welche Themen kaum bearbeitet sind. Quellen mit # verweisen auf `data/sources.csv` (IDs 79 bis 165 sind neu).
 
 ## 1. Was neu im Korpus ist
-- 87 neue Quellen (IDs 79 bis 165), alle über die arXiv-API gefunden und per Titelabgleich verifiziert (`verify.md`: kein Titelkonflikt in diesem Block). Alle liegen in Zotero `01_Inbox` mit `scr:unsicher`.
+- 87 neue Quellen (IDs 79 bis 165), alle über die arXiv-API gefunden und per Titelabgleich verifiziert (`methodik/verify.md`: kein Titelkonflikt in diesem Block). Alle liegen in Zotero `01_Inbox` mit `scr:unsicher`.
 - **Legitimität:** "existiert und ist korrekt zitierbar" ist geprüft. "Begutachtet" ist **nur** aus arXiv-Kommentaren/`journal_ref` übernommen (20 Einträge mit Typ `W`, z. B. ICLR 2026, DSN 2026, IEEE S&P 2026, NAACL 2025, ACSAC 2025, ICML 2026, IEEE TDSC 2025). Diese Venue-Angaben sind **nicht am Verlag verifiziert** (steht in der Notiz). Alle anderen sind Preprints; kein Preprint trägt allein eine zentrale Aussage.
 - Gelesen wurden bei diesem Block nur Titel, arXiv-Abstract-Snippets und Kommentare. Die Evidenzstufe `ev:` ist deshalb "ungeprueft" und wird erst beim Screening am Volltext vergeben.
 

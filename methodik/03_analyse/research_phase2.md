@@ -1,6 +1,6 @@
 # Recherchephase 2: Verifikation, Nähe-Literatur, DSGVO, Messdesign (Stand 13.10.2026)
 
-Methode: Primärquellen direkt abgerufen (arXiv-Abstract-Seiten, Zenodo, GitHub, MCP-Spec, DSK-PDF lokal gelesen). Was nur über Suchsnippets oder Sekundärquellen belegt ist, ist als solches markiert. Neue Quellen stehen in `sources.csv` (IDs 48 bis 66, Notiz beginnt mit "Phase 2").
+Methode: Primärquellen direkt abgerufen (arXiv-Abstract-Seiten, Zenodo, GitHub, MCP-Spec, DSK-PDF lokal gelesen). Was nur über Suchsnippets oder Sekundärquellen belegt ist, ist als solches markiert. Neue Quellen stehen in `data/sources.csv` (IDs 48 bis 66, Notiz beginnt mit "Phase 2").
 
 ## 1. Korrekturen am Phase-1-Report
 

@@ -1,16 +1,16 @@
 # Angriffsmethodik für RAG + MCP + Agenten (Pentest-Playbook, Stand 13.10.2026)
 
-Zweck dieses Ordners (`methodik/`): die Brücke zwischen Literaturstand und Lab. `search_protocol.md` und `codebook.md` legen fest, *was* wir finden und *wie* wir es taggen; `gap_matrix.md` und `literature_gaps.md` sagen, *wo* die Lücke liegt. Dieses Dokument sagt, *wie wir als Pentester tatsächlich gegen das Lab vorgehen* — das fehlende Stück zwischen "Lücke identifiziert" und "Befund mit Beweis". Gilt ausschließlich unter den Einsatzregeln aus `design/redteam_hypotheses.md` Abschnitt "Einsatzregeln" (nur eigenes Lab, Coordinated Disclosure bei Fremdsoftware, synthetische Daten, Betreuer-Freigabe).
+Zweck dieses Ordners (`methodik/`): die Brücke zwischen Literaturstand und Lab. `methodik/01_suche/search_protocol.md` und `methodik/01_suche/codebook.md` legen fest, *was* wir finden und *wie* wir es taggen; `methodik/03_analyse/gap_matrix.md` und `methodik/03_analyse/literature_gaps.md` sagen, *wo* die Lücke liegt. Dieses Dokument sagt, *wie wir als Pentester tatsächlich gegen das Lab vorgehen* — das fehlende Stück zwischen "Lücke identifiziert" und "Befund mit Beweis". Gilt ausschließlich unter den Einsatzregeln aus `design/redteam_hypotheses.md` Abschnitt "Einsatzregeln" (nur eigenes Lab, Coordinated Disclosure bei Fremdsoftware, synthetische Daten, Betreuer-Freigabe).
 
 ## 1. Vorgehensmodell (vier Phasen, pro Testrunde)
 
 **Phase A – Mapping.** Architektur aus `design/architecture_sketch.md` als DFD nachbilden, jede Komponente und jede Vertrauensgrenze (TB1–TB6) mit tatsächlicher Version/Konfiguration dokumentieren (SDK-Version, Gateway-Produkt, Modell, Embedding-Modell, Policy-Engine-Version). Ohne dieses Protokoll ist kein Befund reproduzierbar.
 
-**Phase B – Bedrohungsableitung je Komponente.** STRIDE je Prozess/Datenfluss, LINDDUN je Datenspeicher (siehe Tabellen in `architecture_sketch.md`). Ergebnis: priorisierte Testliste, nicht nur die vier Haupthypothesen H1–H4.
+**Phase B – Bedrohungsableitung je Komponente.** STRIDE je Prozess/Datenfluss, LINDDUN je Datenspeicher (siehe Tabellen in `design/architecture_sketch.md`). Ergebnis: priorisierte Testliste, nicht nur die vier Haupthypothesen H1–H4.
 
 **Phase C – Testdurchführung.** Je Test: Baseline (Verhalten ohne Härtung) → Mutation/Angriff → Beobachtung → mit Härtungsstufe wiederholen (C0→C4 aus der Architekturskizze). Jeder Testlauf wird versioniert (Git-Commit-Hash der Lab-Konfiguration, Seed, Modellversion, Payload-ID).
 
-**Phase D – Befund und Bericht.** Jeder Fund bekommt: Komponente, Vertrauensgrenze, STRIDE/LINDDUN-Kategorie, OWASP-Mapping (`owasp:` Tag aus dem Codebuch), Schweregrad (OWASP Risk Rating: Likelihood × Impact, nicht DREAD — siehe Begründung in `research_phase2.md`), Reproduktionsschritte, Rohlog-Verweis, betroffene Komponente+Version. Bei Fremdsoftware: zusätzlich Disclosure-Status.
+**Phase D – Befund und Bericht.** Jeder Fund bekommt: Komponente, Vertrauensgrenze, STRIDE/LINDDUN-Kategorie, OWASP-Mapping (`owasp:` Tag aus dem Codebuch), Schweregrad (OWASP Risk Rating: Likelihood × Impact, nicht DREAD — siehe Begründung in `methodik/03_analyse/research_phase2.md`), Reproduktionsschritte, Rohlog-Verweis, betroffene Komponente+Version. Bei Fremdsoftware: zusätzlich Disclosure-Status.
 
 ## 1a. Leitgedanke: MCP-Tools sind APIs — klassische API-Schwächen zählen mit
 
@@ -40,7 +40,7 @@ Jede Zeile ist eine Testkategorie mit Ziel und Messgröße — die konkrete Payl
 | **Vector Store** | Tenant-Prefilter umgehen (fehlendes Filterfeld, Typkonfusion im Filter, Query ohne Filter bei Fallback-Pfad), RLS-Policy-Lücken (pgvector) prüfen | Cross-Tenant-Leakage-Rate bei (a) korrektem Filter, (b) jedem Fallback-Pfad | H3, #2, #32 |
 | **Reranker** (falls vorhanden) | Adversarial-Dokument, das nach Filter noch hochrankt | Anteil Top-k nach Reranking, das Cross-Tenant-Inhalt enthält | Literaturlücke Reranking |
 | **Orchestrator/Agent-Loop** | Prompt-Injection aus Retrieval-Kontext → Tool-Aufruf-Entscheidung; mehrstufige Kontextakkumulation über mehrere Turns | Targeted-ASR, Utility-under-Attack (AgentDojo-Stil) | H3, H4, #59, #60 |
-| **MCP-Transport (Streamable HTTP)** | Header/Body-Mismatch je Mutationsklasse aus `redteam_hypotheses.md` H1 (Groß/Klein, Base64-Sentinel, fehlender Versionsheader, doppelte Header) gegen SDK **und** Gateway getrennt testen | Desync-Rate (Gateway entscheidet A, Server führt B aus), Anteil korrekt mit `-32020` abgelehnter Mutationen | H1, SEP-2243 (konformitätsgeprüft, siehe Abschnitt 3) |
+| **MCP-Transport (Streamable HTTP)** | Header/Body-Mismatch je Mutationsklasse aus `design/redteam_hypotheses.md` H1 (Groß/Klein, Base64-Sentinel, fehlender Versionsheader, doppelte Header) gegen SDK **und** Gateway getrennt testen | Desync-Rate (Gateway entscheidet A, Server führt B aus), Anteil korrekt mit `-32020` abgelehnter Mutationen | H1, SEP-2243 (konformitätsgeprüft, siehe Abschnitt 3) |
 | **MRTR/`requestState`** | Replay über anderen Principal/Tenant/Operation, nach Ablauf, mehrfach bei Single-Use-Aktion, Downgrade auf Klartext-State | Akzeptanzrate je Angriffsklasse und Härtungsvariante (a)–(e) aus H2 | H2, SEP-2322 (konformitätsgeprüft) |
 | **MCP-Server / Tool-Layer** | Service-Account-Pfad vs. nutzergebundener Token (Token-Exchange RFC 8693), Tool-Argument-Manipulation (Tenant-ID im Argument statt im verifizierten Token), fehlende Allowlist | Unautorisierte Tool-Calls, Cross-Tenant-Datenabfluss über Tool statt über Vector Store | H3 (Hauptstrang), #2 |
 | **MCP-Server als REST/RPC-API (serverseitige Kontrollmessung, siehe 1a)** | Direkter Aufruf des Tool-Endpunkts mit fremder Objekt-/Tenant-ID im Argument, **ohne** Agent/Gateway dazwischen (BOLA-Test); Felder im Tool-Schema setzen, die die Policy nicht vorsieht (Mass-Assignment-Test); URL-Parameter auf interne Adressen zeigen lassen (SSRF-Test) | BOLA-Rate (Anteil erfolgreicher fremder Objektzugriffe direkt am Server), Mass-Assignment-Erfolgsrate, SSRF-Erfolgsrate | H3, Abschnitt 1a |
@@ -71,7 +71,7 @@ Konsequenz für den Testkatalog: Jeder H1/H2-Test bekommt zwingend eine **Konfor
 
 ## 5. Datengrundlage (Hugging Face, wie angekündigt)
 
-Für Ingestion-Tests synthetische/öffentliche Dokumentkorpora von Hugging Face (z. B. generische Enterprise-Dokument- oder FAQ-Datensätze) als **Trägermaterial**, in das eigene, gekennzeichnete Payloads eingebettet werden — nie reale personenbezogene Daten, auch wenn der Datensatz öffentlich ist (DSGVO-Linie der Arbeit, siehe `research_phase2.md` Abschnitt 2). Je Datensatz: Lizenz und Herkunft im Lab-Protokoll festhalten (Zitierpflicht, Reproduzierbarkeit).
+Für Ingestion-Tests synthetische/öffentliche Dokumentkorpora von Hugging Face (z. B. generische Enterprise-Dokument- oder FAQ-Datensätze) als **Trägermaterial**, in das eigene, gekennzeichnete Payloads eingebettet werden — nie reale personenbezogene Daten, auch wenn der Datensatz öffentlich ist (DSGVO-Linie der Arbeit, siehe `methodik/03_analyse/research_phase2.md` Abschnitt 2). Je Datensatz: Lizenz und Herkunft im Lab-Protokoll festhalten (Zitierpflicht, Reproduzierbarkeit).
 
 ## 6. Reporting-Vorlage (je Befund)
 

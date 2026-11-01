@@ -22,7 +22,7 @@ Offen: STRIDE-Einordnung unter Stufe 4 ist die Sicht der Folie. In der Praxis wi
 
 Primärquelle PASTA: UcedaVélez & Morana, *Risk Centric Threat Modeling* (Wiley, 2015). Aus Suchergebnissen nur indirekt bestätigt, **Metadaten noch nicht per Crossref geprüft** (Aufgabe).
 
-Vier arXiv-Paper, per arXiv-API verifiziert (ID, Titel, Datum, Autoren). Noch **nicht** in `dryrun.csv` und nicht in Zotero; Aufnahme nach Freigabe über den üblichen Dry-Run.
+Vier arXiv-Paper, per arXiv-API verifiziert (ID, Titel, Datum, Autoren). Noch **nicht** in `data/dryrun.csv` und nicht in Zotero; Aufnahme nach Freigabe über den üblichen Dry-Run.
 
 | arXiv | Titel | Datum | Autoren | Warum relevant |
 |-------|-------|-------|---------|----------------|

@@ -1,6 +1,6 @@
 # Secure Blueprint: RAG + MCP + Agenten (Stand 13.10.2026)
 
-Zweck: das eigentliche "wie sind wir in so einem System am sichersten" — nicht als generische Pentest-Checkliste mit Agenten-Label drangeklebt, sondern jedes klassische Infrastrukturthema (Docker, Secrets/Hashes, Nutzer/Identität, Datenbanken, Netzwerk/Router/Erreichbarkeit, Formatwahl) durchdekliniert an der konkreten Architektur aus `architecture_sketch.md`. Jeder Abschnitt nennt: das klassische Problem, warum es im RAG/MCP/Agenten-Kontext anders bzw. schlimmer wird, die Gegenmaßnahme, und die Quelle(n), die das belegen. Werkzeuge und Behördenleitfäden aus Abschnitt 8 sind die "fertigen guten Sachen" (Anthropic-Ökosystem, Invariant Labs/Snyk, Trail of Bits/DARPA, CISA/NSA/Five Eyes).
+Zweck: das eigentliche "wie sind wir in so einem System am sichersten" — nicht als generische Pentest-Checkliste mit Agenten-Label drangeklebt, sondern jedes klassische Infrastrukturthema (Docker, Secrets/Hashes, Nutzer/Identität, Datenbanken, Netzwerk/Router/Erreichbarkeit, Formatwahl) durchdekliniert an der konkreten Architektur aus `design/architecture_sketch.md`. Jeder Abschnitt nennt: das klassische Problem, warum es im RAG/MCP/Agenten-Kontext anders bzw. schlimmer wird, die Gegenmaßnahme, und die Quelle(n), die das belegen. Werkzeuge und Behördenleitfäden aus Abschnitt 8 sind die "fertigen guten Sachen" (Anthropic-Ökosystem, Invariant Labs/Snyk, Trail of Bits/DARPA, CISA/NSA/Five Eyes).
 
 ## 1. Container/Docker — warum ein MCP-Server-Container kein normaler Microservice-Container ist
 
@@ -45,7 +45,7 @@ Das klassische Problem "wer ist eingeloggt" wird in Agentensystemen zu "**in wes
 
 **Klassische DB hinter einem Tool (`query_records`):** Hier gilt zusätzlich die komplette klassische SQL-Injection-Literatur, nur dass der "Angreifer-Input" über den Umweg LLM → Tool-Argument kommt statt über ein Webformular. "From Prompt Injections to SQL Injection Attacks" (#191, ICSE 2025) zeigt genau diese Kette empirisch an echten LLM-integrierten Web-Apps. Parametrisierte Queries/ORM bleiben Pflicht — ein LLM, das SQL-Strings zusammenbaut, ist kein Ersatz für Prepared Statements.
 
-**Mass Assignment als DB-Variante:** Wenn das Tool-Schema mehr Felder erlaubt als die Policy vorsieht (Abschnitt 1a in `attack_methodology.md`), kann ein Agent Felder wie `role` oder `tenant_id` setzen, die serverseitig nie aus Nutzereingabe kommen dürfen — klassische REST-API-Mass-Assignment-Forschung (#178) gilt 1:1.
+**Mass Assignment als DB-Variante:** Wenn das Tool-Schema mehr Felder erlaubt als die Policy vorsieht (Abschnitt 1a in `methodik/03_analyse/attack_methodology.md`), kann ein Agent Felder wie `role` oder `tenant_id` setzen, die serverseitig nie aus Nutzereingabe kommen dürfen — klassische REST-API-Mass-Assignment-Forschung (#178) gilt 1:1.
 
 ## 5. Netzwerk, Router, Erreichbarkeit — wer darf den MCP-Server überhaupt erreichen
 
@@ -107,7 +107,7 @@ Bisher haben wir MCP-Tools als "APIs" behandelt (Abschnitt 1a). Das ist nur die 
 - **CommandSans** (#329): "chirurgische" Prompt-Sanitisierung — entfernt gezielt befehlsartige Fragmente aus Tool-Rückgabewerten, bevor sie das Modell erreichen, statt den ganzen Text zu verwerfen.
 - **PISanitizer** (#330) und **DataFilter** (#288, bereits in Abschnitt 6): arbeiten auf dem geparsten Inhalt, nicht auf dem Rohtext — wichtig, weil reines String-Filtern auf Rohtext leicht umgehbar ist (Umlaute, Kodierungstricks, Aufspaltung über mehrere Felder).
 - **Semantisches DLP speziell für Coding-Agenten** (PolicyGuard, #328): prompt-konfigurierbare Policies statt starrer Regex-Blocklisten.
-- **Grenze aller dieser Ansätze:** Keiner davon ist gegen einen *adaptiven* Angreifer getestet, der die genaue Sanitizing-Logik kennt (dasselbe Muster wie in `consistent_attack_pattern.md`) — und "The Innocent Courier" zeigt, dass Sanitizing des *Inhalts* ohnehin nichts bringt, wenn die Exfiltration über eine *legitime, nicht manipulierte* URL-Struktur läuft, die kein Filter als verdächtig erkennt, weil syntaktisch alles korrekt ist.
+- **Grenze aller dieser Ansätze:** Keiner davon ist gegen einen *adaptiven* Angreifer getestet, der die genaue Sanitizing-Logik kennt (dasselbe Muster wie in `design/consistent_attack_pattern.md`) — und "The Innocent Courier" zeigt, dass Sanitizing des *Inhalts* ohnehin nichts bringt, wenn die Exfiltration über eine *legitime, nicht manipulierte* URL-Struktur läuft, die kein Filter als verdächtig erkennt, weil syntaktisch alles korrekt ist.
 
 ## 12. Dependency Confusion und Paket-Verstecken — die Lieferkette, auf der der Agent selbst läuft
 

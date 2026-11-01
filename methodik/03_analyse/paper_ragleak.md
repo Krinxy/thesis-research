@@ -45,7 +45,7 @@ Für den BA-Kernmechanismus (Lücke zeigen, mitigieren, Architektur umbauen, den
 A Seed, B RAG-Backdoor/Extraktion, C Detection/Defense, D Modell-Supply-Chain, E Agent/MCP-Backdoor, F PASTA/Threat-Modeling.
 
 - Bewertung: `paper_ratings.xlsx` (Blatt "Bewertung"; Sterne für Abstract und Conclusion per Dropdown, Schnitt automatisch; Blatt "Korpus (bestehend)" mit den 340 vorhandenen Quellen zum Mitbewerten).
-- Dry-Run: `dryrun_ragleak.csv` (alle `scr:unsicher`, `src:preprint`, `peer:no`; `ev:`/`owasp:`/`stride:` bewusst leer). **Nicht gepusht.** Duplikatprüfung gegen `dryrun.csv`, `zotero_extras.csv` und `zotero_library.json` (ID und Titel): keine Treffer.
+- Dry-Run: `data/dryrun_ragleak.csv` (alle `scr:unsicher`, `src:preprint`, `peer:no`; `ev:`/`owasp:`/`stride:` bewusst leer). **Nicht gepusht.** Duplikatprüfung gegen `data/dryrun.csv`, `data/zotero_extras.csv` und `data/zotero_library.json` (ID und Titel): keine Treffer.
 - Erzeugt von `tools/build_ragleak_excel.py`. Bereich, PASTA-Stufe und Themen darin sind meine Vorschläge aus den Abstracts.
 
 Nicht geprüft: Venue und Peer-Review der Kandidaten; Conclusion-Texte (PDF-Link je Zeile, der Autor liest sie beim Bewerten).
@@ -53,6 +53,6 @@ Nicht geprüft: Venue und Peer-Review der Kandidaten; Conclusion-Texte (PDF-Link
 ## 5. Nächste Schritte
 
 - [ ] Sterne vergeben, dann Auswahl für Zotero festlegen.
-- [ ] Nach Freigabe: `python tools/zotero_push.py` mit der gefilterten `dryrun_ragleak.csv` (erst Dry-Run).
+- [ ] Nach Freigabe: `python tools/zotero_push.py` mit der gefilterten `data/dryrun_ragleak.csv` (erst Dry-Run).
 - [ ] Verfügbarkeit von Code/Daten zu RAGLeak und Peer-Review-Status später prüfen (Venue noch unbekannt).
 - [ ] Prüfen, ob "Modellbeschaffung" als eigene Trust Boundary in `design/architecture_sketch.md` aufgenommen wird.

@@ -1,6 +1,6 @@
 # Verifikationslog
 
-Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in sources_verified.csv leer.
+Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in data/sources_verified.csv leer.
 
 Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
@@ -346,12 +346,12 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - Mapping auf PASTA-Stufen in notes = meine Lesart.
 
 ## Vollstaendiger Push (22.10.2026)
-- Alle 376 Zeilen aus dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
+- Alle 376 Zeilen aus data/dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus data/zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
 - Darunter 31 "unverifiziert" und 10 "titel-abweichung": in Zotero, aber Metadaten dort nicht belegt; vor Nutzung im Text manuell pruefen (siehe jeweilige Eintraege oben).
 
 ## PASTA-Runde 3 (22.10.2026)
 - #380-388: 9 arXiv-Quellen (API-geprueft), 0 Duplikate, in 01_Inbox mit scr:unsicher.
-- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/pasta_threat_modeling.md.
+- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/02_rahmen/pasta_threat_modeling.md.
 - Semantic-Scholar-Abfrage lieferte in diesem Lauf kein Ergebnis (Timeout); nicht ausgewertet.
 
 ## PASTA-Runde 4 (22.10.2026)
@@ -363,7 +363,7 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 ## PASTA-Runde 5, Snowballing (22.10.2026)
 - Methode: OpenAlex-Referenzlisten von 8 Seeds (Thremolia, Konev-Survey, Nweke-Review, 2506.23260 u. a.; bei 4 Seeds lieferte OpenAlex keine Referenzen) plus 60 Werke, die das PASTA-Buch ab 2024-06 zitieren. Daraus 14 handverlesen, Metadaten per Crossref.
-- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
+- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus data/dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
 - Uebersprungen, weil Itemtyp bookSection im Push-Skript fehlt: 10.1007/978-3-031-92833-8_14 (Automation vs. Mensch im Threat Modeling) und 10.1007/978-3-032-05188-2_15 (Threat-Extraktion mit LLM-Agenten). Auf Wunsch Skript erweitern.
 - PASTA-Bezug aus Zitationsbeziehung, nicht aus Volltext geprueft.
 
@@ -372,11 +372,17 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - Die Stufen-Zuordnung in notes (Stufe 1-7) ist meine Lesart aus Titel/Abstract-Treffer, nicht aus dem Volltext. Stufe 1 und 2 sind duenn belegt (Compliance/Scope-Literatur fuer Agenten kaum vorhanden), Stufe 5 (Vulnerability/CVSS) ebenfalls: nur 2 passende Treffer.
 - Nicht aufgenommen: Randtreffer ohne Security-/Threat-Bezug (Finanz-, Medizin-, Fahrzeug-Agenten), Code-Vulnerability-Detection-Paper.
 
-## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/suchlog_pasta_llm.md)
+## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/01_suche/suchlog_pasta_llm.md)
 
-- 25 neue Kandidaten in dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
+- 25 neue Kandidaten in data/dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
 - Leer gelassen, nicht verifiziert: DOI (nicht von arXiv geliefert, Crossref nicht abgefragt), Venue und Peer-Review-Status (alle als Preprint, peer:no; einen Venue-Hinweis im arXiv-Kommentar uebernimmt das Skript nur in die Notiz, nicht ins Feld venue).
 - ev:, owasp:, stride: bewusst leer (manuell vom Autor). Bereich, PASTA-Stufe, Themen, Naehe = Vorschlaege aus dem Abstract.
 - 2606.22214 (TRACE) nennt PASTA nur im Vergleich, kein LLM-Bezug; als Rahmen-Kandidat aufgenommen, Relevanz unsicher.
 - 2607.25479 (VLM-Supply-Chain) und 2601.15528, 2510.19324 mit niedriger Naehe aufgenommen; Autor entscheidet beim Screening.
 - Negativbefund PASTA+LLM/Agent/MCP/RAG gilt nur fuer arXiv-Abstract-Suche (keine Volltext-, Scholar-, IEEE-, ACM-Suche).
+
+## Volltext-Runde (01.11.2026)
+- 2605.31042: Titel im PDF lautet "Agentic Workspaces", auf arXiv (per WebFetch durch den lesenden Agent geprueft) "Agentic Harness"; arXiv listet nur v1. In Zotero den arXiv-Titel verwenden, Abweichung hier vermerkt.
+- 2509.10540 (EchoLeak): Sekundaerfallstudie ohne eigene Reproduktion; Primaerquellen (Aim-Labs-Bericht, CVE-2025-32711) separat erfassen und pruefen.
+- OWASP-LLM-Nummerierung: 2603.09134 und 2603.22489 nutzen die aeltere Zaehlung ohne Versionsangabe, 2603.18063 LLM-Top-10 2025 plus Agentic 2026; vor dem Vergeben von `owasp:`-Tags je Paper die Version klaeren.
+- Venue/DOI-Angaben aus den PDFs (z. B. CAIS '26 bei 2605.05287, CCS '26 und NeurIPS 2024 bei 2509.15572/2402.11208) stammen aus den Paper-Koepfen und sind nicht gegen Crossref geprueft.

@@ -1,10 +1,12 @@
 # Suchprotokoll (Pilotsuche, Stand 13.10.2026)
 
+> Stand 13.10.2026, teils überholt (Quellenzahl, Tags). Aktueller Zählstand: team/STATUS.md.
+
 Ziel: Block 3 des Rechercheplans (threat modeling / reference architecture / enterprise) auf Recall prüfen und einen praktikablen Suchstring je Forschungsstrang festlegen. Skript: `tools/pilot_search.py`, Rohergebnis: `cache/pilot_search.json` (nicht versioniert).
 
 ## Methode
 - Datenbank: nur arXiv (API, Feld `all:`, durchsucht Titel, Abstract u. a.). IEEE, ACM, Springer, ScienceDirect, DBLP, Semantic Scholar sind **nicht** abgedeckt.
-- Referenzmenge: die 43 Quellen in `sources.csv` mit arXiv-ID.
+- Referenzmenge: die 43 Quellen in `data/sources.csv` mit arXiv-ID.
 - Recall = Anteil der Referenzquellen, die der String trifft (arXiv-API, `search_query` geschnitten mit `id_list`). Volumen = `totalResults` des Strings.
 
 ## Ergebnis

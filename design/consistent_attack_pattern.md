@@ -1,6 +1,6 @@
 # Das konsistente Angriffsmuster: Ergebnis der Negativsuche (Stand 13.10.2026)
 
-Angewandt nach `methodik/negative_search_method.md` auf den 296-Quellen-Korpus. Das ist die zentrale, standalone-fähige Aussage der Arbeit: **nicht** "es gibt eine einzelne ungeschlossene Lücke", sondern **ein wiederkehrendes Muster, das sich über jede einzelne Verteidigungsschicht in RAG/MCP/Agenten-Systemen zieht**, unabhängig vom konkreten Angriffsprimitiv.
+Angewandt nach `methodik/01_suche/negative_search_method.md` auf den 296-Quellen-Korpus. Das ist die zentrale, standalone-fähige Aussage der Arbeit: **nicht** "es gibt eine einzelne ungeschlossene Lücke", sondern **ein wiederkehrendes Muster, das sich über jede einzelne Verteidigungsschicht in RAG/MCP/Agenten-Systemen zieht**, unabhängig vom konkreten Angriffsprimitiv.
 
 ## Die Kernbeobachtung
 
@@ -20,7 +20,7 @@ Jede der folgenden, unabhängig voneinander entwickelten Verteidigungen wird **a
 
 ## Warum das für RAG+MCP+Multi-Tenant eine echte, noch nicht geschlossene Lücke ist
 
-Jede dieser Bestätigungen (Nasr et al., AutoDojo, Memory-SoK) bezieht sich auf **eine einzelne Verteidigungsschicht** (Prompt-Injection-Filter, Agenten-Tool-Policy, Gedächtnis-Validierung) **in einem einzelnen, meist nicht-Multi-Tenant-Kontext**. **Keine der drei** testet eine Verteidigung, die mehrere Schichten gleichzeitig kombiniert (Tenant-Filter **und** Rollentrennung **und** Protokoll-Härtung **und** Schema-Validierung) gegen einen Angreifer, der **adaptiv über mehrere Vertrauensgrenzen hinweg** agiert — also genau die Architektur aus `architecture_sketch.md` mit den Stufen C1–C4.
+Jede dieser Bestätigungen (Nasr et al., AutoDojo, Memory-SoK) bezieht sich auf **eine einzelne Verteidigungsschicht** (Prompt-Injection-Filter, Agenten-Tool-Policy, Gedächtnis-Validierung) **in einem einzelnen, meist nicht-Multi-Tenant-Kontext**. **Keine der drei** testet eine Verteidigung, die mehrere Schichten gleichzeitig kombiniert (Tenant-Filter **und** Rollentrennung **und** Protokoll-Härtung **und** Schema-Validierung) gegen einen Angreifer, der **adaptiv über mehrere Vertrauensgrenzen hinweg** agiert — also genau die Architektur aus `design/architecture_sketch.md` mit den Stufen C1–C4.
 
 Das ist die Negativsuche-Bestätigung nach Schritt 3/4 der Methode: **mehrere unabhängige Quellen aus verschiedenen Jahren/Gruppen (#106 USENIX 2026, #293 AutoDojo, #164 Memory-SoK, #287 OpenClaw-Eigenangabe) benennen denselben blinden Fleck** (nicht-adaptive, isolierte Evaluation überschätzt Robustheit) **in jeweils unterschiedlichen Teilsystemen** — aber niemand hat es für die **Kombination aller Schichten in einer Multi-Tenant-RAG+MCP-Architektur** gemessen. Die Lücke ist also nicht "eine Schicht fehlt", sondern "die *Interaktion zwischen den Schichten unter einem adaptiven, wissenden Angreifer* fehlt überall gleichzeitig".
 
@@ -29,7 +29,7 @@ Das ist die Negativsuche-Bestätigung nach Schritt 3/4 der Methode: **mehrere un
 Aus den bestätigten Einzellücken lässt sich ein wiederholbares Angriffsschema ableiten, das unabhängig vom konkreten LLM-Anbieter funktioniert, weil es nicht gegen ein Modell, sondern gegen die **Kombination von Architekturannahmen** zielt:
 
 1. **Aufklärung der Schichtkombination:** Welche Verteidigungen sind aktiv (Rollentrennung? Schema-Validierung? Tenant-Filter? Protokoll-Attestierung?) — jede einzeln öffentlich dokumentiert und einzeln "gelöst".
-2. **Payload, der innerhalb der schwächsten gemessenen Schicht bleibt:** z. B. Data-Structure-Injection, die ein gültiges Schema nicht verlässt (schließt an Faktor-7-Lücke aus `secure_blueprint.md` Abschnitt 6 an).
+2. **Payload, der innerhalb der schwächsten gemessenen Schicht bleibt:** z. B. Data-Structure-Injection, die ein gültiges Schema nicht verlässt (schließt an Faktor-7-Lücke aus `design/secure_blueprint.md` Abschnitt 6 an).
 3. **Ausnutzen der Schicht-Interaktion statt einer einzelnen Schicht:** die Payload übersteht die Rollentrennung (nicht direkt send_email, sondern ein Feld, das Agent 2 *vertrauensvoll* verarbeitet — exakt die vom OpenClaw-Autor selbst offen gelassene Lücke), nutzt dann den Service-Account-Pfad im Tool-Layer (H3), der durch den Tenant-Filter im Vector Store nicht abgedeckt ist.
 4. **Wiederholung/Anpassung (adaptiv):** Da keine der Einzelschichten gegen einen *wissenden* Angreifer getestet wurde, braucht es nur iterative Anpassung der Payload an die beobachtete Rückmeldung — exakt das AutoDojo/Nasr-et-al.-Muster, nur jetzt über die volle Kette statt über eine Schicht.
 
@@ -37,7 +37,7 @@ Das ist die "ein Verfahren, das (fast) immer funktioniert"-Eigenschaft, nach der
 
 ## Was das für die BA bedeutet
 
-Das ist die Formulierung, mit der die Arbeit steht: Nicht "wir haben eine neue Prompt-Injection-Variante gefunden", sondern **"wir zeigen empirisch, dass eine mehrschichtige Verteidigung (C1–C4), deren Einzelschichten alle bereits als wirksam publiziert wurden, unter einem adaptiven, schicht-übergreifenden Angreifer zusammenbricht — und dass dieses Muster sich durch die gesamte referenzierte Literatur zieht, sobald man gezielt danach sucht."** Das ist methodisch angreifbar machbar (Testplan in `attack_methodology.md`), empirisch messbar (Metriken in `architecture_sketch.md`), und bisher laut Negativsuche nicht geschlossen.
+Das ist die Formulierung, mit der die Arbeit steht: Nicht "wir haben eine neue Prompt-Injection-Variante gefunden", sondern **"wir zeigen empirisch, dass eine mehrschichtige Verteidigung (C1–C4), deren Einzelschichten alle bereits als wirksam publiziert wurden, unter einem adaptiven, schicht-übergreifenden Angreifer zusammenbricht — und dass dieses Muster sich durch die gesamte referenzierte Literatur zieht, sobald man gezielt danach sucht."** Das ist methodisch angreifbar machbar (Testplan in `methodik/03_analyse/attack_methodology.md`), empirisch messbar (Metriken in `design/architecture_sketch.md`), und bisher laut Negativsuche nicht geschlossen.
 
 ## Offene Prüfpunkte
 1. Diese Aussage beruht auf vier Quellen, die das Muster *für jeweils eine Schicht* bestätigen — keine davon bestätigt es *für die Kombination*. Das ist die Lücke, nicht ein bewiesener Fakt über die Kombination. Muss im Lab verifiziert werden, nicht nur behauptet.

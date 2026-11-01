@@ -16,7 +16,7 @@ Statt eines echten Graphen (zu aufwendig für 296 Quellen von Hand) nutzen wir e
 
 ## 3. Ablauf (vier Schritte)
 
-**Schritt 1 — Belegung füllen.** Für jede Quelle: welche Zellen deckt sie *tatsächlich* ab (nicht nur thematisch angrenzend)? Das ist strenger als die bisherigen Cluster-Tags in `sources.csv` — ein Paper über "Tool Poisoning" (Achse 1) in "MCP" (Achse 2) ist noch nicht automatisch in der Zelle "Multi-Tenant" (Achse 3), wenn es nur Single-Server-Szenarien testet.
+**Schritt 1 — Belegung füllen.** Für jede Quelle: welche Zellen deckt sie *tatsächlich* ab (nicht nur thematisch angrenzend)? Das ist strenger als die bisherigen Cluster-Tags in `data/sources.csv` — ein Paper über "Tool Poisoning" (Achse 1) in "MCP" (Achse 2) ist noch nicht automatisch in der Zelle "Multi-Tenant" (Achse 3), wenn es nur Single-Server-Szenarien testet.
 
 **Schritt 2 — Leere Zellen markieren.** Eine Kombination aus Achse 1 × 2 × 3 ohne Quelle ist ein *Kandidat*, keine bestätigte Lücke — das kann auch heißen "wir haben nicht gesucht" statt "es existiert nicht".
 
@@ -24,10 +24,10 @@ Statt eines echten Graphen (zu aufwendig für 296 Quellen von Hand) nutzen wir e
 
 **Schritt 4 — Konsistenzprüfung.** Erst wenn mehrere unabhängige Nachbar-Quellen (aus verschiedenen Forschungsgruppen/Jahren) denselben blinden Fleck beschreiben, gilt die Lücke als **strukturell** statt als Zufall einer einzelnen Arbeit. Das ist die Messlatte für die Methodik-Kapitel-Aussage "das ist kein Einzelfund, das ist ein Muster".
 
-## 4. Negativ-Suchstrings (Ergänzung zu `search_protocol.md`)
+## 4. Negativ-Suchstrings (Ergänzung zu `methodik/01_suche/search_protocol.md`)
 
 Positive Suche fragt "Attack X". Negativsuche fragt zusätzlich gezielt nach den Wörtern, mit denen Autoren ihre eigenen Lücken benennen:
-`"not evaluated"`, `"left for future work"`, `"remains open"`, `"we do not consider"`, `"out of scope"`, `"adaptive attacks are not"`, `"static evaluation"` + `"overestimate"`, `"multi-tenant"` in Kombination mit einem Negationswort in der Nähe. Diese Strings wurden in Phase 4 (`literature_gaps.md`) schon einmal genutzt; hier werden sie zur Standardprozedur, nicht zur Einzelaktion.
+`"not evaluated"`, `"left for future work"`, `"remains open"`, `"we do not consider"`, `"out of scope"`, `"adaptive attacks are not"`, `"static evaluation"` + `"overestimate"`, `"multi-tenant"` in Kombination mit einem Negationswort in der Nähe. Diese Strings wurden in Phase 4 (`methodik/03_analyse/literature_gaps.md`) schon einmal genutzt; hier werden sie zur Standardprozedur, nicht zur Einzelaktion.
 
 ## 5. Angewandtes Ergebnis dieser Runde
 

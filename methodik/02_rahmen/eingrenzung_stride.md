@@ -38,7 +38,7 @@ Eine Quelle kommt in den Korpus (`scr:include`) nur, wenn **alle** gelten:
 
 Ausgeschlossen: `layer:hw` (Bit-Overflow, Speicherfehler, Side Channels auf Hardware), außer sie ist als Annahme in Stufe 2 gesetzt ("Hardware vertrauenswürdig"); reine Modell-Fähigkeits- oder Benchmark-Papers; Papers ohne Angriff oder Gegenmaßnahme.
 
-Sättigung: pro Zelle der Matrix (Abschnitt 4) genügt zunächst **eine** belastbare Quelle, mehr nur bei Widerspruch. Neue Suchrunden nur für **leere Zellen**. Sind drei Suchrunden in Folge ohne neuen Treffer für eine Zelle, ist sie gesättigt und wird als Negativbefund protokolliert (`methodik/negative_search_method.md`).
+Sättigung: pro Zelle der Matrix (Abschnitt 4) genügt zunächst **eine** belastbare Quelle, mehr nur bei Widerspruch. Neue Suchrunden nur für **leere Zellen**. Sind drei Suchrunden in Folge ohne neuen Treffer für eine Zelle, ist sie gesättigt und wird als Negativbefund protokolliert (`methodik/01_suche/negative_search_method.md`).
 
 ## 4. Matrix zur Steuerung (Zellen = Anzahl Quellen, später zu füllen)
 
@@ -53,7 +53,7 @@ Sättigung: pro Zelle der Matrix (Abschnitt 4) genügt zunächst **eine** belast
 | TB7 Modellbeschaffung (neu) | | | | | | |
 | TB8 Anbieter/Egress (neu, P2/P3) | | | | | | |
 
-Vorbefüllung aus Bestehendem (Hypothese, `architecture_sketch.md`): TB3/TB4 → T, I; RAGLeak → TB7, T und I.
+Vorbefüllung aus Bestehendem (Hypothese, `design/architecture_sketch.md`): TB3/TB4 → T, I; RAGLeak → TB7, T und I.
 
 ## 5. Nächste Schritte
 - [ ] Autor bestätigt `layer:`/`pasta:`/`prof:`-Schema und Stopp-Regel.

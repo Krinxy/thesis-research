@@ -60,12 +60,12 @@ SEL = {
     "2605.31042": ("E Agent/MCP-Backdoor", "MITIGATIONS", "7", "trojan-backdoor; agentic-harness; defense", "mittel"),
     "2604.04426": ("E Agent/MCP-Backdoor", "MITIGATIONS", "7", "network-guardrail; supply-chain-injection", "mittel"),
     "2610.07510": ("E Agent/MCP-Backdoor", "THREATS", "4,5", "backdoor-persistence; agent-post-training", "mittel"),
-    # Rahmen: PASTA / Threat Modeling (aus methodik/pasta_threat_modeling.md, dort per API geprueft)
+    # Rahmen: PASTA / Threat Modeling (aus methodik/02_rahmen/pasta_threat_modeling.md, dort per API geprueft)
     "2508.10043": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "3,4", "STRIDE; PASTA; agentic-AI; threat-model", "Rahmen"),
     "2506.23260": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "4,5", "threat-model; agent-workflows; retrieval-poisoning", "Rahmen"),
     "2604.05969": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "3,4", "formal-MCP-model; threat-taxonomy", "Rahmen"),
     "2604.13849": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "4,5", "MCP-threat-intel; STRIDE; OWASP-mapping", "Rahmen"),
-    # Erweiterung 2026-10-24 (Paper-Scout, Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/suchlog_pasta_llm.md)
+    # Erweiterung 2026-10-24 (Paper-Scout, Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/01_suche/suchlog_pasta_llm.md)
     "2603.06051": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "3,4", "LINDDUN; GenAI; privacy-threat-model", "Rahmen"),
     "2504.19956": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "3,4", "agentic-AI; threat-model; mitigation-framework; enterprise", "Rahmen"),
     "2605.10763": ("F PASTA/Threat-Modeling", "FOUNDATIONS", "4,7", "agentic-AI; threat-modeling; attack-trees; risk-assessment", "Rahmen"),
@@ -122,12 +122,12 @@ def main():
 
     norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
     known_arx, known_titles = set(), set()
-    for r in csv.DictReader(open(ROOT / "dryrun.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(ROOT / "data" / "dryrun.csv", encoding="utf-8")):
         known_arx.add(r["arxiv"])
         known_titles.add(norm(r["title"]))
-    for r in csv.DictReader(open(ROOT / "zotero_extras.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(ROOT / "data" / "zotero_extras.csv", encoding="utf-8")):
         known_titles.add(norm(r["title"]))
-    zl = (ROOT / "zotero_library.json").read_text(encoding="utf-8")
+    zl = (ROOT / "data" / "zotero_library.json").read_text(encoding="utf-8")
     zl_norm = norm(zl)
 
     rows, dups = [], []
@@ -184,7 +184,7 @@ def main():
 
     kc = wb.create_sheet("Korpus (bestehend)")
     kc.append(["Nr", "Titel", "Jahr", "Kategorie (Report)", "arXiv", "DOI", "Sterne Abstract", "Sterne Conclusion", "Gesamt (Schnitt)", "Notizen"])
-    for r in csv.DictReader(open(ROOT / "sources_verified.csv", encoding="utf-8")):
+    for r in csv.DictReader(open(ROOT / "data" / "sources_verified.csv", encoding="utf-8")):
         i = kc.max_row + 1
         kc.append([r["id"], r["v_title"] or r["title"], r["v_year"] or r["year"], r["category"], r["arxiv"], r["v_doi"] or r["doi"],
                    None, None, f'=IF(AND(G{i}<>"",H{i}<>""),AVERAGE(LEN(G{i}),LEN(H{i})),"")', None])
@@ -198,8 +198,8 @@ def main():
     kc.auto_filter.ref = f"A1:J{kc.max_row}"
     wb.save(ROOT / "paper_ratings.xlsx")
 
-    start = max(int(r["id"]) for r in csv.DictReader(open(ROOT / "dryrun.csv", encoding="utf-8"))) + 1
-    with open(ROOT / "dryrun_ragleak.csv", "w", newline="", encoding="utf-8") as f:
+    start = max(int(r["id"]) for r in csv.DictReader(open(ROOT / "data" / "dryrun.csv", encoding="utf-8"))) + 1
+    with open(ROOT / "data" / "dryrun_ragleak.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "item_type", "target_collection", "planned_corpus_collections", "title", "authors", "year", "doi", "arxiv", "venue", "url", "tags", "verify_status", "needs_manual", "notes"])
         for k, (aid, grp, coll, pasta, themes, near, p) in enumerate(rows):
@@ -207,7 +207,7 @@ def main():
                         "arXiv", f"https://arxiv.org/abs/{aid}", "scr:unsicher|src:preprint|peer:no", "ok (arXiv-API)",
                         "ev:, owasp:, stride: manuell; Venue/Peer pruefen",
                         f"{grp}; PASTA {pasta}; Journal-Ref/Comment: {p['journal_ref'] or p['comment'] or '-'}"[:300]])
-    print(len(rows), "Zeilen -> paper_ratings.xlsx und dryrun_ragleak.csv")
+    print(len(rows), "Zeilen -> paper_ratings.xlsx und data/dryrun_ragleak.csv")
 
 
 if __name__ == "__main__":

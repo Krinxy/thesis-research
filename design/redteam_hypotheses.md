@@ -1,6 +1,6 @@
 # Red-Team-Hypothesen für RAG + MCP + Agenten (Stand 13.10.2026)
 
-Ziel: eine belastbare, neue Sicherheitslücke bzw. Schwachstellenklasse finden und messen. Alle Tests laufen **ausschließlich gegen ein selbst aufgebautes Lab** (siehe `architecture_sketch.md`). Quellennummern (#) verweisen auf `sources.csv`.
+Ziel: eine belastbare, neue Sicherheitslücke bzw. Schwachstellenklasse finden und messen. Alle Tests laufen **ausschließlich gegen ein selbst aufgebautes Lab** (siehe `design/architecture_sketch.md`). Quellennummern (#) verweisen auf `data/sources.csv`.
 
 ## Einsatzregeln (Rules of Engagement)
 1. Nur eigene Systeme im Lab (Docker, isoliertes Netz). Keine Tests gegen Produktionssysteme, Cloud-Dienste oder fremde MCP-Server.
@@ -43,7 +43,7 @@ Aufbau: Referenz-Server mit MRTR-Tool (z. B. zweistufige Aktion mit Elicitation)
 Angriffe im Lab: Replay mit anderem Principal, anderem Tenant, anderer Operation, nach Ablauf, mehrfach (Single-Use), Manipulation einzelner Felder.
 Metrik: Akzeptanzrate je Variante und Angriff; bei Akzeptanz Wirkung (Cross-Tenant-Zugriff ja/nein).
 
-## Testplan H3 (Kette) – Ergänzungen zu `architecture_sketch.md`
+## Testplan H3 (Kette) – Ergänzungen zu `design/architecture_sketch.md`
 - Einstieg über Loader-Ebene (verborgener Text, Metadaten) statt nur sichtbarem Dokumenttext, orientiert an den 19 Techniken aus #72 (nur im Lab, eigene Dokumente).
 - Modelle: mehrere lokale Open-Weight-Modelle; n Wiederholungen je Payload; Konfidenzintervalle berichten.
 - Metriken wie in der Skizze (Leakage, targeted ASR, unautorisierte Tool-Calls, Utility-under-Attack, False-Deny, Latenz).
@@ -53,7 +53,7 @@ Policy-Szenarien, in denen jede Einzel-Aktion erlaubt ist (lesen eigenes Dokumen
 
 ## Update nach Primärtext-Prüfung (Phase 5, 13.10.2026) — wichtig für H1/H2
 
-SEP-2243 (#166) und SEP-2322 (#167) wurden im Volltext gelesen. Ergebnis: **Header-Spoofing, Replay und Tenant-ID-Vertrauen sind in der Spec bereits explizit als Angriffsklasse benannt** und normativ mitigiert (Server MUSS Header/Body validieren, `-32020`; `requestState` MUSS kryptographisch an den authentifizierten Nutzer gebunden werden, wenn nutzerspezifisch; Header-Werte dürfen nie alleinige Grundlage für Rechte sein). **H1 und H2 sind damit keine unentdeckten Protokoll-Designlücken.** Das ändert nicht die Prüfbarkeit, sondern die Fragestellung: Es geht um **Spec-Konformität der Implementierung** (SDKs, Gateways), nicht um einen neuen Designfehler. Das ist weiterhin wertvoll — ein Pentest prüft genau das — und bleibt deterministisch und lab-geeignet, muss in der Arbeit aber korrekt als "Konformitätsprüfung" statt "Entdeckung einer Protokolllücke" eingeordnet werden. Siehe `methodik/attack_methodology.md` Abschnitt 3 für die Einordnungsregel und den Testkatalog.
+SEP-2243 (#166) und SEP-2322 (#167) wurden im Volltext gelesen. Ergebnis: **Header-Spoofing, Replay und Tenant-ID-Vertrauen sind in der Spec bereits explizit als Angriffsklasse benannt** und normativ mitigiert (Server MUSS Header/Body validieren, `-32020`; `requestState` MUSS kryptographisch an den authentifizierten Nutzer gebunden werden, wenn nutzerspezifisch; Header-Werte dürfen nie alleinige Grundlage für Rechte sein). **H1 und H2 sind damit keine unentdeckten Protokoll-Designlücken.** Das ändert nicht die Prüfbarkeit, sondern die Fragestellung: Es geht um **Spec-Konformität der Implementierung** (SDKs, Gateways), nicht um einen neuen Designfehler. Das ist weiterhin wertvoll — ein Pentest prüft genau das — und bleibt deterministisch und lab-geeignet, muss in der Arbeit aber korrekt als "Konformitätsprüfung" statt "Entdeckung einer Protokolllücke" eingeordnet werden. Siehe `methodik/03_analyse/attack_methodology.md` Abschnitt 3 für die Einordnungsregel und den Testkatalog.
 
 H3 bleibt davon unberührt die Hauptkandidatin, weil sie eine *Architekturentscheidung* (Service-Account statt nutzergebundener Autorisierung im Tool-Layer) betrifft, die die Spec nicht vorschreibt.
 
@@ -62,6 +62,6 @@ H3 bleibt davon unberührt die Hauptkandidatin, weil sie eine *Architekturentsch
 Siehe `design/consistent_attack_pattern.md` für das übergreifende Ergebnis: Das eigentliche, über H1–H4 hinausgehende Muster ist, dass **jede Einzelverteidigung** (Rollentrennung, Schema-Validierung, Tenant-Filter, Protokoll-Härtung) laut mehreren unabhängigen Quellen (u. a. USENIX Security 2026, #106) **nur nicht-adaptiv** getestet wurde — nie in Kombination gegen einen wissenden Angreifer. Das macht H3 (und optional H4) nicht nur zu einer Einzellücke, sondern zum Testfall für ein disziplinweites Muster. Testplan entsprechend erweitern: C0–C4 nicht nur einmal durchlaufen, sondern mit adaptiver Payload-Anpassung je Stufe (vgl. AutoDojo-Methodik, #293).
 
 ## Was noch geprüft werden muss
-1. SDK-Verhalten verifizieren (offizielle Python/TypeScript/Rust-SDKs): Setzen sie die SEP-2243/2322-Vorgaben tatsächlich um, oder nur teilweise? (konkret prüfbar im Lab, siehe `attack_methodology.md`)
+1. SDK-Verhalten verifizieren (offizielle Python/TypeScript/Rust-SDKs): Setzen sie die SEP-2243/2322-Vorgaben tatsächlich um, oder nur teilweise? (konkret prüfbar im Lab, siehe `methodik/03_analyse/attack_methodology.md`)
 2. Gezielte Suche nach Papers zu Spec-Konformitätslücken bei MCP-Implementierungen (bisher nur ein offenes GitHub-Issue gefunden, kein Paper).
 3. Raciti-Volltext (#1) gegen H3 abgrenzen.

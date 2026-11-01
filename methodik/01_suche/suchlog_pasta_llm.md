@@ -2,7 +2,7 @@
 
 Datum der Suche: 2026-10-24. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, bis 100 Treffer je Anfrage, Tool `tools/arxiv_harvest.py`). Rohdaten (alle Treffer inkl. Metadaten, je Anfrage die ID-Liste): `cache/suche_pasta_llm_raw.json`. Metadaten ausschliesslich aus der API. Es wurde nur Titel/Abstract/Kategorie-Index durchsucht (`all:` = alle Felder inkl. Titel/Abstract/Kommentar, nicht Volltext). Andere Datenbanken (Google Scholar, Semantic Scholar, IEEE, ACM, Springer) wurden NICHT durchsucht.
 
-Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer, `ausgewaehlt` = davon als neue Kandidaten in `paper_ratings.xlsx` / `dryrun_ragleak.csv` aufgenommen (nach Dedup gegen dryrun.csv, dryrun_ragleak.csv, sources.csv, sources_verified.csv, zotero_extras.csv, zotero_library.json per arXiv-ID und normalisiertem Titel).
+Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer, `ausgewaehlt` = davon als neue Kandidaten in `paper_ratings.xlsx` / `data/dryrun_ragleak.csv` aufgenommen (nach Dedup gegen data/dryrun.csv, data/dryrun_ragleak.csv, data/sources.csv, data/sources_verified.csv, data/zotero_extras.csv, data/zotero_library.json per arXiv-ID und normalisiertem Titel).
 
 | ID | Suchstring | total | abgerufen | ausgewaehlt |
 |---|---|---|---|---|

@@ -4,14 +4,14 @@ Zweck: Venue/Peer-Review der Preprints pruefen (arxiv eprint vs. article/inproce
 Token NUR aus Umgebungsvariable ADS_API_TOKEN (https://ui.adsabs.harvard.edu/user/settings/token).
 Nur Lesen, schreibt cache/ads_enrich.csv; Zotero bleibt unberuehrt.
 STATUS: ungetestet (kein Token in der Sitzung vorhanden).
-Aufruf: python -I tools/ads_enrich.py [dryrun_ragleak.csv]
+Aufruf: python -I tools/ads_enrich.py [data/dryrun_ragleak.csv]
 """
 import csv, json, os, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 tok = os.environ.get("ADS_API_TOKEN") or sys.exit("ADS_API_TOKEN fehlt")
-src = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "dryrun_ragleak.csv")
+src = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "data/dryrun_ragleak.csv")
 ids = [r["arxiv"] for r in csv.DictReader(open(src, encoding="utf-8")) if r["arxiv"]]
 out = []
 for i in range(0, len(ids), 40):

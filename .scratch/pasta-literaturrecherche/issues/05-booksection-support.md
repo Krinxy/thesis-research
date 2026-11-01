@@ -4,6 +4,6 @@ Status: needs-triage
 Category: enhancement
 Blocked by: -
 
-tools/zotero_push.py kennt bookSection nicht. Ergaenzen (bookTitle, DOI), dann 10.1007/978-3-031-92833-8_14 und 10.1007/978-3-032-05188-2_15 per Crossref in dryrun.csv und Dry-Run, nach Freigabe pushen.
+tools/zotero_push.py kennt bookSection nicht. Ergaenzen (bookTitle, DOI), dann 10.1007/978-3-031-92833-8_14 und 10.1007/978-3-032-05188-2_15 per Crossref in data/dryrun.csv und Dry-Run, nach Freigabe pushen.
 
 ## Comments

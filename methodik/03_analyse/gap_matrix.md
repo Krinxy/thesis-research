@@ -1,6 +1,8 @@
 # Gap-Matrix (aktualisiert 13.10.2026, Phase 2)
 
-Legende: ● gut belegt · ◐ teilweise/einzeln · ○ nicht gefunden · Nummern = Zeilen in `sources.csv`. Änderungen gegenüber Phase 1 sind mit (neu) oder (korrigiert) markiert.
+> Stand 13.10.2026, teils überholt (Quellenzahl, Tags). Aktueller Zählstand: team/STATUS.md.
+
+Legende: ● gut belegt · ◐ teilweise/einzeln · ○ nicht gefunden · Nummern = Zeilen in `data/sources.csv`. Änderungen gegenüber Phase 1 sind mit (neu) oder (korrigiert) markiert.
 
 | Bedrohung (OWASP) | Mitigation | Empirisch V/N | Enterprise/On-Prem/Multi-Tenant | Threat Modeling | LINDDUN/DSGVO | Lückentyp |
 |---|---|---|---|---|---|---|
