@@ -330,6 +330,48 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #339: Autoren im Report leer, ergaenzt aus arXiv: Xuanqi Gao; Siyi Xie; Juan Zhai ...
 - #340: Autoren im Report leer, ergaenzt aus arXiv: Javier Noé Ramos Silva; Peter J. Burke
 
+## PASTA-Quellenrunde (22.10.2026)
+- #341-359 (ohne #342, #349, #353, bereits in Zotero): Metadaten per arXiv-API bzw. Crossref (Buch #359). Noch nicht gepusht.
+- #359 (PASTA-Buch): Crossref schreibt Ucedavélez, die Notiz bisher UcedaVélez; Volltext und Peer-Review-Status nicht geprueft (peer:no als Vorsicht).
+- #344: Abstract nennt MAESTRO (7 Layer), nicht PASTA-Stufen; "STRIDE/PASTA statisch" nur aus Suchtreffer, Volltext offen.
+- Relevanz-Einordnung (Stufe 3-7) in notes ist meine Lesart, nicht aus den Papern verifiziert. Keine owasp:-Tags vergeben (manuell vom Autor).
+- tools/zotero_push.py: Itemtyp book (DOI, publisher) ergaenzt.
+- Nicht aufgenommen (Randtreffer): ThreatGPT, AAGATE, A2A-Paper, Robotik-Threat-Modeling; bei Bedarf nachziehen.
+
+## PASTA-Runde 2 (22.10.2026)
+- #360-379: 12 arXiv (API) + 8 Crossref (DOI), Dry-Run 0 Duplikate, gepusht in 01_Inbox mit scr:unsicher.
+- Crossref-Items peer:yes nur aus Crossref-Typ (journal-article/proceedings-article); Review-Verfahren nicht einzeln geprueft. Titel/Autoren aus Crossref.
+- #368 (Cisco-Report) ist Vendor-Report auf arXiv; src ggf. auf grey umstellen. #361 (CNTMF) ist nicht LLM-bezogen, nur PASTA-Beispiel.
+- Crossref nicht aufgenommen: Naik (TechRxiv-Vergleich STRIDE/DREAD/VAST/PASTA/OCTAVE, Preprint ausserhalb arXiv), Thakur (IoT), Davis (Wasser), SSRN-Treffer; bei Bedarf nachziehen.
+- Mapping auf PASTA-Stufen in notes = meine Lesart.
+
+## Vollstaendiger Push (22.10.2026)
+- Alle 376 Zeilen aus dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
+- Darunter 31 "unverifiziert" und 10 "titel-abweichung": in Zotero, aber Metadaten dort nicht belegt; vor Nutzung im Text manuell pruefen (siehe jeweilige Eintraege oben).
+
+## PASTA-Runde 3 (22.10.2026)
+- #380-388: 9 arXiv-Quellen (API-geprueft), 0 Duplikate, in 01_Inbox mit scr:unsicher.
+- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/pasta_threat_modeling.md.
+- Semantic-Scholar-Abfrage lieferte in diesem Lauf kein Ergebnis (Timeout); nicht ausgewertet.
+
+## PASTA-Runde 4 (22.10.2026)
+- #389-406: 13 Crossref-DOIs (Metadaten per Crossref) + 5 arXiv (API). Fund ueber OpenAlex-Suche (6 Suchstrings zu PASTA/risk-centric, 2 Seiten je String, 269 Treffer ohne Duplikat, daraus 18 handverlesen). 0 Duplikate, gepusht in 01_Inbox, scr:unsicher.
+- PASTA-Bezug dieser Items nur aus dem Suchtreffer abgeleitet, Volltext nicht geprueft. Items mit klarem PASTA im Titel: #393, #394.
+- #394 (IJISRT): Venue niedrige Reputation, kritisch lesen. peer:yes bei allen Crossref-Items nur aus Crossref-Typ.
+- Nicht aufgenommen: ~250 OpenAlex-Treffer (IoT, Fahrzeuge, Energie, Zenodo-Records zu PASTA fuer Forschungsrepositories); bei Bedarf nachziehen.
+- Semantic Scholar: HTTP 429 (Rate-Limit) in allen Versuchen, nicht ausgewertet.
+
+## PASTA-Runde 5, Snowballing (22.10.2026)
+- Methode: OpenAlex-Referenzlisten von 8 Seeds (Thremolia, Konev-Survey, Nweke-Review, 2506.23260 u. a.; bei 4 Seeds lieferte OpenAlex keine Referenzen) plus 60 Werke, die das PASTA-Buch ab 2024-06 zitieren. Daraus 14 handverlesen, Metadaten per Crossref.
+- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
+- Uebersprungen, weil Itemtyp bookSection im Push-Skript fehlt: 10.1007/978-3-031-92833-8_14 (Automation vs. Mensch im Threat Modeling) und 10.1007/978-3-032-05188-2_15 (Threat-Extraktion mit LLM-Agenten). Auf Wunsch Skript erweitern.
+- PASTA-Bezug aus Zitationsbeziehung, nicht aus Volltext geprueft.
+
+## PASTA-Runde 6, Suche entlang der 7 Stufen (22.10.2026)
+- 25 arXiv-Suchstrings, je 3-4 pro Stufe (Folie), jeweils mit LLM/Agent/MCP/RAG-Kontext; Zeitfenster ab 2024-09. #419-440 (22 Quellen) per arXiv-API geprueft, gepusht in 01_Inbox, scr:unsicher.
+- Die Stufen-Zuordnung in notes (Stufe 1-7) ist meine Lesart aus Titel/Abstract-Treffer, nicht aus dem Volltext. Stufe 1 und 2 sind duenn belegt (Compliance/Scope-Literatur fuer Agenten kaum vorhanden), Stufe 5 (Vulnerability/CVSS) ebenfalls: nur 2 passende Treffer.
+- Nicht aufgenommen: Randtreffer ohne Security-/Threat-Bezug (Finanz-, Medizin-, Fahrzeug-Agenten), Code-Vulnerability-Detection-Paper.
+
 ## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/suchlog_pasta_llm.md)
 
 - 25 neue Kandidaten in dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
