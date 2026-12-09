@@ -24,6 +24,11 @@ app.Use(async (ctx, next) =>
 {
     var host = ctx.Request.Host.Value;
     if (host != $"127.0.0.1:{opt.Port}" && host != $"localhost:{opt.Port}") { ctx.Response.StatusCode = 403; return; }
+    // Fremde Webseiten duerfen keine Daten ziehen (auch keine Skripteinbindung): Fetch-Metadata pruefen.
+    var site = ctx.Request.Headers["Sec-Fetch-Site"].ToString();
+    if (site != "" && site != "same-origin" && site != "none") { ctx.Response.StatusCode = 403; return; }
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    ctx.Response.Headers["Cross-Origin-Resource-Policy"] = "same-origin";
     if (ctx.Request.Method == "POST")
     {
         var origin = ctx.Request.Headers.Origin.ToString();
@@ -40,6 +45,14 @@ app.MapGet("/", async ctx =>
     if (opt.Ui is not null && File.Exists(opt.Ui)) { await ctx.Response.WriteAsync(await File.ReadAllTextAsync(opt.Ui)); return; }
     using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("index.html")!;
     await s.CopyToAsync(ctx.Response.Body);
+});
+app.MapGet("/m/{name}.js", (string name) =>
+{
+    if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^[a-z0-9_\-]{1,40}$")) return Results.NotFound();
+    using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream($"m/{name}.js");
+    if (s is null) return Results.NotFound();
+    using var r = new StreamReader(s);
+    return Results.Content(r.ReadToEnd(), "application/javascript; charset=utf-8");
 });
 app.MapGet("/api/health", () => Results.Json(new { ok = true, vault }));
 app.MapGet("/api/state", () => Results.Content(File.Exists(statePath) ? File.ReadAllText(statePath) : "{}", "application/json"));

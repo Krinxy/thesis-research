@@ -12,6 +12,7 @@ Ein lokales Werkzeug (C#, .NET 10, eine Datei je Plattform), das eine lange Arbe
 - Daten kommen aus dem Vault-Repo `thesis-research`: `tools/build_journey.py` (Python-Variante des Journal-Index), `tools/export_data.py` (Papers aus `paper_ratings.xlsx`, CVEs aus `methodik/03_analyse/vektordb_cves.md`).
 
 ## Bauen, starten, testen
+Schnellstart: `run.cmd` (Windows) oder `sh run.sh` (Linux) im Ordner `accelerator`; der übergeordnete Ordner ist der Vault.
     dotnet publish -c Release -r win-x64   -o out/win-x64
     dotnet publish -c Release -r linux-x64 -o out/linux-x64
     out/win-x64/accelerator.exe --vault ../ --port 8765 --no-open     (aus dem Ordner accelerator im Vault)
@@ -25,7 +26,7 @@ Ein Modul ist eine JS-Datei in `wwwroot/m/`. Sie wird vor dem Hauptskript gelade
     window.EXT = window.EXT || [];
     window.EXT.push({ view:"v20", label:"Papers", fn:function(){ document.getElementById("v20").innerHTML = "..."; }, desc:"Kurzbeschreibung", group:"Recherche", after:"Literatur" });
 Im Hauptskript stehen zur Verfügung (erst zur Laufzeit von `fn` aufrufen): `S` (Zustand), `sv()`, `e()` (HTML-Escape), `ACC.noteBox(id,titel)` (Markdown-Notiz an einer Stelle, wird automatisch gespeichert), `ACC.md(text)`, `window.PAPERS`, `window.CVES`, `window.JOURNEY`. Eigene Schlüssel in `S` mit Präfix, damit sie nicht mit vorhandenen kollidieren (Beispiel für einen früheren Konflikt: `k0` und `k1`).
-Die Module `m/papers.js`, `m/cves.js`, `m/threats.js` werden in `index.html` schon eingebunden, existieren aber noch nicht (404 ist harmlos).
+Die Module `m/papers.js`, `m/cves.js`, `m/threats.js` werden in `index.html` schon eingebunden, existieren aber noch nicht (404 ist harmlos). Der Server liefert Dateien aus `wwwroot/m/` aus (sie werden beim Bauen eingebettet).
 
 ## Regeln des Eigentümers
 - Git: kein Co-Authored-By und keine Session-Zeilen in Commit-Nachrichten. Push auf `master` nur auf ausdrückliche Ansage. Keine Worktrees, keine Nebenzweige.
@@ -50,5 +51,5 @@ Die Module `m/papers.js`, `m/cves.js`, `m/threats.js` werden in `index.html` sch
 ## Bekannte Schwächen
 - Themenzuordnung im Tagebuch ist eine einfache Stichwortregel.
 - Die Ampel je Bereich ist von Hand gesetzt (Konstante `AREAS` in `index.html`), der Fortschritt kommt aus den Häkchen.
-- Keine Anmeldung: nie außerhalb des eigenen Rechners freigeben.
+- Keine Anmeldung: nie außerhalb des eigenen Rechners freigeben. Schutz gegen fremde Webseiten: Host-, Origin- und Fetch-Metadata-Prüfung (Befund einer Sicherheitsprüfung, behoben).
 - Mausbedienung (Ziehen im Zeitplan, Board, Puzzle, Skizzenblock) wurde nur per Logiktest geprüft.
