@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA Meilensteine</title>
+<style>
+:root{
+  --bg:#f7f8fa;
+  --surface:#ffffff;
+  --surface-alt:#f1f3f7;
+  --surface-hover:#e9edf5;
+  --surface-active:#e6effd;
+  --surface-paper:#f8f9fb;
+  --ink:#172b4d;
+  --ink-2:#253858;
+  --mute:#505f79;
+  --line:#dfe3eb;
+  --line-strong:#b8c1d1;
+  --focus:#2684ff;
+  --acc:#0052cc;
+  --acc-hover:#0747a6;
+  --acc-solid:#0052cc;
+  --acc-solid-ink:#ffffff;
+  --acc-soft:#deebff;
+  --acc-2:#403294;
+  --acc-3:#2b6cb0;
+  --ok:#1b6b46;
+  --ok-bg:#e3f5ec;
+  --ok-bd:#8fd1b0;
+  --warn:#7a4e00;
+  --warn-bg:#fef6df;
+  --warn-bd:#e3be5a;
+  --err:#b42318;
+  --err-bg:#fdecec;
+  --err-bd:#f2a7a1;
+  --neut:#42526e;
+  --neut-bg:#ebeef3;
+  --neut-bd:#c1c7d0;
+  --ph-d1:#0052cc;
+  --ph-d2:#403294;
+  --ph-d3:#1b6b46;
+  --ph-d4:#2b598f;
+  --st-safe:#1b6b46;
+  --st-checked:#0052cc;
+  --st-read:#3b5bdb;
+  --st-abstract:#505f79;
+  --st-open:#9a5b00;
+  --st-verify:#b42318;
+  --st-missing:#64748b;
+  --pt-claim:#0052cc;
+  --pt-method:#1b6b46;
+  --pt-num:#b45309;
+  --pt-gap:#b42318;
+  --pt-counter:#5243aa;
+  --pt-def:#2b6cb0;
+  --chart-a:#0052cc;
+  --chart-b:#1b6b46;
+  --chart-paper:#94a3b8;
+  --chart-paper-part:#cbd5e1;
+  --chart-paper-stroke:#475569;
+  --chart-grid:#e2e8f0;
+  --chart-today:#c2510a;
+  --chart-deadline:#b42318;
+  --tb-stroke:#5243aa;
+  --radar-now-fill:rgba(0,82,204,.18);
+  --radar-target-fill:rgba(194,81,10,.09);
+  --eco-0:#f1f3f7;--eco-0-ink:#172b4d;
+  --eco-1:#dce9fe;--eco-1-ink:#172b4d;
+  --eco-2:#a8c9fc;--eco-2-ink:#172b4d;
+  --eco-3:#2b71e0;--eco-3-ink:#ffffff;
+  --eco-4:#0052cc;--eco-4-ink:#ffffff;
+  --rad-sm:6px;
+  --rad:8px;
+  --rad-lg:12px;
+  --sh-sm:0 1px 2px rgba(23,43,77,.05);
+  --sh-md:0 4px 12px rgba(23,43,77,.08),0 1px 3px rgba(23,43,77,.04);
+  --sh-lg:0 12px 28px rgba(23,43,77,.14),0 2px 6px rgba(23,43,77,.06);
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:Georgia,"Charter","Times New Roman",serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+[data-theme="dark"]{
+  --bg:#0f141b;
+  --surface:#161d27;
+  --surface-alt:#1c2532;
+  --surface-hover:#232e3e;
+  --surface-active:#1b3152;
+  --surface-paper:#131a23;
+  --ink:#e6ecf5;
+  --ink-2:#c8d3e3;
+  --mute:#94a3b8;
+  --line:#2a3546;
+  --line-strong:#3e4d63;
+  --focus:#4c9aff;
+  --acc:#66a3ff;
+  --acc-hover:#93c5fd;
+  --acc-solid:#1d5fd6;
+  --acc-solid-ink:#ffffff;
+  --acc-soft:#1a3254;
+  --acc-2:#9f94f5;
+  --acc-3:#60a5fa;
+  --ok:#4ade80;
+  --ok-bg:#113022;
+  --ok-bd:#236b48;
+  --warn:#fbbf24;
+  --warn-bg:#33250b;
+  --warn-bd:#7a5612;
+  --err:#f87171;
+  --err-bg:#38161a;
+  --err-bd:#8a2c32;
+  --neut:#cbd5e1;
+  --neut-bg:#1f2937;
+  --neut-bd:#475569;
+  --ph-d1:#1d5fd6;
+  --ph-d2:#5243aa;
+  --ph-d3:#16794c;
+  --ph-d4:#2b598f;
+  --st-safe:#4ade80;
+  --st-checked:#66a3ff;
+  --st-read:#818cf8;
+  --st-abstract:#94a3b8;
+  --st-open:#fbbf24;
+  --st-verify:#f87171;
+  --st-missing:#64748b;
+  --pt-claim:#66a3ff;
+  --pt-method:#4ade80;
+  --pt-num:#fbbf24;
+  --pt-gap:#f87171;
+  --pt-counter:#a78bfa;
+  --pt-def:#60a5fa;
+  --chart-a:#4c9aff;
+  --chart-b:#34d399;
+  --chart-paper:#475569;
+  --chart-paper-part:#334155;
+  --chart-paper-stroke:#94a3b8;
+  --chart-grid:#2a3546;
+  --chart-today:#f97316;
+  --chart-deadline:#f87171;
+  --tb-stroke:#a78bfa;
+  --radar-now-fill:rgba(96,165,250,.24);
+  --radar-target-fill:rgba(249,115,22,.14);
+  --eco-0:#1c2532;--eco-0-ink:#e6ecf5;
+  --eco-1:#192f52;--eco-1-ink:#e6ecf5;
+  --eco-2:#1d427d;--eco-2-ink:#ffffff;
+  --eco-3:#2563eb;--eco-3-ink:#ffffff;
+  --eco-4:#1d4ed8;--eco-4-ink:#ffffff;
+  --sh-sm:0 1px 2px rgba(0,0,0,.28);
+  --sh-md:0 4px 14px rgba(0,0,0,.38),0 1px 3px rgba(0,0,0,.24);
+  --sh-lg:0 14px 32px rgba(0,0,0,.52),0 2px 8px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc-solid);cursor:pointer;flex:0 0 auto}
+.hide{display:none!important}
+.ov,.nar{max-width:72ch}
+.sub{color:var(--mute);margin:0 0 24px;font-size:15px;line-height:1.55;max-width:72ch}
+.note{font-size:13.5px;color:var(--mute);line-height:1.55;margin:10px 0}
+.note b{color:var(--ink)}
+.cap{font:italic 12.5px/1.5 var(--font-sans);color:var(--mute);margin:8px 0 18px}
+.cap .warn,.gt .warn{color:var(--err);font-weight:600}
+
+/* Top Bar */
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-sm)}
+.logo{background:var(--acc-solid);color:var(--acc-solid-ink);font:700 12px/1 var(--font-sans);padding:6px 9px;border-radius:var(--rad-sm);letter-spacing:.06em;flex-shrink:0}
+.tt1{font:600 14.5px/1.2 var(--font-serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.cs{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);flex-shrink:0}
+.cs label{white-space:nowrap}
+.cs select{max-width:210px;min-height:38px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:4px 10px;font-size:13px;background:var(--surface);cursor:pointer}
+.sr{position:relative;flex-shrink:0}
+.sr input{width:clamp(180px,18vw,270px);min-height:38px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:6px 12px;font-size:13px;background:var(--surface-alt);transition:background .15s,border-color .15s,box-shadow .15s}
+.sr input:focus{background:var(--surface);border-color:var(--acc)}
+.qr{position:absolute;right:0;top:44px;width:460px;max-width:90vw;max-height:64vh;overflow:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--rad);box-shadow:var(--sh-lg);z-index:30}
+.qr a{display:block;min-height:44px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;color:var(--ink);text-decoration:none;transition:background .12s}
+.qr a:last-child{border-bottom:0}
+.qr a:hover{background:var(--surface-hover);text-decoration:none}
+.qr a small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+.qr a b{font-weight:600}
+.stand{font-size:12px;color:var(--mute);white-space:nowrap;flex-shrink:0;padding:4px 8px;background:var(--surface-alt);border-radius:var(--rad-sm)}
+.pb{display:inline-flex;align-items:center;gap:6px;min-height:38px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--rad-sm);padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .15s,border-color .15s}
+.pb:hover{background:var(--surface-hover);border-color:var(--acc)}
+.pb svg{width:15px;height:15px;flex-shrink:0}
+
+/* 3-Column Confluence App Shell */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr) 216px;min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);background:var(--surface-alt);padding:16px 12px 32px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.side .g{font:700 11px/1.2 var(--font-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 12px 6px}
+.side .g:first-child{margin-top:4px}
+.side a{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;margin:2px 0;border-radius:var(--rad-sm);color:var(--ink-2);font-size:14px;font-weight:450;cursor:pointer;text-decoration:none;transition:background .14s,color .14s,box-shadow .14s}
+.side a .nav-ico{width:16px;height:16px;flex-shrink:0;opacity:.76;transition:opacity .14s}
+.side a:hover{background:var(--surface-hover);color:var(--ink);text-decoration:none}
+.side a:hover .nav-ico{opacity:1}
+.side a.on{background:var(--surface-active);color:var(--acc);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+.side a.on .nav-ico{opacity:1;color:var(--acc)}
+
+.main{padding:28px 44px 96px;min-width:0;max-width:1160px}
+.crumb{font-size:12.5px;color:var(--mute);letter-spacing:.01em}
+.pgt{font:700 30px/1.22 var(--font-serif);margin:6px 0 6px;color:var(--ink);letter-spacing:-.015em}
+#tdesc{margin:0 0 24px}
+
+.toc{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:28px 16px;border-left:1px solid var(--line);font-size:12.5px}
+.toc b{display:block;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin-bottom:10px}
+.toc a{display:block;padding:6px 0 6px 10px;border-left:2px solid transparent;color:var(--mute);cursor:pointer;line-height:1.4;text-decoration:none;transition:color .14s,border-color .14s}
+.toc a:hover{color:var(--acc);border-left-color:var(--acc);text-decoration:none}
+
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.main>div:not(.hide){animation:fi .18s ease}
+
+/* Headings inside Views */
+.ov h4,.main h4,.ch2{margin:28px 0 10px;font:700 12px/1.3 var(--font-sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.ttl{font:600 22px/1.32 var(--font-serif);margin:0 0 8px;color:var(--ink)}
+.ov ul{margin:8px 0 0;padding-left:20px}.ov li{margin:4px 0;line-height:1.6}
+
+/* Shared Cards, Badges & Interactive Buttons */
+button{transition:background .14s,border-color .14s,box-shadow .14s,transform .12s}
+.back,.rst,.tool button,.sk button,.coll button,.fl button,.ls a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--rad-sm);padding:8px 14px;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none}
+.back:hover,.rst:hover,.tool button:hover,.sk button:hover,.coll button:hover,.fl button:hover,.ls a:hover{background:var(--surface-hover);border-color:var(--acc);text-decoration:none}
+.tool button.on,.sk button.on,.fl button.on{background:var(--acc-solid);color:var(--acc-solid-ink);border-color:var(--acc-solid)}
+.coll button.go{background:var(--acc-solid);color:var(--acc-solid-ink);border-color:var(--acc-solid)}
+.coll button.go:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
+.rst{margin-top:16px;color:var(--mute)}
+.back{margin-bottom:14px}
+
+/* KPI & Summary Cards (Tabular Sans Numbers, Serif only for Titles) */
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 16px}
+.kp div,.cards .card,.rp span{border:1px solid var(--line);background:var(--surface);border-radius:var(--rad);padding:14px 16px;box-shadow:var(--sh-sm)}
+.kp b,.cards .card b,.rp b{display:block;font:700 24px/1.15 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink);margin-bottom:4px}
+.kp span,.cards .card span{font-size:12.5px;color:var(--mute);line-height:1.4;display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.rp{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.rp span{min-width:140px;font-size:13px;color:var(--mute)}
+
+/* Status Lozenges (Confluence style + WCAG AA + Non-Color Symbol) */
+.sg{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 var(--font-sans);letter-spacing:.05em;text-transform:uppercase;border-radius:var(--rad-sm);padding:5px 10px;white-space:nowrap;border:1px solid transparent}
+.sg.g{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+
+.sg.y{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+
+.sg.r{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}
+
+.sg.n{background:var(--neut-bg);color:var(--neut);border-color:var(--neut-bd)}
+
+
+/* Lagebild: Manager Table & Area Grid */
+.mgr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);padding:16px 20px;margin:0 0 22px;box-shadow:var(--sh-sm);overflow-x:auto}
+.mgr h3{margin:0 0 10px;font:600 18px/1.3 var(--font-serif);color:var(--ink)}
+.mgr table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}
+.mgr td{border-top:1px solid var(--line);padding:10px;vertical-align:middle}
+.mgr tr:hover td{background:var(--surface-hover)}
+.mgr td:first-child{width:38px}
+.mgr td:nth-child(3),.mgr td:nth-child(4){white-space:nowrap}
+.mgr label{cursor:pointer;display:block}
+.who{display:inline-block;font:600 11.5px/1.2 var(--font-sans);border-radius:var(--rad-sm);padding:4px 9px;background:var(--surface-alt);color:var(--ink-2);border:1px solid var(--line)}
+.who.c{background:var(--acc-solid);color:var(--acc-solid-ink);border-color:var(--acc-solid)}
+.who.b{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+
+.ar{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin:12px 0 24px}
+.ac{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--neut-bd);border-radius:var(--rad);padding:18px 20px;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s,border-color .15s}
+.ac:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--line-strong)}
+.ac.g{border-top-color:var(--ok)}.ac.y{border-top-color:var(--warn)}.ac.r{border-top-color:var(--err)}.ac.n{border-top-color:var(--neut-bd);border-top-style:dashed}
+.ac h3{margin:0 0 8px;font:600 18.5px/1.28 var(--font-serif);color:var(--ink)}
+.ac .sub2{margin-bottom:10px}
+.ac .kv{font-size:13.5px;margin:6px 0;line-height:1.5;color:var(--ink-2)}
+.ac .kv b{color:var(--mute);font-weight:600;margin-right:6px}
+.pbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.pbar i{display:block;height:100%;background:var(--acc-solid);border-radius:4px;transition:width .25s ease}
+
+/* Detail / Panels */
+.ex2{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px;font-size:15px;line-height:1.68;box-shadow:var(--sh-sm);max-width:74ch}
+.ex2 p{margin:0 0 12px}.ex2 p:last-child{margin-bottom:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px 20px;box-shadow:var(--sh-sm)}
+.box h5{margin:0 0 8px;font:700 11.5px/1.2 var(--font-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.box ul{margin:0;padding-left:18px}.box li{margin:6px 0;font-size:14px;line-height:1.55}
+.box.bad{border-left:4px solid var(--err)}.box.good{border-left:4px solid var(--ok)}
+
+.dc{border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--surface);border-radius:var(--rad);padding:16px 20px;margin:0 0 20px;box-shadow:var(--sh-sm)}
+.dc h3{margin:0 0 4px;font:600 18.5px/1.3 var(--font-serif);color:var(--ink)}
+.dc p{margin:0 0 10px;color:var(--mute);font-size:13.5px}
+.dc ol{margin:0;padding-left:20px}.dc li{margin:7px 0;font-size:14px;line-height:1.55}.dc li b{color:var(--acc)}
+.why{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:14px 20px;margin:0 0 18px;font-size:14px;box-shadow:var(--sh-sm)}
+.why ul{margin:8px 0 0;padding-left:20px}.why li{margin:4px 0}
+.ban{border:1px solid var(--acc-soft);border-left:4px solid var(--acc);background:var(--surface);border-radius:var(--rad);padding:12px 16px;margin:0 0 18px;font-size:14px;box-shadow:var(--sh-sm)}
+.st{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.st span:first-child{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.st span:last-child{color:var(--mute);font-size:12.5px}
+
+/* Start / Schritte / Checklists */
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--mute);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.ph{margin:28px 0 8px;padding:6px 0 6px 14px;border-left:4px solid var(--acc);font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ph b{color:var(--ink);font:700 17px/1.3 var(--font-sans)}
+.ph em{flex-basis:100%;font-size:12.5px;font-style:normal}
+details{border-bottom:1px solid var(--line);transition:background .15s}
+details[open]{background:var(--surface);margin:8px 0;padding:0 16px 12px;border-radius:var(--rad);border:1px solid var(--line);box-shadow:var(--sh-sm)}
+summary{list-style:none;cursor:pointer;min-height:48px;padding:12px 4px;display:flex;gap:14px;align-items:center;border-radius:var(--rad-sm)}
+summary::-webkit-details-marker{display:none}
+summary:hover .t{color:var(--acc)}
+summary .id{color:var(--acc);font-weight:700;font-size:13px;width:32px;font-variant-numeric:tabular-nums}
+summary .t{flex:1;font-weight:600;font-size:15px}
+summary .n{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums;background:var(--surface-alt);padding:2px 8px;border-radius:10px}
+details[open] summary .t{color:var(--acc)}
+.in{padding:4px 0 12px 46px}
+.goal{margin:0 0 12px;color:var(--mute);font-size:14px}
+.task,.qa{display:flex;gap:12px;align-items:flex-start;min-height:40px;padding:7px 8px;border-radius:var(--rad-sm);transition:background .12s}
+.task:hover,.qa:hover{background:var(--surface-hover)}
+.task input,.qa input{margin-top:3px}
+.task label,.qa label{cursor:pointer;font-size:14.5px;line-height:1.5;flex:1}
+.task small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.fin{margin-top:12px;font-size:13.5px;color:var(--ok);font-weight:500}
+.bs{margin-top:6px;font-size:13.5px;color:var(--acc)}
+.dl{margin-top:10px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dl input{min-height:36px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:4px 8px;background:var(--surface)}
+details.tk{border:0;margin:4px 0;padding:0;box-shadow:none}
+details.tk[open]{background:none;border:0;margin:4px 0;padding:0;box-shadow:none}
+details.tk>summary{min-height:42px;padding:8px 6px;gap:10px}
+details.tk .tt{flex:1;font-weight:500}
+details.tk .tt small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.tb{padding:4px 0 10px 16px;border-left:2px solid var(--line-strong);margin-left:6px}
+.mt{margin:6px 0 0;font-size:13px;color:var(--mute)}.mt b{color:var(--ink);font-weight:600;margin-right:6px}.mt.ok{color:var(--ok);font-weight:500}
+
+/* Progress & Requirements in Start / Betreuer */
+.rq{display:grid;grid-template-columns:1fr 140px 52px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.rq small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.rb{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.rb i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.bsl{display:flex;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.bsl span:first-child{width:24px;font-weight:700;color:var(--acc)}
+
+/* Technik-Tiefe */
+.stk{display:flex;flex-direction:column;gap:8px;margin:12px 0 22px}
+.ly{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;min-height:62px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:var(--rad);padding:14px 18px;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .14s,box-shadow .14s,background .14s,border-color .14s}
+.ly:hover{transform:translateX(3px);box-shadow:var(--sh-md);border-color:var(--line-strong)}
+.ly.on{background:var(--surface-active);border-color:var(--acc);box-shadow:var(--sh-md)}
+.ly b{font:600 16.5px/1.3 var(--font-sans);color:var(--ink)}
+.ly span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.ly .no{font:700 22px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--mute);text-align:center}
+.ly.on .no{color:var(--acc)}
+.ly em{font-style:normal;font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px;box-shadow:var(--sh-sm)}
+.lab .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.lab label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.lab input{min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:6px 10px;width:165px;background:var(--surface)}
+.lab code{font:13px var(--font-mono);background:var(--surface-alt);border:1px solid var(--line);padding:2px 7px;border-radius:var(--rad-sm);word-break:break-all}
+.lab .res{font-size:14.5px;line-height:1.85}
+.lab .bad{color:var(--err);font-weight:700}.lab .okk{color:var(--ok);font-weight:700}
+.bits{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0}
+.bits i{width:18px;height:28px;font:600 11px/28px var(--font-mono);text-align:center;border-radius:3px;font-style:normal;background:var(--surface-alt);color:var(--ink)}
+.bits i.hi{background:var(--err);color:#ffffff}.bits i.lo{background:var(--ok);color:#ffffff}
+
+/* Literatur / Paper vs Own Data */
+.bd{display:inline-block;font:700 10.5px/1.2 var(--font-sans);letter-spacing:.05em;text-transform:uppercase;border-radius:var(--rad-sm);padding:3px 8px;margin-left:8px;vertical-align:middle}
+.bd.paper{background:var(--surface-paper);color:var(--mute);border:1.5px dashed var(--line-strong)}
+.bd.own{background:var(--acc-solid);color:var(--acc-solid-ink)}
+.paperbox{border:1.5px dashed var(--line-strong)!important;background:var(--surface-paper)!important}
+.ownbox{border-left:4px solid var(--acc)!important}
+.lm .leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:10px 20px;margin:0 0 18px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad)}.lm .leg div{display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:baseline}.lm .leg .sw{width:12px;height:12px;border-radius:2px;display:block;align-self:center}.lm .leg b{font-size:13px;color:var(--ink)}.lm .leg small{grid-column:2;font-size:12px;color:var(--mute);line-height:1.4}
+.fr{display:grid;grid-template-columns:260px 1fr;gap:18px;position:relative;padding-bottom:18px}
+.fr::before{content:"";position:absolute;left:24px;top:48px;bottom:-4px;border-left:2px solid var(--line-strong)}
+.fr.last::before{display:none}
+.fs{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);padding:12px 14px;position:relative;z-index:1;box-shadow:var(--sh-sm)}
+.fs b{font-size:14.5px;display:block;color:var(--ink)}.fs span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:42px;font:13px/1.4 var(--font-sans);border:1px solid var(--line);border-left:4px solid var(--neut);border-radius:var(--rad-sm);padding:8px 12px;background:var(--surface);cursor:pointer;max-width:360px;text-align:left;color:var(--ink);box-shadow:var(--sh-sm);transition:background .13s,box-shadow .13s,transform .12s,border-color .13s}
+.chip:hover{background:var(--surface-hover);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.chip.sel{outline:2px solid var(--acc);outline-offset:1px;background:var(--surface-active)}
+.chip.fehlt{border-style:dashed;color:var(--mute);background:var(--surface-paper)}
+.chip-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.cst{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:3px;background:var(--surface-alt);color:var(--ink-2);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;box-shadow:var(--sh-sm)}
+.blk h5{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.blk p{margin:8px 0;font-size:13px;color:var(--mute);line-height:1.5}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:8px 0 10px}
+.flow div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--rad-sm);padding:10px 12px;font-size:12.5px;font-weight:500;flex:1 1 115px;text-align:center;position:relative;box-shadow:var(--sh-sm)}
+.flow div:not(:last-child)::after{content:">";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:700}
+.dp{position:sticky;bottom:12px;background:var(--surface);border:1px solid var(--acc);border-left:5px solid var(--acc);border-radius:var(--rad);padding:14px 18px;margin-top:24px;box-shadow:var(--sh-lg);font-size:13.5px;line-height:1.55;z-index:5}
+.dp b{font-size:14.5px}
+.mt2{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.mt2 td,.mt2 th{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+.mt2 th{color:var(--mute);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.ls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ls input{flex:1;min-width:240px;min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:7px 11px;background:var(--surface)}
+
+/* Puzzle */
+.pz{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;align-items:flex-start}
+.pc{flex:0 0 236px;background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--rad);padding:10px;min-height:140px}
+.pc.gap{background:var(--surface);border:2px dashed var(--err-bd)}
+.pc h5{margin:2px 4px 6px;font:700 13px/1.3 var(--font-sans);color:var(--ink)}
+.pc small{color:var(--mute);font-size:11.5px;display:block;margin:0 4px 8px}
+.pp{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--neut);border-radius:var(--rad-sm);padding:9px 11px;margin-bottom:8px;font-size:13px;line-height:1.45;cursor:grab;box-shadow:var(--sh-sm);transition:box-shadow .14s,transform .12s}
+.pp:hover{box-shadow:var(--sh-md);transform:translateY(-1px)}
+.pp b{font-size:11px;color:var(--mute);display:block;margin-bottom:3px}
+.pp i{font-style:normal;color:var(--acc);display:block;margin-top:4px;font-size:12px}
+.pp .x{float:right;color:var(--mute);cursor:pointer;padding:0 4px;font-weight:700}
+.pp .x:hover{color:var(--err)}
+
+/* Journey: Gantt & Board */
+.tool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:13.5px;color:var(--mute)}
+.tool input[type=date]{min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:4px 10px;background:var(--surface)}
+.gt{border:1px solid var(--line);background:var(--surface);border-radius:var(--rad);overflow-x:auto;box-shadow:var(--sh-sm)}
+.gr{display:flex;border-bottom:1px solid var(--line);min-height:42px;align-items:center}
+.gr:last-child{border-bottom:0}
+.gl{flex:0 0 225px;padding:0 12px;font-size:13.5px;position:sticky;left:0;background:var(--surface);z-index:2;border-right:1px solid var(--line);height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;line-height:42px}
+.gl b{color:var(--acc);font-weight:700;font-size:12px;width:30px;display:inline-block}
+.gk{position:relative;height:42px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px)}
+.gh{background:var(--surface-alt)}.gh .gl{background:var(--surface-alt)}
+.gh .gk{height:34px;font-size:11px;font-weight:600;color:var(--mute)}.gh .gk span{position:absolute;top:10px;padding-left:4px}
+.bar2{position:absolute;top:7px;height:28px;border-radius:5px;color:#ffffff;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 10px;cursor:grab;overflow:hidden;white-space:nowrap;user-select:none;touch-action:none;box-shadow:var(--sh-sm)}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,0,0,.25)}.bar2 span{position:relative}
+.rz{position:absolute;right:0;top:0;bottom:0;width:12px;cursor:ew-resize;background:rgba(255,255,255,.3)}
+.ln{position:absolute;top:0;bottom:0;width:0;border-left:2px solid;pointer-events:none}
+.ln.td{border-color:var(--chart-today)}.ln.dl{border-color:var(--chart-deadline);border-left-style:dashed}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kc{background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--rad);padding:10px;min-height:260px}
+.kc h5{margin:2px 4px 10px;font:700 11.5px/1.2 var(--font-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.kd{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad-sm);padding:10px 12px;margin-bottom:10px;cursor:grab;font-size:13.5px;min-height:48px;box-shadow:var(--sh-sm);transition:box-shadow .14s,transform .12s}
+.kd:hover{box-shadow:var(--sh-md);transform:translateY(-1px)}
+.kd b{display:block;color:var(--ink)}.kd small{color:var(--mute);display:block;font-size:12px;margin-top:3px}.kd .rb{margin-top:8px}
+
+/* Ecosystem & Diagrams & Sketchpad */
+svg[role=img]{max-width:100%;height:auto;display:block}
+.eco{width:100%;max-width:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:8px;box-shadow:var(--sh-sm)}
+.eco g{cursor:pointer}
+.eco g rect{transition:filter .15s,stroke-width .15s}
+.eco g:hover rect{filter:brightness(.95);stroke-width:2.5}
+.eco text{pointer-events:none}
+.sk svg{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--rad);touch-action:none;box-shadow:var(--sh-sm)}
+.sk .tool{margin-top:10px}
+.sk g[data-n]:hover rect{stroke-width:2.2;filter:brightness(.96)}
+.th{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.5}
+.th b{display:block;margin-bottom:4px;color:var(--ink)}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:var(--rad-sm);padding:2px 7px;margin:2px 6px 2px 0;color:#ffffff}
+.tg.cve{background:var(--err)}.tg.paper{background:var(--acc-solid)}.tg.idee{background:var(--neut)}.tg.doc{background:var(--acc-3)}.tg.wissen{background:var(--warn)}
+.mit{color:var(--ok);font-weight:500}.mit.gap{color:var(--err)}
+
+/* Tables, Forms, Comparison, Journal */
+.gl2{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:var(--sh-sm)}
+.gl2 td,.gl2 th{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:13.5px}
+.gl2 th{background:var(--surface-alt);color:var(--mute);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.gl2 tr:hover td{background:var(--surface-hover)}
+.gl2 td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)}
+
+.sk2{display:grid;grid-template-columns:1fr 78px 78px;gap:8px 12px;align-items:center;font-size:13.5px}
+.sk2 select{min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:4px 8px;background:var(--surface);cursor:pointer}
+.fm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;margin:8px 0 14px}
+.fm label{font-size:12px;font-weight:600;color:var(--mute);display:block;margin-bottom:3px}
+.fm input,.fm select{width:100%;min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:6px 10px;font-size:13.5px;background:var(--surface)}
+.fm .w2{grid-column:span 2}.fm .w4{grid-column:span 4}
+.rt{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:var(--sh-sm)}
+.rt td,.rt th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;white-space:nowrap}
+.rt th{background:var(--surface-alt);color:var(--mute);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.rt tr{cursor:pointer}.rt tr:hover td{background:var(--surface-hover)}
+.rt tr.sel td{background:var(--surface-active)}
+.rt td.x{cursor:pointer;color:var(--mute);font-weight:700;text-align:center}.rt td.x:hover{color:var(--err)}
+.cmp{display:grid;grid-template-columns:220px 1fr 82px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.cmp small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+.cb{height:9px;border-radius:4px;margin:3px 0}
+.cmp .v{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.soc,.ex{width:100%;min-height:220px;font:12.5px/1.5 var(--font-mono);border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:10px 12px;background:var(--surface)}
+.ex{min-height:130px;margin-top:12px}
+
+.tl{border-left:2px solid var(--line-strong);margin:10px 0 0 8px;padding-left:18px}
+.tl .d{font:700 12.5px/1.2 var(--font-sans);color:var(--mute);margin:16px 0 6px;position:relative;font-variant-numeric:tabular-nums}
+.tl .d::before{content:"";position:absolute;left:-25px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--surface)}
+.te{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:14px}
+.te .r{font-size:11px;font-weight:600;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:1px 7px;color:var(--mute);white-space:nowrap;background:var(--surface)}
+.te.n{font-weight:600}.te.n .r{background:var(--acc-solid);color:var(--acc-solid-ink);border-color:var(--acc-solid)}
+.mp{width:100%;max-width:740px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh-sm)}
+.mp text{pointer-events:none}.mp g{cursor:pointer}
+.mp g circle.hit{fill:transparent;stroke:none}
+.mp g:hover circle.node{filter:brightness(.94);stroke-width:3}
+
+/* Gliederung, Sammlung, Betreuer */
+.ch{border-bottom:1px solid var(--line);padding:18px 0}
+.ch h3{margin:0 0 4px;font:600 17px/1.3 var(--font-serif);color:var(--ink)}
+.ch p{margin:0 0 8px;color:var(--mute);font-size:13.5px}
+.ch textarea,.bt textarea{width:100%;min-height:64px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:10px 12px;font-size:14px;line-height:1.55;background:var(--surface);resize:vertical}
+.bt textarea{min-height:92px}
+.coll{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.coll input[type=text]{flex:1;min-width:220px;min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:7px 11px;background:var(--surface)}
+.coll select{min-height:40px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--rad-sm);padding:6px 10px}
+.fl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.it{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.it .c{font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc-soft);border:1px solid var(--line);border-radius:12px;padding:3px 10px;white-space:nowrap}
+.it .x{margin-left:auto;min-width:36px;min-height:36px;color:var(--mute);cursor:pointer;border:1px solid transparent;border-radius:var(--rad-sm);background:none;font-weight:700}
+.it .x:hover{color:var(--err);background:var(--err-bg)}
+
+/* Responsive */
+@media(max-width:1180px){.stand{display:none}.app{grid-template-columns:236px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:920px){
+  .cs label{display:none}
+  .cols,.two{grid-template-columns:1fr}
+  .kp{grid-template-columns:repeat(2,1fr)}
+  .kb{grid-template-columns:repeat(2,1fr)}
+  .fm{grid-template-columns:repeat(2,1fr)}
+  .fr{grid-template-columns:1fr}.fr::before{display:none}
+}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:10px}
+  .side .g{flex-basis:100%;margin:10px 6px 2px}
+  .side a{padding:6px 10px}
+  .main{padding:20px 16px 64px}
+  .cards,.kp,.kb{grid-template-columns:1fr}
+  .cmp{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.top .pb,.top .sr,.top .cs,.side,.toc,.tool,.rst{display:none!important}.app{display:block}.main{padding:0;max-width:none}.top{position:static;box-shadow:none}body{background:#ffffff;color:#111827}}
+
+.bl{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;gap:28px;margin:4px 0 30px}.bl h4{margin:0 0 10px;padding:0 0 8px;border-bottom:2px solid var(--ink);font:700 12px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}.bl ul{list-style:none;margin:0;padding:0}.bl li{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--line)}.bl time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px;padding-top:2px}.bl li b{font-weight:600}.bl .sm{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.5}.bl svg{width:100%;height:auto;display:block}.bl .num{font:600 26px Georgia,serif;color:var(--ink)}
+@media(max-width:1000px){.bl{grid-template-columns:1fr}}
+
+.nb{margin:18px 0 0;border:1px solid var(--line-strong);border-radius:var(--rad);background:var(--surface)}.nb>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;list-style:none}.nb>summary::-webkit-details-marker{display:none}.nb>summary small{font-weight:400;color:var(--mute);margin-left:8px}.nbi{padding:0 14px 14px}.nbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.nbt button,.nbt label{font:inherit;font-size:12px;border:1px solid var(--line-strong);background:var(--surface);border-radius:4px;padding:4px 10px;cursor:pointer;color:var(--ink)}.nbt label{display:inline-flex;gap:6px;align-items:center}
+.nb textarea{width:100%;min-height:150px;border:1px solid var(--line-strong);border-radius:4px;padding:10px 12px;font:13.5px/1.55 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--ink);resize:vertical}
+.nbp,.mdv{border:1px solid var(--line);border-radius:4px;padding:12px 16px;background:var(--surface);font-size:15px;line-height:1.65}.mdv h1,.mdv h2,.mdv h3{font-family:Georgia,serif;margin:14px 0 6px}.mdv h1{font-size:22px}.mdv h2{font-size:18px}.mdv h3{font-size:15px}.mdv p{margin:6px 0}.mdv ul,.mdv ol{margin:6px 0;padding-left:22px}.mdv code{font:13px ui-monospace,Consolas,monospace;background:var(--surface-alt);padding:1px 5px;border-radius:3px}.mdv pre{background:var(--surface-alt);padding:10px 12px;border-radius:4px;overflow:auto}.mdv blockquote{margin:8px 0;padding:2px 12px;border-left:3px solid var(--line-strong);color:var(--mute)}.mdv .wl{color:var(--acc);border-bottom:1px dotted var(--acc)}.mdv hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.nl{display:grid;grid-template-columns:1fr;gap:0}.nli{border-bottom:1px solid var(--line);padding:10px 0}.nli h5{margin:0 0 2px;font-size:14px}.nli small{color:var(--mute)}.disc{border-left:4px solid var(--acc);padding-left:12px}
+.mt3{border:1px solid var(--line-strong);border-radius:var(--rad);background:var(--surface);margin:12px 0}.mt3>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}.mt3>summary::-webkit-details-marker{display:none}.mt3 .in{padding:0 16px 16px}.mt3 label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}.mt3 input[type=text],.mt3 input[type=date],.mt3 textarea{width:100%;border:1px solid var(--line-strong);border-radius:4px;padding:7px 9px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}.mt3 textarea{min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:13px}.mt3 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo">BA</span><span class="tt1">Threat Modeling für RAG-Systeme</span><span class="cs"><label for="cur">Ich arbeite an</label><select id="cur"></select></span><span class="sr"><input id="q" type="search" placeholder="Suchen: Quellen, Schritte, Tagebuch ..." autocomplete="off"><div class="qr hide" id="qr"></div></span><span class="stand" id="stand"></span><button class="pb" id="theme-toggle" type="button" title="Hell/Dunkel umschalten" aria-pressed="false"></button><button class="pb" id="prt">Drucken / PDF</button></header>
+<div class="app">
+<nav class="side" id="side"></nav>
+<main class="main"><div class="crumb" id="crumb"></div><h2 class="pgt" id="pgt"></h2><p class="sub" id="tdesc"></p>
+<div id="v0"></div><div id="v1" class="hide"></div><div id="v2" class="hide"></div><div id="v3" class="hide"></div><div id="v4" class="hide"></div><div id="v5" class="hide"></div><div id="v6" class="hide"></div><div id="v7" class="hide"></div><div id="v8" class="hide"></div><div id="v9" class="hide"></div><div id="v10" class="hide"></div><div id="v11" class="hide"></div><div id="v12" class="hide"></div><div id="v13" class="hide"></div><div id="v14" class="hide"></div><div id="v15" class="hide"></div><div id="v16" class="hide"></div>
+</main>
+<aside class="toc" id="toc"></aside>
+</div>
+<script src="data/journey.js"></script><script src="data/papers.js"></script><script src="data/cves.js"></script>
+<script src="m/papers.js"></script><script src="m/cves.js"></script><script src="m/threats.js"></script>
+<script>
+const PH={D1:["Discover","divergent: breit sammeln","Kap. 2 Grundlagen, Kap. 3 Verwandte Arbeiten"],D2:["Define","konvergent: Problem schärfen","Abstract, Kap. 1 Einleitung"],D3:["Develop","divergent: Lösungswege bauen und testen","Kap. 4 Methodik, Kap. 5 Umsetzung"],D4:["Deliver","konvergent: belegen, abschliessen","Kap. 5 Ergebnisse, Kap. 6 Grenzen, Kap. 7 Fazit"]};
+const MS=[
+[
+"M1",
+"Literatur (PRISMA)",
+"D1",
+"Breit und reproduzierbar suchen, mit Zahlen pro Stufe. Pilot in voller Tiefe: so sieht jeder Meilenstein am Ende aus.",
+[
+[
+"Suchfrage und Suchblöcke festlegen",
+"methodik/01_suche/search_protocol.md",
+{
+"steps": [
+"Forschungsfragen RQ1 bis RQ4 aus search_protocol.md übernehmen oder neu fassen (RQ1/RQ3 Bedrohungen und Mitigation, RQ2/RQ4 Threat-Modeling-Methoden und Enterprise)",
+"Block 1 als Begriffsliste mit Synonymen: RAG, retrieval-augmented generation, vector database, Model Context Protocol, LLM agent",
+"Block 2 als Begriffsliste: security, attack, vulnerability, injection, leakage, poisoning, mitigation",
+"Block 3 als Begriffsliste: threat model*, PASTA, STRIDE, attack tree, risk assessment",
+"Regel notieren: MCP nie allein, immer 'Model Context Protocol' oder mit LLM kombiniert",
+"Zeitfenster festlegen und begründen (Vorschlag: ab 2023-01-01, MCP ab 2024-11)"
+],
+"in": "Rahmen aus pasta_vorgehen.md, Forschungsfrage aus M3 (Entwurf)",
+"out": "search_protocol.md mit Datum aktualisiert (aktuell Stand 13.10.2026, teils überholt)",
+"done": "Drei Blöcke, Zeitfenster und RQs stehen mit Datum in der Datei."
+}
+],
+[
+"Suchstring je Datenbank bauen und testen",
+"methodik/01_suche/search_protocol.md",
+{
+"steps": [
+"arXiv: Teilstrings je Strang (MCP, RAG, Threat Modeling) ohne Block 3 als UND-Bedingung, mit submittedDate-Filter",
+"IEEE Xplore: String in die Syntax der Datenbank übersetzen, Feld Titel/Abstract wählen",
+"ACM Digital Library: dasselbe, Filter Zeitfenster",
+"Semantic Scholar und Google Scholar: Strings übersetzen; bei Scholar nur die ersten N Treffer sichten und N nennen",
+"Springer: übersetzen und testen",
+"Je Datenbank Probelauf: Trefferzahl notieren, 10 Stichproben auf Relevanz sichten, String anpassen",
+"Kontrollmenge bilden, die NICHT aus der eigenen Suche stammt (z. B. Referenzen eines Surveys), und Recall dagegen messen"
+],
+"in": "Blöcke aus Schritt 1, bisheriger Pilot (D+E+F: 33 von 43 Referenzen)",
+"out": "Eine Tabelle: Datenbank, String, Filter, Probelauf-Treffer, Recall gegen Kontrollmenge",
+"done": "Recall-Grenze ist benannt: der bisherige Recall ist zirkulär, weil die Referenzmenge selbst gesucht wurde."
+}
+],
+[
+"Methode für graue Literatur festlegen und OWASP-Quellen einarbeiten",
+"methodik/01_suche/search_protocol.md",
+{
+"steps": [
+"Betreuer erwartet wenig White und viel Grey Literature: Auswahlregeln für graue Literatur schriftlich festlegen (Autor, Datum, Primärquelle, Güte) und Vorgehen eines Multivocal Literature Review als Methode prüfen (Garousi et al.; Quelle noch nicht verifiziert)",
+"OWASP LLM Top 10, OWASP Top 10 for Agentic Applications 2026 und OWASP MCP Top 10 mit Abrufdatum und Wayback-Link erfassen (src:grey-t1)",
+"Je OWASP-Eintrag auf RAG- oder MCP-Bezug mappen (z. B. indirekte Prompt Injection, Data Poisoning, Cross-Tenant-Leakage, Embedding-Inversion, Tool Poisoning, Confused Deputy)",
+"Qualitätsstufen src:grey-t1 bis t3 an je einem Beispiel erklären"
+],
+"in": "Notizen des Betreuers (OWASP-Links), search_protocol.md",
+"out": "Auswahlregeln für graue Literatur und OWASP-Quellen in Zotero",
+"done": "Jede graue Quelle hat Abrufdatum, Stufe und Mapping auf eine Bedrohung."
+}
+],
+[
+"Suche durchführen und protokollieren",
+"methodik/01_suche/",
+{
+"steps": [
+"Je Datenbank Datum, exakten String, Filter und Trefferzahl in ein Suchlog schreiben",
+"Treffer exportieren (BibTeX, RIS oder CSV) und in cache/ ablegen (nicht in Git)",
+"Datenbanken ohne Export (Scholar): Trefferliste per Hand erfassen und die Grenze notieren",
+"Suchlog prüfen: jede Zahl im Log ist aus dem Export nachzählbar"
+],
+"in": "Strings aus Schritt 2",
+"out": "Suchlog je Datenbank und Rohexporte in cache/",
+"done": "Ein Dritter kann die Suche mit den Strings wiederholen und kommt auf ähnliche Zahlen."
+}
+],
+[
+"Treffer nach Zotero übernehmen",
+"tools/zotero_push.py",
+{
+"steps": [
+"Neue Treffer als Dry-Run-CSV in data/ ablegen (Zotero wird noch nicht angefasst)",
+"Metadaten (Autoren, Jahr, DOI, Venue) per arXiv-API oder Crossref prüfen, nie aus einem Report übernehmen",
+"Duplikate nach DOI, arXiv-ID und Titel erkennen und die Zahl notieren",
+"Fehlende Felder leer lassen und in verify.md eintragen",
+"Deine Freigabe einholen, dann python -I tools/zotero_push.py --csv <datei> --apply",
+"Danach prüfen: erneuter Dry-Run meldet 0 neue Items"
+],
+"in": "Exporte aus Schritt 3",
+"out": "Neue Items in 01_Inbox mit scr:unsicher; Einträge in verify.md",
+"done": "Keine Duplikate, jede Lücke in den Metadaten ist protokolliert."
+}
+],
+[
+"Screening-Kriterien einfrieren",
+"methodik/04_arbeit/screening_kriterien.md",
+{
+"steps": [
+"Einschluss I1 bis I5 und Ausschluss E1 bis E4 lesen und bestätigen oder ändern",
+"Offene Punkte entscheiden: Zeitfenster, Sprachen, graue Literatur (src:grey-t1 bis t3), Mindest-Lesetiefe für include",
+"Version und Datum in die Datei schreiben",
+"Regel: spätere Änderung nur als neue Version mit Eintrag im Log, danach Neu-Screening der betroffenen Zeilen"
+],
+"in": "Entwurf der Kriterien",
+"out": "Datei mit Version und Datum",
+"done": "Kriterien sind eingefroren, bevor du das erste Urteil im Blatt Ich vergibst."
+}
+],
+[
+"Screening Titel und Abstract (eigenes Urteil)",
+"paper_ratings.xlsx",
+{
+"steps": [
+"Blatt KI nicht ansehen, damit dein Urteil unabhängig bleibt",
+"Je Zeile im Blatt Ich: include, exclude oder unsicher",
+"Je Zeile den Kriterien-Code nennen (I1 bis I5, E1 bis E4)",
+"Sterne 1 bis 5 und Thema (RAG, MCP, Agent, Threat Modeling) eintragen",
+"Bei unsicher in einem Satz sagen, was zur Entscheidung fehlt"
+],
+"in": "Eingefrorene Kriterien, Blatt Ich",
+"out": "Alle Zeilen im Blatt Ich mit Urteil und Code",
+"done": "Keine Zeile ohne Urteil. Fortschritt per Dashboard sichtbar (mein Urteil fehlt = 0)."
+}
+],
+[
+"Abgleich eigenes Urteil gegen KI-Screening",
+"app/dashboard.html",
+{
+"steps": [
+"Dashboard öffnen, Filter Abweichung setzen",
+"Je Abweichung entscheiden, wer recht hat, Grund notieren",
+"Übereinstimmung als Zahl festhalten (z. B. Anteil gleicher Entscheidungen, optional Cohen's Kappa) für die Methodik",
+"Systematische Fehler des KI-Screenings notieren (z. B. Abstract-Sterne zu hoch, siehe Volltext-Runde)"
+],
+"in": "Blätter Ich und KI",
+"out": "Abweichungsliste mit Entscheidung und eine Übereinstimmungszahl",
+"done": "Die Rolle der KI im Screening ist in einem Absatz beschreibbar."
+}
+],
+[
+"Volltext-Eignung prüfen",
+"methodik/05_lesenotizen/",
+{
+"steps": [
+"Alle include und unsicher: PDF beschaffen und in cache/ ablegen",
+"Prüfen: I1 plus mindestens ein weiteres Kriterium im Volltext erfüllt",
+"Je Paper eine Lesenotiz (Ziel, Methode, Ergebnis, Schwächen, Übertragbarkeit)",
+"Ausschluss mit Code und einem Satz Begründung festhalten"
+],
+"in": "Include/unsicher-Liste",
+"out": "Lesenotizen und Ausschlussgründe",
+"done": "Jedes eingeschlossene Paper hat eine Notiz, jedes ausgeschlossene einen Code."
+}
+],
+[
+"PRISMA-Zahlen zusammenziehen",
+"paper_ratings.xlsx",
+{
+"steps": [
+"Per Skript zählen, nicht von Hand: gefunden je Datenbank, Duplikate, nach Titel/Abstract ausgeschlossen, Volltext geprüft, ausgeschlossen je Code, eingeschlossen",
+"Gegenprobe: gefunden minus Duplikate minus Ausschlüsse ist gleich eingeschlossen",
+"Zahlen in methodik/ als Tabelle ablegen"
+],
+"in": "Excel und Zotero nach Schritt 8",
+"out": "Zahlentabelle mit Datum",
+"done": "Jede Zahl ist aus Excel oder Zotero nachrechenbar, die Summe geht auf."
+}
+],
+[
+"Flow-Diagramm erzeugen (A2)",
+"red-protocol/writing/plots.py",
+{
+"steps": [
+"Skript schreiben, das die Zahlentabelle liest und das PRISMA-Diagramm zeichnet",
+"Palette aus scientific_palette.py verwenden",
+"Beschriftung, Quelle (Excel/Zotero, Stand) und Dateiname der Rohdaten in die Bildunterschrift",
+"Als Vektorgrafik (PDF oder SVG) ablegen, Skript ins Repo"
+],
+"in": "Zahlentabelle aus Schritt 9",
+"out": "A2 als Datei plus Skript",
+"done": "Neues Skript erzeugt bei neuen Zahlen dasselbe Bild ohne Handarbeit."
+}
+]
+],
+"Jede Zahl im Diagramm ist nachrechenbar.",
+"Kap. 2.6 Stand der Forschung (PRISMA-Fluss) und Abb. A2"
+],
+[
+"M2",
+"Evidenz: CVEs und Praxis",
+"D1",
+"Was ist über Vektor-DBs belegt? Prüft die Hypothese, dass Speicherfehler in nativen Komponenten die neue Klasse sind.",
+[
+[
+"CVE-Inventar: je Produkt eine Stichprobe am Original (Advisory-Seite)",
+"methodik/03_analyse/vektordb_cves.md"
+],
+[
+"Fehlende Produkte nachrecherchieren: Elasticsearch/OpenSearch k-NN, Milvus, Weaviate",
+"methodik/03_analyse/vektordb_cves.md"
+],
+[
+"CWE-Klasse je Eintrag gegen NVD/GHSA prüfen",
+"methodik/03_analyse/vektordb_cves.md"
+],
+[
+"Auswertung: Anteil Speichersicherheit je Jahr, n immer angeben (A5)",
+"(neu)"
+],
+[
+"Zitierte Studien KI gegen manuell: Zahlen im Original prüfen (bisher 6 Stichproben)",
+"methodik/verify.md"
+],
+[
+"Partner-Quellen zitierfähig notieren: RAG-NIMBF (Limitations), BA Kap. 6.2 Ausblick",
+"methodik/04_arbeit/richtung.md"
+],
+[
+"Include-Papers mit 4 bis 5 Sternen im Volltext lesen, je eine Lesenotiz",
+"methodik/05_lesenotizen/"
+],
+[
+"Lücken L1 bis L17 mit Negativsuche prüfen",
+"methodik/03_analyse/luecken_aus_volltext.md"
+],
+[
+"Evidenzseite schreiben: eine Seite, Quelle je Aussage",
+"(neu)"
+]
+],
+"Evidenzlage in einer Seite, mit Quelle je Aussage.",
+"Kap. 2.3 und 2.6 Evidenzlage, Abb. A5"
+],
+[
+"M3",
+"Problem und Hypothese definieren",
+"D2",
+"Aus allem Gesammelten genau ein Problem. Hier fällt die Forschungsfrage.",
+[
+[
+"Gap-Matrix aufbauen: Zeilen Klassen verwandter Arbeiten, Spalten Lücken",
+"methodik/03_analyse/gap_matrix.md"
+],
+[
+"Je Lücke Beleg und Gegenbeleg suchen",
+"methodik/03_analyse/literature_gaps.md"
+],
+[
+"owasp:/stride:-Zuordnung (vergibst du)",
+"Zotero"
+],
+[
+"Hypothese schwächer fassen und ein Prüfkriterium dazuschreiben",
+"methodik/04_arbeit/richtung.md"
+],
+[
+"Forschungsfrage in einem Satz, dazu zwei bis drei Teilfragen",
+"(neu)"
+],
+[
+"Profile P1 bis P3 entscheiden (oder nur P1)",
+"team/STATUS.md"
+],
+[
+"Scope und Nicht-Ziele festschreiben (lokal, keine Dritten)",
+"red-protocol/README.md"
+],
+[
+"Beitrag in zwei bis drei Punkten formulieren (für die Einleitung)",
+"(neu)"
+],
+[
+"Abstract Punkte 1 bis 3 entwerfen",
+"Reiter Gliederung"
+]
+],
+"Eine Seite, die jemand aus einem anderen Informatikbereich versteht.",
+"Kap. 1 Einleitung (Motivation, Zielsetzung) und Abstract Punkte 1 bis 3"
+],
+[
+"MV",
+"Später: Referenzarchitektur mit MCP",
+"D3",
+"Der Betreuer nennt die MCP-Erweiterung des Blueprints als Voraussetzung; laut Autor kommt MCP erst, wenn der Kern (RAG ohne MCP) steht. Zuständigkeit offen.",
+[
+[
+"Stand der Referenzarchitektur klären (Enterprise_RAG_Blueprint)",
+"red-protocol/target/setup.md",
+{
+"steps": [
+"Mit Betreuer klären: Wer baut die MCP-Erweiterung (Betreuer oder du)?",
+"Aktuellen Stand der Architektur dokumentieren: Komponenten, Ports, Versionen",
+"Lokal per docker-compose starten und Smoke-Test notieren"
+],
+"in": "Repo Enterprise_RAG_Blueprint, Notizen des Betreuers",
+"out": "Ein Absatz Stand plus Startanleitung",
+"done": "Das Lab läuft lokal reproduzierbar."
+}
+],
+[
+"MCP und Agentic-Anteil in die Architektur aufnehmen",
+"(neu)",
+{
+"steps": [
+"Festlegen: welche MCP-Server und Tools (Datenzugriffe, DB-Queries, externe APIs)",
+"Architekturgedanken schriftlich (Trust Boundaries, Rechte der Tools)",
+"Version einfrieren (Commit-Hash), damit Läufe vergleichbar bleiben"
+],
+"in": "Stand aus Aufgabe 1",
+"out": "Erweiterte Referenzarchitektur mit Versionsstempel",
+"done": "Die Architektur ist die gemeinsame Grundlage für DFD und Läufe."
+}
+]
+],
+"Referenzarchitektur mit MCP läuft lokal und ist versioniert.",
+"Kap. 3.4 Referenzarchitektur mit MCP"
+],
+[
+"M4",
+"Methode entwerfen (PASTA)",
+"D3",
+"Sieben Stufen konkret ausfüllen, dazu Messdesign für Strang A gegen B.",
+[
+[
+"Stufe 1 Objectives: Geschäftsziele, Security- und Compliance-Anforderungen notieren",
+"methodik/02_rahmen/pasta_vorgehen.md"
+],
+[
+"Stufe 2 Technical Scope: Infrastruktur, Anwendung, Abhängigkeiten auflisten",
+"red-protocol/target/setup.md"
+],
+[
+"Stufe 3 Decomposition: Use Cases, Einstiegspunkte, Vertrauensstufen, Akteure, Assets, Datenquellen",
+"design/architecture_sketch.md"
+],
+[
+"Stufe 3: Datenflussdiagramm mit Vertrauensgrenzen zeichnen (A3)",
+"(neu)"
+],
+[
+"Stufe 4 mit STRIDE und LINDDUN: Bedrohungskatalog aufbauen",
+"methodik/02_rahmen/eingrenzung_stride.md",
+{
+"steps": [
+"Je Komponente und Vertrauensgrenze STRIDE durchgehen (Nutzer, LLM, Retriever, Vector Store, MCP-Server, externe Tools)",
+"Datenschutzaspekte mit LINDDUN ergänzen (On-Prem, personenbezogene Daten im Vector Store)",
+"Je Bedrohung festhalten: Komponente, Herkunft, Kritikalität (Impact mal Likelihood, optional DREAD), Mitigation oder bewusste Risikoakzeptanz",
+"RAG-Bedrohungen aus den Betreuer-Notizen abdecken: indirekte Prompt Injection, Data Poisoning, Cross-Tenant-Leakage, Embedding-Inversion, Halluzination",
+"MCP-Bedrohungen abdecken: Tool/Server Trust Boundaries, Least Privilege, Tool Poisoning, Confused Deputy, Supply Chain, Auditierbarkeit"
+],
+"in": "DFD aus Stufe 3, OWASP-Mapping aus M1",
+"out": "Bedrohungskatalog (Tabelle) für die gesamte Architektur",
+"done": "Jede Vertrauensgrenze im DFD hat mindestens eine bewertete Bedrohung."
+}
+],
+[
+"Stufe 4 Threat Analysis: Bedrohungen je Komponente, STRIDE-Stufe festlegen",
+"methodik/02_rahmen/eingrenzung_stride.md"
+],
+[
+"Stufe 5 Vulnerabilities: Bedrohung auf CWE/CVE abbilden",
+"methodik/03_analyse/vektordb_cves.md"
+],
+[
+"Stufe 6 Attack Modeling: Angriffsbaum je Hauptziel",
+"design/consistent_attack_pattern.md"
+],
+[
+"Stufe 6: Payload-Bibliothek nach IDs ordnen (PI, AUTHZ, RE, SC, GB, PT, RP)",
+"red-protocol/README.md"
+],
+[
+"Stufe 7 Risk: Risikoskala wählen (OWASP Risk Rating oder CVSS)",
+"team/STATUS.md"
+],
+[
+"Hypothesen vor den Läufen festschreiben (ID, Stufe, erwartete Beobachtung)",
+"design/redteam_hypotheses.md"
+],
+[
+"Scope-Dokument: Allowlist, Testfenster, Abbruchregel",
+"red-protocol/README.md"
+],
+[
+"Messgrößen festlegen: Funde pro Stunde, wahr/falsch positiv, Zeit bis zum Fund",
+"methodik/03_analyse/pentest_manuell_vs_ki.md"
+],
+[
+"Vergleichsdesign A gegen B schriftlich: gleiche Ziele, gleiche Zeit, gleicher Labstand",
+"methodik/03_analyse/pentest_manuell_vs_ki.md"
+]
+],
+"Jede Hypothese hat Stufe, ID und erwartete Beobachtung.",
+"Kap. 3 Konzeption: PASTA, STRIDE/LINDDUN, Bedrohungskatalog, Abb. A3, A7"
+],
+[
+"M5",
+"Experimente (Strang A und B)",
+"D3",
+"Nur gegen die eigene lokale Instanz. Jeder Lauf wiederholbar.",
+[
+[
+"Zu realisierende Lücke wählen und begründen",
+"design/redteam_hypotheses.md",
+{
+"steps": [
+"Kandidaten aus dem Bedrohungskatalog sichten (Vorschlag Betreuer: Cross-Tenant-Leakage über Vector Store oder MCP Tool Privilege Escalation)",
+"Höchste Kritikalität und Machbarkeit im Lab abwägen",
+"Entscheidung mit Betreuer absprechen"
+],
+"in": "Bedrohungskatalog aus M4",
+"out": "Eine gewählte Lücke mit Begründung",
+"done": "Auswahl ist aus dem Katalog begründet, nicht aus Bauchgefühl."
+}
+],
+[
+"Lab starten, Zielversionen notieren (compose, pgvector-Version)",
+"red-protocol/target/setup.md"
+],
+[
+"Baseline-Snapshot des Labs anlegen (Zurücksetzen möglich)",
+"(neu)"
+],
+[
+"Strang A: Tool, Modell und Prompt festlegen und einfrieren",
+"red-protocol/attack/"
+],
+[
+"Strang A: Läufe je Hypothese, jeder Lauf mit Run-ID und Protokoll",
+"red-protocol/protocol/objects/"
+],
+[
+"Strang A: Funde und Fehlalarme zählen",
+"red-protocol/protocol/objects/"
+],
+[
+"Strang B: Code-Review der kritischen Pfade, Lab-Notizbuch führen",
+"(neu)"
+],
+[
+"Strang B: Fuzzing-Harness für Parser- und Index-Eingaben",
+"(neu)"
+],
+[
+"Strang B: ASan/UBSan-Build und Läufe",
+"(neu)"
+],
+[
+"Strang B: manuelle Tests je Angriffsbaum-Blatt",
+"(neu)"
+],
+[
+"Treffer verifizieren: reproduzieren, zweiter Lauf",
+"red-protocol/protocol/"
+],
+[
+"Finding als FIND-xxx anlegen, Schweregrad nach gewählter Skala",
+"red-protocol/protocol/findings/"
+],
+[
+"Iteration: aus jedem Ergebnis neue Hypothesen ableiten",
+"design/redteam_hypotheses.md"
+],
+[
+"Rohdaten sichern (Logs, Hashes, Versionen)",
+"red-protocol/protocol/objects/"
+]
+],
+"Jede Aussage im Text zeigt auf Run oder Finding.",
+"Kap. 4 Implementierung: Angriff und Baseline, Abb. A8"
+],
+[
+"M6",
+"Mitigation und Bewertung",
+"D4",
+"Fix, Re-Test, Vergleich Strang A (KI) gegen Strang B (manuell) und Mitigation je Finding.",
+[
+[
+"Je Finding die Ursache (CWE) benennen",
+"red-protocol/protocol/findings/"
+],
+[
+"Je Finding Mitigation-Optionen auflisten: Konfiguration, Patch, Architektur",
+"red-protocol/protocol/mitigations/"
+],
+[
+"Gewählte Mitigation umsetzen",
+"red-protocol/protocol/mitigations/"
+],
+[
+"Gehärtete Architekturvariante dokumentieren",
+"red-protocol/protocol/mitigations/",
+{
+"steps": [
+"Unterschied zur Baseline als Diff festhalten",
+"Vorher/Nachher-Messung: derselbe Angriff kommt nicht mehr durch (Zahl und Protokoll)",
+"Optional: weitere Lücken schließen, falls Zeit bleibt"
+],
+"in": "Mitigation und Re-Test",
+"out": "Variante der Architektur plus Messprotokoll",
+"done": "Der Beweis lautet: gleiche Payload, vorher durch, nachher blockiert."
+}
+],
+[
+"Re-Test mit gleicher Payload, Vorher/Nachher festhalten",
+"red-protocol/protocol/mitigations/"
+],
+[
+"Restrisiko je Finding bewerten (Stufe 7)",
+"(neu)"
+],
+[
+"Auswertung A gegen B: Zahlen, Grenzen, n=1 benennen (A8)",
+"(neu)"
+],
+[
+"Mitigation-Übersicht: Finding, Maßnahme, Re-Test-Ergebnis (A10)",
+"(neu)"
+],
+[
+"Risikomatrix (A9)",
+"(neu)"
+],
+[
+"Antwort auf die Forschungsfrage in drei Sätzen",
+"M3"
+],
+[
+"Optional danach: Blueprint ableiten",
+"design/secure_blueprint.md"
+]
+],
+"Ergebnis ist belegt, Grenzen stehen dabei.",
+"Kap. 4.4 und Kap. 5 Evaluation: Mitigation und Validierung, Abb. A9, A10"
+],
+[
+"M7",
+"BA-Text (IEEE-Stil)",
+"D4",
+"Bachelorarbeit, kein Paper. Gliederung im Reiter Gliederung.",
+[
+[
+"Startgerüst der Gliederung festlegen (vorläufiges Schema); IEEE-Zitierstil einstellen",
+"methodik/04_arbeit/richtung.md"
+],
+[
+"Kap. 2 Theoretische Grundlagen schreiben",
+"Reiter Gliederung"
+],
+[
+"Kap. 2.6 Vergleichbare Arbeiten: Klassen, Abgrenzung am Klassenanfang",
+"M2, M3"
+],
+[
+"Kap. 3 Konzeption: PASTA, Scope, Messgrößen, Vorgehen",
+"M1, M4"
+],
+[
+"Kap. 4 Implementierung und Kap. 5 Evaluation",
+"M5, M6"
+],
+[
+"Annahmen und Grenzen (eigener Abschnitt in Kap. 5)",
+"Reiter Gliederung"
+],
+[
+"Einleitung: fünf Punkte, Beitragsabsatz, Überblick",
+"Reiter Gliederung"
+],
+[
+"Kap. 6 Fazit und Ausblick: Zusammenfassung, Adressaten, Ausblick",
+"Reiter Gliederung"
+],
+[
+"Abstract in fünf Sätzen (zuletzt)",
+"Reiter Gliederung"
+],
+[
+"Abbildungen A1 bis A10 final, jede mit Quelle und Skript",
+"Reiter Abbildungen"
+],
+[
+"Qualitäts-Check: Beleg je Aussage, Zahl aus Daten, jeder KI-Satz von dir gelesen",
+"Reiter Überblick"
+]
+],
+"Abstract, Einleitung und Fazit sind ohne den Rest verständlich.",
+"Gesamtfassung mit Einleitung, Abstract, Fazit"
+],
+[
+"M8",
+"Überarbeiten und Abgabe",
+"D4",
+"Konsistenz und Belege.",
+[
+[
+"verify.md hat keine offene Zeile",
+"methodik/verify.md"
+],
+[
+"Literaturverzeichnis gegen Zotero prüfen",
+"Zotero"
+],
+[
+"python -I tools/check_links.py ohne Fehler",
+"tools/check_links.py"
+],
+[
+"Rechtschreibung und Layout",
+"(extern)"
+],
+[
+"Probelesen durch Betreuung",
+"(extern)"
+],
+[
+"Korrekturen einarbeiten",
+"(extern)"
+],
+[
+"Abgabe",
+"(extern)"
+]
+],
+"Nichts Offenes in verify.md.",
+"Abgabefassung"
+]
+];
+const CH=[
+["Abstract","Fünf Sätze: Bereich, Problem, Mängel bestehender Arbeiten, eigener Ansatz, Validierung mit Ergebnis."],
+["1 Einleitung","1.1 Motivation (Wandel durch KI, CVEs, Zeit) · 1.2 Zielsetzung (Forschungsfrage, Beitrag in 2 bis 3 Punkten) · 1.3 Aufbau der Arbeit"],
+["2 Theoretische Grundlagen","2.1 RAG und Vektordatenbanken · 2.2 MCP und Agenten · 2.3 Schwachstellen und der Weg zum CVE (CWE, CVSS) · 2.4 Threat Modeling: PASTA, STRIDE, LINDDUN · 2.5 Penetrationstest, manuell und KI-gestützt · 2.6 Vergleichbare Arbeiten und Stand der Forschung (PRISMA, Klassen, Abgrenzung)"],
+["3 Anforderungsanalyse und Konzeption","3.1 Use Case und Zielsystem · 3.2 Anforderungen (Vorgaben des Betreuers) · 3.3 Datenbasis (Korpus, CVE-Inventar) · 3.4 Referenzarchitektur mit MCP, DFD, Vertrauensgrenzen · 3.5 Vorgehen: Double Diamond, PASTA-Pipeline, Messgrößen"],
+["4 Implementierung","4.1 Lab-Aufbau · 4.2 Strang A: KI-Pentest · 4.3 Strang B: manueller Pentest · 4.4 Mitigation umsetzen · 4.5 Wiederholbarkeit (Run-IDs, Protokolle)"],
+["5 Evaluation","5.1 Kriterien und Metriken · 5.2 Testsetup · 5.3 Ergebnisse je Finding (Vorher/Nachher) · 5.4 Vergleichende Analyse A gegen B · 5.5 Fehleranalyse: wo lagen die meisten Probleme · Annahmen und Grenzen"],
+["6 Fazit und Ausblick","6.1 Fazit: Zusammenfassung, Schlüsselergebnisse, Adressaten · 6.2 Ausblick: kurz-, dann langfristig"]
+];
+const OPEN=[
+"P2/P3 gewollt, oder nur P1 plus Abgrenzung?",
+"STRIDE-Stufe und Risikoskala (OWASP Risk Rating oder CVSS)",
+"Zitierstil IEEE ist entschieden. Noch umzusetzen in der LaTeX-Vorlage.",
+"PRISMA: systematisches Review gewollt? Es ist ein Berichtsstandard, passt in die Methodik.",
+"Sterne in paper_ratings.xlsx vergeben",
+"Zeitfenster der Literatur",
+"Qualitätsregeln: jede Aussage mit Quelle; jede Zahl aus Daten im Repo; KI-Entwurf nur als Rohmaterial, jeder Satz von dir gelesen und geprüft; nichts behaupten, was nicht belegt ist (verify.md)"
+];
+const FIG=[
+["A1","Double Diamond mit Phasen und Meilensteinen","Kap. 1.1","Skizze unten","Design Council, Double Diamond (Quelle noch prüfen)"],
+["A2","PRISMA-Flussdiagramm: gefunden, Duplikate, ausgeschlossen, eingeschlossen","Kap. 2.6","paper_ratings.xlsx, Zotero","PRISMA 2020 Statement (Page et al.; Quelle noch prüfen)"],
+["A3","Architektur des Ziel-RAG als Datenflussdiagramm mit Vertrauensgrenzen","Kap. 3.4","red-protocol/README.md (Ports), design/architecture_sketch.md","Enterprise_RAG_Blueprint (Weeger et al.), PASTA Stufe 3"],
+["A4","Arbeitsteilung Mensch und KI im Pentest","Kap. 2.5","methodik/03_analyse/pentest_manuell_vs_ki.md","arXiv 2512.09882 (ARTEMIS, in der Stichprobe bestätigt), arXiv 2611.35470"],
+["A5","CVEs nach CWE-Klasse und Implementierungssprache (Balken)","Kap. 2.3","methodik/03_analyse/vektordb_cves.md","NVD, GitHub Security Advisories, arXiv 2506.02617 (Bugs in Vektor-DBs)"],
+["A6","Gap-Matrix als Heatmap: Klassen verwandter Arbeiten gegen Lücken","Kap. 2.6","methodik/03_analyse/gap_matrix.md","eigene Korpusauswertung"],
+["A7","Angriffsbaum je Hauptziel (z. B. Cross-Tenant-Leakage)","Kap. 3","design/consistent_attack_pattern.md","OWASP LLM Top 10, OWASP MCP Top 10"],
+["A8","Funde pro Stunde, wahr und falsch positiv: KI gegen manuell","Kap. 5","red-protocol/protocol/objects/","eigene Läufe"],
+["A9","Risikomatrix der Findings (Impact mal Likelihood)","Kap. 5","red-protocol/protocol/findings/","OWASP Risk Rating (Quelle noch prüfen)"],
+["A10","Mitigation-Übersicht: Finding, Maßnahme, Re-Test-Ergebnis","Kap. 5.3","red-protocol/protocol/mitigations/","eigene Läufe"]
+];
+const SRC=["Jede Abbildung entsteht aus einem Skript im Repo (Vorlage: red-protocol/writing/plots.py, scientific_palette.py), nicht von Hand.","Jede Abbildung hat Beschriftung, Quelle und Datei der Rohdaten.","Statistik: Anzahl, Spanne und Unsicherheit angeben; bei kleinen Fallzahlen keine Prozente ohne n.","Jede Quelle in Zotero, Metadaten verifiziert (verify.md); Webquellen mit Abrufdatum.","Eigene Funde als FIND-xxx mit Run-Protokoll, nie nur im Text behauptet."];
+const K="baMS";let S=JSON.parse(localStorage.getItem(K)||"{}");if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}
+let pushT=null;const SRVOK=location.protocol.startsWith("http");
+function push(){if(!SRVOK)return;clearTimeout(pushT);pushT=setTimeout(()=>{fetch("/api/state",{method:"POST",headers:{"X-App":"thesis-desk","Content-Type":"application/json"},body:JSON.stringify(S)}).catch(()=>{})},400)}
+const sv=()=>{S.ts=Date.now();localStorage.setItem(K,JSON.stringify(S));push()};
+const $=i=>document.getElementById(i);
+const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function r0(){
+ const st=[["1","Define Objectives","M3"],["2","Define Technical Scope","M4"],["3","Application Decomposition","M4"],["4","Threat Analysis","M2"],["5","Vulnerability and Weaknesses Analysis","M2"],["6","Attack Modeling","M5"],["7","Risk and Impact Analysis","M6"]];
+ $("v0").innerHTML=whyPanel()+drPanel()+curBanner()+r3()+`<div class="ov"><p class="ttl">Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, AI-Assisted and Manual Penetration Testing, and Mitigation Strategies</p>
+ <p class="sub">Arbeitstitel, vom Autor freigegeben. Bachelorarbeit, Gliederung nach KIT-Pyramide, Zitierstil IEEE.</p>
+ <h4>Worum es geht</h4><ul><li>KI-Tools beschleunigen das Finden von Schwachstellen.</li><li>Vektor-DBs und andere RAG-Komponenten tauchen schon in CVEs auf.</li><li>Früh verstehen und mitigieren, damit es nicht systemisch wird wie früher SQL-Injection.</li><li>Threat Model eines lokalen Enterprise-RAG (API, Loader, Frontend, Vektor-DB, ggf. MCP) nach PASTA.</li><li>Je Finding: Mitigation beschreiben und per Re-Test prüfen.</li></ul>
+ <h4>Zwei Handlungsstränge</h4><ul><li>Mensch: versteht, wonach gesucht wird (Hypothese, Ursache, Bewertung).</li><li>KI (Strang A): ein LLM wird vor das Pentest-Werkzeug (ARTEX) geschaltet, plant, automatisiert und wertet aus; erledigt das Aufwendige, alles protokolliert.</li><li>Manuell (Strang B): gleiches Ziel, gleiche Zeit, als Vergleich im Lab-Notizbuch.</li><li>Ergebnis: Arbeitsteilung und Vergleich A gegen B, Mitigation je Finding.</li></ul>
+ <h4>PASTA und Meilensteine</h4>${st.map(s=>`<div class="st"><span>${s[0]}</span><span>${s[1]}</span><span>${s[2]}</span></div>`).join("")}
+ <h4>Vorgehen</h4><ul><li>Double Diamond: Discover (M1, M2), Define (M3), Develop (M4, M5), Deliver (M6 bis M8).</li><li>Nur lokales Lab, Scope vorher schriftlich.</li><li>Jede Aussage mit Quelle, jede Zahl aus Daten, jede Abbildung aus einem Skript.</li></ul>
+ <h4>Offene Entscheidungen</h4>${OPEN.map((o,i)=>`<div class="task"><input type="checkbox" id="q${i}" data-q="q${i}" ${S["q"+i]?"checked":""}><label for="q${i}">${e(o)}</label></div>`).join("")}<h4>Stand der Evidenz</h4><ul><li>CVE-Inventar: 7 von 44 Einträgen Speicherfehler, Auth/Authz überwiegt. Hypothese entsprechend abschwächen.</li><li>KI gegen manuell: Studien vorhanden, keine für Vektor-DB-Stacks. Stichprobe 6 von 6 bestätigt.</li></ul></div><p class="note"><b>Ich darf vorbereiten, du gibst frei:</b> Zotero-Push (erst Dry-Run), Commits, Push auf main. Tests nur lokal.</p><button class="rst" id="rst">Alles zurücksetzen</button>`;
+ document.querySelectorAll("[data-q]").forEach(x=>x.onchange=()=>{S[x.dataset.q]=x.checked;sv()});
+ $("rst").onclick=()=>{if(confirm("Alles zurücksetzen?")){S={};sv();show(0)}};
+}
+const keyOf=(m,i,j)=>m[0]+i+(j===undefined?"":"_"+j);
+const leaves=m=>m[4].flatMap((t,i)=>t[2]?t[2].steps.map((_,j)=>keyOf(m,i,j)):[keyOf(m,i)]);
+function r1(){
+ let a=0,d=0;MS.forEach(m=>leaves(m).forEach(k=>{a++;if(S[k])d++}));
+ let h=`<div class="prog"><span>${d} / ${a}</span><div class="bar"><i style="width:${100*d/a}%"></i></div></div>`;
+ let ph="";MS.forEach(m=>{const lv=leaves(m),n=lv.filter(k=>S[k]).length;
+  if(m[2]!==ph){ph=m[2];const q=PH[ph];h+=`<div class="ph"><b>${q[0]}</b> <span>${q[1]}</span><em>${q[2]}</em></div>`}
+  h+=`<details ${S["o"+m[0]]?"open":""} data-o="${m[0]}"><summary><span class="id">${m[0]}</span><span class="t">${e(m[1])}</span><span class="n">${n}/${lv.length}</span></summary><div class="in"><p class="goal">${e(m[3])}</p>`;
+  m[4].forEach((t,i)=>{const x=t[2];
+   if(!x){h+=`<div class="task"><input type="checkbox" id="${keyOf(m,i)}" data-k="${keyOf(m,i)}" ${S[keyOf(m,i)]?"checked":""}><label for="${keyOf(m,i)}">${e(t[0])}<small>${e(t[1])}</small></label></div>`;return}
+   const dn=x.steps.filter((_,j)=>S[keyOf(m,i,j)]).length;
+   h+=`<details class="tk" ${S["o"+keyOf(m,i)]?"open":""} data-o="${keyOf(m,i)}"><summary><span class="tt">${e(t[0])}<small>${e(t[1])}</small></span><span class="n">${dn}/${x.steps.length}</span></summary><div class="tb">${x.steps.map((s,j)=>`<div class="task"><input type="checkbox" id="${keyOf(m,i,j)}" data-k="${keyOf(m,i,j)}" ${S[keyOf(m,i,j)]?"checked":""}><label for="${keyOf(m,i,j)}">${e(s)}</label></div>`).join("")}<p class="mt"><b>Eingabe</b> ${e(x.in)}</p><p class="mt"><b>Ergebnis</b> ${e(x.out)}</p><p class="mt ok"><b>Fertig, wenn</b> ${e(x.done)}</p></div></details>`});
+  h+=`<div class="fin">Fertig, wenn: ${e(m[5])}</div><div class="bs">Baustein: ${e(m[6])}</div><div class="dl">Termin <input type="date" data-d="${m[0]}" value="${S["d"+m[0]]||""}"></div></div></details>`});
+ $("v1").innerHTML=h;
+ document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{S[x.dataset.k]=x.checked;(S.log=S.log||[]).push([x.dataset.k,x.checked?1:-1,Date.now()]);sv();r1()});
+ document.querySelectorAll("[data-d]").forEach(x=>x.onchange=()=>{S["d"+x.dataset.d]=x.value;sv()});
+ document.querySelectorAll("details[data-o]").forEach(x=>x.ontoggle=()=>{S["o"+x.dataset.o]=x.open;sv()});
+}
+const REQ=[
+["Systematische Literaturrecherche (wenig White, viel Grey Literature)",["M1","M2"]],
+["Referenzarchitektur um MCP erweitern (später, nach dem Kern)",["MV"]],
+["Threat Modeling auf der Referenzarchitektur (STRIDE, LINDDUN, PASTA)",["M4"]],
+["Angriffe, Herkunft und Kritikalität systematisch identifizieren",["M4","M5"]],
+["Nachvollziehbare und wiederholbare Methodik",["M4","M5"]],
+["Eine Lücke umsetzen: Angriff nachstellen (Baseline)",["M5"]],
+["Mitigation umsetzen und Vorher/Nachher messen",["M6"]],
+["Bedrohungskatalog mit Mitigation für die gesamte Architektur",["M4","M6"]],
+["Gehärtete Variante, empirisch validiert (höchste Priorität)",["M6"]]
+];
+const PC={D1:"var(--ph-d1)",D2:"var(--ph-d2)",D3:"var(--ph-d3)",D4:"var(--ph-d4)"};
+function stat(ids){let a=0,d=0;MS.filter(m=>ids.includes(m[0])).forEach(m=>{const l=leaves(m);a+=l.length;d+=l.filter(k=>S[k]).length});return[d,a]}
+function r3(){
+ const all=stat(MS.map(m=>m[0])),done=MS.filter(m=>{const s=stat([m[0]]);return s[1]&&s[0]===s[1]}).length;
+ let h=`<div class="cards"><div class="card"><b>${all[0]} / ${all[1]}</b><span>Schritte erledigt</span></div><div class="card"><b>${all[1]?Math.round(100*all[0]/all[1]):0} %</b><span>Gesamtfortschritt</span></div><div class="card"><b>${done} / ${MS.length}</b><span>Bausteine fertig</span></div></div>`;
+ h+=`<p class="ch2">Fortschritt je Meilenstein</p>`;
+ const W=680,rowH=32;
+ h+=`<svg width="100%" viewBox="0 0 ${W} ${MS.length*rowH+8}" role="img" aria-label="Fortschritt je Meilenstein" style="max-width:780px">`+MS.map((m,i)=>{const s=stat([m[0]]),f=s[1]?s[0]/s[1]:0,y=i*rowH+4;return `<text x="0" y="${y+19}" font-size="13" font-weight="500" fill="var(--ink)">${m[0]} ${e(m[1]).slice(0,40)}</text><rect x="275" y="${y+7}" width="335" height="16" rx="5" fill="var(--line)"/><rect x="275" y="${y+7}" width="${335*f}" height="16" rx="5" fill="${PC[m[2]]}"/><text x="622" y="${y+19}" font-size="12" font-weight="600" fill="var(--mute)">${s[0]}/${s[1]}</text>`}).join("")+`</svg>`;
+ h+=`<p class="ch2">Verlauf (kumulativ, aus deinen Häkchen)</p>`;
+ const lg=(S.log||[]).slice().sort((a,b)=>a[2]-b[2]),day={};lg.forEach(x=>{const d=new Date(x[2]).toISOString().slice(0,10);day[d]=(day[d]||0)+x[1]});
+ const ds=Object.keys(day).sort();
+ if(ds.length<2){h+=`<p class="note">Der Verlauf erscheint ab zwei Tagen mit abgehakten Schritten (Ziel: ${all[1]}).</p>`}
+ else{let c=0;const pts=ds.map(d=>{c+=day[d];return c}),mx=Math.max(all[1],...pts),X=i=>48+i*(600/(ds.length-1)),Y=v=>146-122*v/mx;
+  h+=`<svg width="100%" viewBox="0 0 680 176" role="img" aria-label="Kumulativer Verlauf" style="max-width:780px"><line x1="48" y1="${Y(all[1])}" x2="648" y2="${Y(all[1])}" stroke="var(--line-strong)" stroke-dasharray="4 3"/><text x="4" y="${Y(all[1])+4}" font-size="11" fill="var(--mute)">${all[1]}</text><polyline fill="none" stroke="var(--ok)" stroke-width="2.5" points="${pts.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="var(--ok)"/>`).join("")}<text x="48" y="168" font-size="11" fill="var(--mute)">${ds[0]}</text><text x="648" y="168" text-anchor="end" font-size="11" fill="var(--mute)">${ds[ds.length-1]}</text></svg>`}
+ h+=`<p class="ch2">Abdeckung der Vorgaben des Betreuers</p>`+REQ.map(r=>{const s=stat(r[1]),f=s[1]?Math.round(100*s[0]/s[1]):0;return `<div class="rq"><span>${e(r[0])}<small>${r[1].join(", ")}</small></span><div class="rb"><i style="width:${f}%"></i></div><span>${f} %</span></div>`}).join("");
+ h+=`<p class="ch2">Bausteine (jeder baut auf dem vorigen auf)</p>`+MS.map(m=>{const s=stat([m[0]]),ok=s[1]&&s[0]===s[1];return `<div class="bsl"><span>${ok?"x":"-"}</span><span><b>${m[0]}</b> ${e(m[6])}</span></div>`}).join("");
+ return h;
+}
+function r4(){
+ const C=["Idee","Quelle","Frage","Abbildung","Entscheidung","Ansicht"];let f=S.cf||"alle";S.coll=S.coll||[];
+ const L=S.coll.filter(x=>f==="alle"||x.c===f);
+ $("v4").innerHTML=`<div class="coll"><input type="text" id="ct" placeholder="Idee, Link, Frage, Notiz ..."><select id="cc">${C.map(c=>`<option>${c}</option>`).join("")}</select><select id="cb"><option value="">Bereich (optional)</option>${AREAS.map(a=>`<option value="${a.id}">${e(a.n)}</option>`).join("")}</select><button class="go" id="ca">Hinzufügen</button></div>
+ <div class="fl">${["alle",...C].map(c=>`<button data-f="${c}" class="${c===f?"on":""}">${c}</button>`).join("")}</div>
+ ${L.length?L.map(x=>`<div class="it"><span class="c">${e(x.c)}</span><span>${e(x.t)}</span><button class="x" data-x="${x.id}" title="Entfernen">x</button></div>`).join(""):`<p class="note">Noch nichts hier. Alles, was dir einfällt, kommt hier rein; ich sortiere es später in die Meilensteine.</p>`}
+ <p class="note"><button class="rst" id="cx">Als Markdown exportieren</button></p><textarea class="ex hide" id="co" readonly></textarea>`;
+ const add=()=>{const t=$("ct").value.trim();if(!t)return;S.coll.push({id:Date.now(),t,c:$("cc").value,a:$("cb").value,d:new Date().toISOString().slice(0,10)});sv();r4()};
+ $("ca").onclick=add;$("ct").onkeydown=ev=>{if(ev.key==="Enter")add()};
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.cf=b.dataset.f;sv();r4()});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.coll=S.coll.filter(x=>String(x.id)!==b.dataset.x);sv();r4()});
+ $("cx").onclick=()=>{const md=C.map(c=>{const a=S.coll.filter(x=>x.c===c);return a.length?`## ${c}\n`+a.map(x=>`- ${x.t} (${x.d})`).join("\n"):""}).filter(Boolean).join("\n\n");const o=$("co");o.value=md;o.classList.remove("hide");o.select();try{navigator.clipboard.writeText(md)}catch(_){}};
+}
+
+const bx=(x,y,w,hh,t,o)=>{o=o||{};const f=o.f||(o.d?"var(--surface-paper)":"var(--surface)"),s=o.s||"var(--acc)",d=o.d?' stroke-dasharray="5 3"':"";const ls=String(t).split("|");return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="7" fill="${f}" stroke="${s}" stroke-width="1.6"${d}/>`+ls.map((l,i)=>`<text x="${x+w/2}" y="${y+hh/2+4-(ls.length-1)*7.5+i*15}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink)">${e(l)}</text>`).join("")};
+const ar=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mute)" stroke-width="1.6" ${d?'stroke-dasharray="4 3" ':''}marker-end="url(#ah)"/>`;
+const DEFS='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--mute)"/></marker></defs>';
+function dd(){
+ const ph=["D1","D2","D3","D4"];let s=`<svg width="100%" viewBox="0 0 640 210" role="img" aria-label="Double Diamond" style="max-width:780px">${DEFS}`;
+ [[30,"D1","D2"],[330,"D3","D4"]].forEach(d=>{const x=d[0];s+=`<polygon points="${x},76 ${x+140},22 ${x+140},130" fill="${PC[d[1]]}" opacity=".14"/><polygon points="${x+140},22 ${x+280},76 ${x+140},130" fill="${PC[d[2]]}" opacity=".14"/><polygon points="${x},76 ${x+140},22 ${x+280},76 ${x+140},130" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>`});
+ ph.forEach((k,i)=>{const x=30+i*140+(i>1?20:0);s+=`<text x="${x+70}" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="${PC[k]}">${PH[k][0]}</text><text x="${x+70}" y="98" text-anchor="middle" font-size="11" fill="var(--mute)">${i%2?"konvergent":"divergent"}</text>`;
+  const ms=MS.filter(m=>m[2]===k).map(m=>m[0]).join(" ");s+=`<text x="${x+70}" y="164" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${ms}</text>`;s+=`<text x="${x+70}" y="182" text-anchor="middle" font-size="11" fill="var(--mute)">${["Kap. 2, 3","Kap. 1","Kap. 4, 5","Kap. 5 bis 7"][i]}</text>`});
+ return s+`</svg>`}
+function wf(){
+ let s=`<svg width="100%" viewBox="0 0 640 240" role="img" aria-label="Arbeitsteilung Mensch und KI" style="max-width:780px">${DEFS}<text x="8" y="22" font-size="13" font-weight="700" fill="var(--acc)">Mensch: versteht, wonach gesucht wird</text><text x="435" y="144" font-size="13" font-weight="700" fill="var(--ok)">KI: erledigt das Aufwendige</text>`;
+ s+=bx(8,34,132,52,"Hypothese aus|dem Threat Model",{s:"var(--acc)"})+bx(176,34,132,52,"Treffer prüfen,|Ursache (CWE)",{s:"var(--acc)"})+bx(344,34,132,52,"Re-Test lesen,|Ergebnis bewerten",{s:"var(--acc)"})+bx(508,34,122,52,"Mitigation|festlegen",{s:"var(--acc)"});
+ s+=bx(72,154,148,58,"Recon, Enumeration,|Payload-Läufe,|Fuzz-Auswertung",{s:"var(--ok)"})+bx(262,154,148,58,"Variationen und|Re-Test|automatisch",{s:"var(--ok)"});
+ s+=ar(74,86,120,154)+ar(190,154,218,86)+ar(274,86,318,154)+ar(368,154,398,86)+ar(476,60,508,60);
+ return s+`<text x="320" y="232" text-anchor="middle" font-size="11.5" fill="var(--mute)">Strang B (nur Mensch) läuft als Vergleich am gleichen Ziel, mit gleicher Zeit</text></svg>`}
+function dfd(){
+ let s=`<svg width="100%" viewBox="0 0 680 230" role="img" aria-label="DFD Referenzarchitektur" style="max-width:780px">${DEFS}`;
+ s+=`<rect x="114" y="18" width="120" height="72" rx="8" fill="none" stroke="var(--tb-stroke)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="120" y="32" font-size="10.5" font-weight="600" fill="var(--tb-stroke)">TB1</text><rect x="246" y="18" width="260" height="200" rx="8" fill="none" stroke="var(--tb-stroke)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="252" y="32" font-size="10.5" font-weight="600" fill="var(--tb-stroke)">TB2 Anwendung zu Datenhaltung</text><rect x="526" y="18" width="142" height="145" rx="8" fill="var(--surface-paper)" stroke="var(--tb-stroke)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="532" y="32" font-size="10.5" font-weight="600" fill="var(--tb-stroke)">TB3 MCP und extern (geplant)</text>`;
+ s+=bx(8,36,92,40,"Nutzer",{s:"var(--ink-2)"})+bx(126,36,98,40,"Frontend|:8501")+bx(260,44,106,40,"Chain API|:8000")+bx(390,44,104,40,"LLM")+bx(260,114,106,40,"Vector Store|(Chroma)")+bx(390,114,104,40,"Loader API|:8002")+bx(390,168,104,40,"MinIO :9000")+bx(540,46,114,36,"MCP-Server",{d:1,s:"var(--chart-paper-stroke)"})+bx(540,108,114,36,"Tools/APIs",{d:1,s:"var(--chart-paper-stroke)"});
+ s+=ar(100,56,126,56)+ar(224,56,260,56)+ar(366,64,390,64)+ar(313,84,313,114)+ar(390,134,366,134)+ar(442,154,442,168)+`<path d="M336,44 C336,4 597,4 597,46" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>`+ar(597,82,597,108,1);
+ return s+`</svg><p class="note">Entwurf aus der README von red-protocol (Ports); der MCP-Anteil ist gestrichelt, weil die Referenzarchitektur mit MCP noch nicht feststeht (Meilenstein MV).</p>`}
+function r5(){
+ const src=["A1","A3","A4"];
+ let h=`<p class="ch2">Erste Skizzen (aus Daten der Seite erzeugt)</p><p class="note"><b>A1 Double Diamond</b></p>${dd()}<p class="note"><b>A4 Arbeitsteilung Mensch und KI</b>. Quelle als PlantUML: docs/diagrams/arbeitsteilung.puml</p>${wf()}<p class="note"><b>A3 Referenzarchitektur (DFD)</b>. Quelle als PlantUML: docs/diagrams/dfd_referenzarchitektur.puml</p>${dfd()}`;
+ h+=`<p class="ch2" style="margin-top:28px">Abbildungsplan mit Quellenideen</p>`+FIG.map((f,i)=>`<div class="task"><input type="checkbox" id="f${i}" data-f="f${i}" ${S["f"+i]?"checked":""}><label for="f${i}">${e(f[0])} ${e(f[1])}<small>${e(f[2])} | Daten: ${e(f[3])}</small><small>Quellenidee: ${e(f[4])}</small></label></div>`).join("")+SRC.map(s=>`<p class="note">${e(s)}</p>`).join("");
+ $("v5").innerHTML=h+rSk();
+ document.querySelectorAll("[data-f]").forEach(x=>x.onchange=()=>{S[x.dataset.f]=x.checked;sv()});
+ skBind();
+}
+
+const TL0={M1:[0,21],M2:[14,14],MV:[56,14],M3:[28,7],M4:[35,21],M5:[56,21],M6:[77,14],M7:[49,49],M8:[98,7]};
+const PX=7,DAY=86400000;
+const iso=d=>d.toISOString().slice(0,10),pd=s=>new Date(s+"T00:00:00Z"),addD=(s,n)=>iso(new Date(pd(s).getTime()+n*DAY)),fmtD=s=>{const a=s.split("-");return a[2]+"."+a[1]+"."};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/DAY);
+function t0(){return S.t0||(S.t0=iso(new Date()))}
+function span(m){const v=(S.tl||{})[m[0]]||TL0[m[0]]||[0,7];return v}
+function pct(m){const l=leaves(m);return l.length?Math.round(100*l.filter(k=>S[k]).length/l.length):0}
+function kstat(m){S.kb=S.kb||{};if(S.kb[m[0]])return S.kb[m[0]];const q=pct(m);return q===100?"done":q>0?"doing":"backlog"}
+function gantt(){
+ const T=t0(),end=Math.max(...MS.map(m=>span(m)[0]+span(m)[1])),dlo=S.dl?diff(T,S.dl):0,tot=Math.max(end,dlo)+14,W=tot*PX;
+ const weeks=[];for(let w=0;w*7<tot;w++)weeks.push(w);
+ const grid=`background-size:${7*PX}px 100%`;
+ let h=`<div class="gt"><div style="min-width:${225+W}px"><div class="gr gh"><div class="gl"></div><div class="gk" style="width:${W}px;${grid}">${weeks.map(w=>`<span style="left:${w*7*PX}px">${fmtD(addD(T,w*7))}</span>`).join("")}</div></div>`;
+ MS.forEach(m=>{const v=span(m),c=PC[m[2]],q=pct(m);
+  h+=`<div class="gr"><div class="gl" title="${e(m[1])}"><b>${m[0]}</b>${e(m[1])}</div><div class="gk" style="width:${W}px;${grid}"><div class="bar2" data-g="${m[0]}" style="left:${v[0]*PX}px;width:${Math.max(v[1],1)*PX}px;background:${c}" title="${fmtD(addD(T,v[0]))} bis ${fmtD(addD(T,v[0]+v[1]))}, ${q} %"><i style="width:${q}%"></i><span>${v[1]*PX>=110?fmtD(addD(T,v[0]))+"-"+fmtD(addD(T,v[0]+v[1])):m[0]}</span><div class="rz" data-z="${m[0]}"></div></div></div></div>`});
+ const td=diff(T,iso(new Date()));
+ h+=`<div class="gr" style="border:0;min-height:1px"><div class="gl" style="height:1px"></div><div class="gk" style="width:${W}px;height:1px;background:none">${td>=0&&td<=tot?`<div class="ln td" style="left:${td*PX}px;height:${42*(MS.length+1)}px;top:-${42*(MS.length)+0}px"></div>`:""}${S.dl?`<div class="ln dl" style="left:${dlo*PX}px;height:${42*(MS.length+1)}px;top:-${42*(MS.length)+0}px"></div>`:""}</div></div></div></div>`;
+ const wk=Math.round(end/7*10)/10;
+ h+=`<p class="cap">Abbildung: Zeitplan der Pakete. Balken ziehen verschiebt, rechter Rand ändert die Dauer. Orange: heute${S.dl?", rot gestrichelt: Abgabe":""}. Dunkler Anteil im Balken: Fortschritt. Gesamtdauer ${wk} Wochen, Ende ${fmtD(addD(T,end))}${S.dl&&end>dlo?` <span class="warn">(nach der Abgabe, ${end-dlo} Tage zu spät)</span>`:""}.</p>`;
+ return h}
+function board(){
+ const C=[["backlog","Backlog"],["doing","In Arbeit"],["review","Review"],["done","Fertig"]],T=t0();
+ return `<div class="kb">`+C.map(c=>`<div class="kc" data-c="${c[0]}"><h5>${c[1]}</h5>${MS.filter(m=>kstat(m)===c[0]).map(m=>{const v=span(m);return `<div class="kd" draggable="true" data-d="${m[0]}" style="border-left-color:${PC[m[2]]}"><b>${m[0]} ${e(m[1])}</b><small>${fmtD(addD(T,v[0]))} bis ${fmtD(addD(T,v[0]+v[1]))} · ${PH[m[2]][0]}</small><div class="rb"><i style="width:${pct(m)}%"></i></div><small>${e(m[6])}</small></div>`}).join("")}</div>`).join("")+`</div><p class="cap">Abbildung: Board der Pakete. Karten ziehen, um den Status zu setzen. Ohne manuelle Wahl folgt der Status dem Fortschritt der Schritte.</p>`}
+function rJ(){
+ const v=S.jv||"gantt";
+ $("v6").innerHTML=`<div class="tool"><span>Projektstart <input type="date" id="jt" value="${t0()}"></span><span>Abgabe <input type="date" id="jd" value="${S.dl||""}"></span><button id="jg" class="${v==="gantt"?"on":""}">Zeitplan</button><button id="jb" class="${v==="board"?"on":""}">Board</button><button id="jr">Vorschlag wiederherstellen</button></div><p class="note">Die Zeiten sind ein Vorschlag (Gesamtdauer rund 15 Wochen). Termine setzt du, ich passe an.</p>${v==="gantt"?gantt():board()}`;
+ $("jt").onchange=x=>{S.t0=$("jt").value;sv();rJ()};$("jd").onchange=x=>{S.dl=$("jd").value;sv();rJ()};
+ $("jg").onclick=()=>{S.jv="gantt";sv();rJ()};$("jb").onclick=()=>{S.jv="board";sv();rJ()};$("jr").onclick=()=>{S.tl={};S.kb={};sv();rJ()};
+ document.querySelectorAll("[data-g]").forEach(b=>{const id=b.dataset.g,m=MS.find(x=>x[0]===id);
+  b.onpointerdown=ev=>{const rz=ev.target.dataset&&ev.target.dataset.z,x0=ev.clientX,v0=span(m).slice();b.setPointerCapture(ev.pointerId);
+   b.onpointermove=e2=>{const dd=Math.round((e2.clientX-x0)/PX);if(rz){b.style.width=Math.max(1,v0[1]+dd)*PX+"px"}else{b.style.left=Math.max(0,v0[0]+dd)*PX+"px"}};
+   b.onpointerup=e2=>{const dd=Math.round((e2.clientX-x0)/PX);S.tl=S.tl||{};S.tl[id]=rz?[v0[0],Math.max(1,v0[1]+dd)]:[Math.max(0,v0[0]+dd),v0[1]];sv();rJ()}}});
+ document.querySelectorAll(".kd").forEach(c=>c.ondragstart=ev=>ev.dataTransfer.setData("text/plain",c.dataset.d));
+ document.querySelectorAll(".kc").forEach(c=>{c.ondragover=ev=>ev.preventDefault();c.ondrop=ev=>{ev.preventDefault();const id=ev.dataTransfer.getData("text/plain");S.kb=S.kb||{};S.kb[id]=c.dataset.c;sv();rJ()}});
+}
+function skNodes(){S.sk=S.sk||{n:[],e:[]};return S.sk}
+const SKT={n:[["u","Nutzer",10,110,100,40],["f","Frontend :8501",150,110,120,40],["c","Chain API :8000",320,60,130,40],["l","LLM",500,60,100,40],["v","Vector Store (Chroma)",320,160,150,40],["a","Loader API :8002",500,160,130,40],["m","MinIO :9000",500,230,130,40],["x","MCP-Server (geplant)",320,250,150,40,1],["t","Tools/APIs (geplant)",500,300,140,40,1]],e:[["u","f"],["f","c"],["c","l"],["c","v"],["a","v"],["a","m"],["c","x",1],["x","t",1]]};
+let skMode="move",skPend=null;
+function skSvg(){const s=skNodes();const byId=Object.fromEntries(s.n.map(n=>[n.id,n]));
+ const edges=s.e.map(g=>{const a=byId[g[0]],b=byId[g[1]];if(!a||!b)return"";const ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;return `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--mute)" stroke-width="1.6" ${g[2]?'stroke-dasharray="5 3" ':''}marker-end="url(#ah)"/>`}).join("");
+ const nodes=s.n.map(n=>n.bd?`<g data-n="${n.id}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="none" stroke="var(--tb-stroke)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${n.x+8}" y="${n.y+16}" font-size="11" font-weight="600" fill="var(--tb-stroke)">${e(n.t)}</text></g>`:`<g data-n="${n.id}" style="cursor:move"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7" fill="${n.dash?"var(--surface-paper)":"var(--surface)"}" stroke="${skPend===n.id?"var(--chart-today)":n.dash?"var(--chart-paper-stroke)":"var(--acc)"}" stroke-width="${skPend===n.id?2.5:1.6}" ${n.dash?'stroke-dasharray="5 3"':''}/><text x="${n.x+n.w/2}" y="${n.y+n.h/2+4}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink)">${e(n.t)}</text></g>`).join("");
+ return `<svg id="sks" viewBox="0 0 700 360">${DEFS}${s.n.filter(n=>n.bd).map(n=>"").join("")}${nodes}${edges}</svg>`}
+function rSk(){
+ const M=[["move","Verschieben"],["link","Verbinden"],["del","Löschen"]];
+ return `<div class="sk"><p class="ch2" style="margin-top:28px">Skizzenblock: Architektur zeichnen</p><div class="tool">${M.map(m=>`<button data-sm="${m[0]}" class="${skMode===m[0]?"on":""}">${m[1]}</button>`).join("")}<button id="ska">+ Komponente</button><button id="skb">+ Vertrauensgrenze</button><button id="skt">Vorlage Referenzarchitektur</button><button id="skd">Als SVG laden</button><button id="skc">Leeren</button></div>${skSvg()}<p class="cap">Abbildung: Skizzenblock. Doppelklick benennt um, Modus Verbinden: zwei Komponenten nacheinander anklicken. Alles wird im Browser gespeichert.</p></div>`}
+function skBind(){
+ const s=skNodes(),svg=$("sks");if(!svg||!svg.getBoundingClientRect)return;
+ document.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{skMode=b.dataset.sm;skPend=null;r5()});
+ $("ska").onclick=()=>{s.n.push({id:"n"+Date.now(),t:"Komponente",x:40,y:40,w:120,h:40});sv();r5()};
+ $("skb").onclick=()=>{s.n.unshift({id:"b"+Date.now(),t:"Vertrauensgrenze",x:30,y:30,w:260,h:140,bd:1});sv();r5()};
+ $("skt").onclick=()=>{S.sk={n:SKT.n.map(a=>({id:a[0],t:a[1],x:a[2],y:a[3],w:a[4],h:a[5],dash:a[6]})),e:SKT.e.map(a=>a.slice())};S.sk.n.unshift({id:"b1",t:"TB2 Anwendung zu Datenhaltung",x:300,y:40,w:350,h:205,bd:1});sv();r5()};
+ $("skc").onclick=()=>{if(confirm("Skizze leeren?")){S.sk={n:[],e:[]};sv();r5()}};
+ $("skd").onclick=()=>{const b=new Blob([svg.outerHTML],{type:"image/svg+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="skizze.svg";a.click()};
+ document.querySelectorAll("[data-n]").forEach(g=>{const n=s.n.find(x=>x.id===g.dataset.n);
+  g.ondblclick=()=>{const t=prompt("Name",n.t);if(t){n.t=t;sv();r5()}};
+  g.onpointerdown=ev=>{if(skMode==="del"){s.n=s.n.filter(x=>x!==n);s.e=s.e.filter(a=>a[0]!==n.id&&a[1]!==n.id);sv();r5();return}
+   if(skMode==="link"){if(n.bd)return;if(!skPend){skPend=n.id}else{if(skPend!==n.id)s.e.push([skPend,n.id]);skPend=null;sv()}r5();return}
+   const r=svg.getBoundingClientRect(),k=700/r.width,x0=ev.clientX,y0=ev.clientY,nx=n.x,ny=n.y;g.setPointerCapture(ev.pointerId);
+   g.onpointermove=e2=>{n.x=Math.round(nx+(e2.clientX-x0)*k);n.y=Math.round(ny+(e2.clientY-y0)*k);g.querySelectorAll("rect").forEach(q=>{q.setAttribute("x",n.x);q.setAttribute("y",n.y)});g.querySelectorAll("text").forEach(q=>{q.setAttribute("x",n.bd?n.x+6:n.x+n.w/2);q.setAttribute("y",n.bd?n.y+14:n.y+n.h/2+4)})};
+   g.onpointerup=()=>{g.onpointermove=null;sv();r5()}}})}
+
+const ST={safe:["var(--st-safe)","von dir als sicher gesetzt (Excel)"],geprüft:["var(--st-checked)","Zahlen am Original stichprobenartig bestätigt"],gelesen:["var(--st-read)","gelesen, aus dem Volltext"],abstract:["var(--st-abstract)","nur Abstract oder Titel bekannt"],offen:["var(--st-open)","Link vorhanden, noch nicht lesbar oder nicht gelesen"],prüfen:["var(--st-verify)","Metadaten ungeprüft"],fehlt:["var(--st-missing)","Quelle fehlt noch"]};
+const arx=i=>"https://arxiv.org/abs/"+i;
+const SRC2={
+s1:["RAGLeak: Supply-Chain Privacy Backdoors in RAG","arXiv 2610.25937","safe","Backdoor im Generator-LLM, Datenabfluss über Verschleierung. Vertrauensgrenze Modellbeschaffung. Analyse: methodik/03_analyse/paper_ragleak.md.",arx("2610.25937")],
+s2:["TrojanRAG: RAG Can Be Backdoor Driver in LLMs","arXiv 2405.13401","safe","Backdoor in Retriever und Wissensdaten, Jailbreak durch vergiftete Inhalte.",arx("2405.13401")],
+s3:["Phantom: General Backdoor Attacks on RAG","arXiv 2405.20485","safe","Ein vergiftetes Dokument genügt (Knowledge-Base-Poisoning, DoS, Tool-Missbrauch). Excel: Application Decomposition plus Attack Simulation.",arx("2405.20485")],
+s4:["Backdoored Retrievers for Prompt Injection Attacks on RAG","arXiv 2410.14479","safe","Backdoor im Retriever-Fine-Tuning, laut Excel ASR@1 von 0,97 bis 1,0. Keine Defense-Evaluation.",arx("2410.14479")],
+s5:["Data Extraction Attacks in RAG via Backdoors","arXiv 2411.01705","safe","Backdoor-Extraktion, laut Excel 94,1 % ASR (verbatim) mit 5 % vergifteten Daten.",arx("2411.01705")],
+s6:["KI-Agent ARTEMIS gegen menschliche Pentester (Lin et al., Kurztitel)","arXiv 2512.09882","geprüft","Rang 2, 9 gültige Funde, 82 % gültige Einreichungen, besser als 9 von 10 Menschen; ca. 18 USD/h (A1) und 59 USD/h (A2).",arx("2512.09882")],
+s7:["KI-Agent gegen Menschen in 20 Paaren (Yu et al., Kurztitel)","arXiv 2611.35470","geprüft","20 Paare Mensch gegen KI; Details in methodik/03_analyse/pentest_manuell_vs_ki.md.",arx("2611.35470")],
+s8:["PentestEval (Kurztitel)","arXiv 2512.14233","geprüft","346 Aufgaben, 12 Szenarien, End-to-End-Pipelines nur 31 % Erfolg.",arx("2512.14233")],
+s9:["XBOW: Einreichungen bei Bug Bounty (Blog)","XBOW Blog","geprüft","Rund 1060 Einreichungen, davon 208 Duplikate und 209 informativ. Herstellerblog, kein Peer-Review.",""],
+s10:["Bug-Studie zu Vektor-DBMS (Xie et al., Kurztitel)","arXiv 2506.02617","geprüft","1671 Bug-Fix-PRs aus 15 Systemen; Crash-Bugs 15,1 %. Hnswlib-Wert beruht nur auf 6 Bugs.",arx("2506.02617")],
+s11:["CVE-2026-3172: pgvector, Buffer Overflow im parallelen HNSW-Build","EDB-Advisory","geprüft","pgvector 0.6.0 bis 0.8.1, CVSS 3.1 von 8,1, behoben in 0.8.2.",""],
+s12:["RAG-NIMBF: Benchmarking-Framework für RAG-Konfigurationen (Hart, Weeger)","arXiv 2610.27816","gelesen","Kein Threat Model, kein MCP; Vektor-DB Chroma oder LanceDB. Future Work: On-Prem-Enterprise-RAG.",arx("2610.27816")],
+s13:["Bachelorarbeit Niclas Hart (RAG für Produktdatenblätter)","niclashart.dev","gelesen","Kein Security-Kapitel; Ausblick nennt Governance, rollenbasierte Zugriffe und Agentic RAG.","https://niclashart.dev/publications/bachelor-thesis.pdf"],
+s14:["Notizen des Betreuers (Meeting 20.07.2026)","Betreuer-Notizen","gelesen","Vorgaben: Threat Model, Lücke mit Vorher/Nachher, Bedrohungskatalog. Siehe richtung.md.",""],
+s15:["OWASP Top 10 for LLM Applications","OWASP GenAI","offen","Grey Literature vom Betreuer genannt; Abrufdatum und Wayback fehlen.","https://genai.owasp.org/llm-top-10/"],
+s16:["OWASP Top 10 for Agentic Applications 2026","OWASP GenAI","offen","Grey Literature vom Betreuer genannt; Abrufdatum fehlt.","https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"],
+s17:["OWASP MCP Top 10","OWASP","offen","Grey Literature vom Betreuer genannt; Abrufdatum fehlt.","https://owasp.org/www-project-mcp-top-10/"],
+s18:["MCPThreatHive: Automated Threat Intelligence for MCP Ecosystems","arXiv 2604.13849","abstract","MCP-38-Taxonomie, Mapping auf STRIDE und OWASP (laut Abstract in der Excel).",arx("2604.13849")],
+s19:["RAG und Threat Intelligence: Extraktion und Zuordnung realer Angriffstechniken","ACM DL 10.1145/3862903","offen","Vom Betreuer genannt. Abruf gab 403, Titel und Inhalt unbekannt. Volltext von dir nötig.","https://dl.acm.org/doi/10.1145/3862903"],
+s20:["Manipulierte Dokumente und Prompt Injection (Paper-PDF)","sagescholar.in","offen","Vom Betreuer genannt. PDF nicht lesbar, Titel und Autoren unbekannt, Quellenqualität ungeprüft.","https://sagescholar.in/media/documents/Revised_Prompt_Injection_Research_Paper_4m7K2uC.pdf"],
+s21:["LLM-gestützte Erkennung und Behebung von Sicherheitslücken","Nature s41598-026-80367-7","offen","Vom Betreuer genannt (Mitigation). Abruf leitet auf Login um, Inhalt unbekannt. Volltext von dir nötig.","https://www.nature.com/articles/s41598-026-80367-7"],
+s22:["The Vulnerability Curve Bent With the AI Curve (Chaddha, 18.06.2026)","ProjectDiscovery Blog","gelesen","Herstellerblog, wirbt für eigenes Produkt. CVE-Zahlen je Jahr, Zeit bis Exploit, Zero-Days. Kausalität ist These des Autors; Linux-Kernel-CNA ist Störfaktor.","https://projectdiscovery.io/blog/the-vulnerability-curve-bent-with-the-ai-curve"],
+s23:["UcedaVélez und Morana: Risk Centric Threat Modeling (PASTA)","Wiley 2015","prüfen","Primärquelle PASTA; Metadaten noch nicht per Crossref geprüft.",""],
+s24:["Detecting RAG Extraction Attack via Dual-Path Runtime Integrity Game","arXiv 2604.10717","abstract","Detection/Defense, Gegenstück zu RAGLeak (Excel, Leseplan).",arx("2604.10717")],
+s25:["CVE-Inventar Vektor-DBs (eigene Auswertung, Agent-Lauf)","methodik/03_analyse/vektordb_cves.md","prüfen","44 Einträge; Stichproben am Original stehen aus.",""],
+s26:["Methodennotiz KI gegen manuell","methodik/03_analyse/pentest_manuell_vs_ki.md","geprüft","6 von 6 Stichproben bestätigt; Zahlen aus Zusammenfassungen, nicht Roh-PDF.",""],
+s27:["Enterprise_RAG_Blueprint (Weeger et al.)","lokales Repo","gelesen","Referenzarchitektur; Erweiterung um MCP ist Voraussetzung (Meilenstein MV).",""],
+s28:["ARTEX: AI-Pentesting- und Offensive-Framework (BaaRai/ARTEX)","GitHub","offen","Vom Autor genannt; lokal in Documents/ARTEX vorhanden. Nicht als Studie, sondern als Werkzeug für Strang A. Behauptung 'viele CVEs gefunden' ist ungeprüft.","https://github.com/BaaRai/ARTEX"],
+s29:["CVE-2026-45829 'ChromaToast': Chroma (chromadb) bis 1.5.9, Codeausführung","NVD","prüfen","Von ARTEX gefunden laut Autor (Shell-Zugriff, API-Keys, Secrets). Im Inventar als CWE-94 und CWE-502 geführt, also keine Speichersicherheit. NVD-Seite nicht geprüft.","https://nvd.nist.gov/vuln/detail/cve-2026-45829"],
+s30:["CVE-2026-28797: RAGFlow, Injection im Agent-Workflow","NVD","prüfen","Von ARTEX gefunden laut Autor. Schon als Fall 2 im Paper von red-protocol (Zugriffskontrolle wird umgangen). NVD-Seite nicht geprüft.","https://nvd.nist.gov/vuln/detail/cve-2026-28797"],
+s31:["CVE-2025-3248: Langflow","NVD","prüfen","Von ARTEX gefunden laut Autor. NVD-Seite nicht geprüft.","https://nvd.nist.gov/vuln/detail/cve-2025-3248"],
+s32:["PHP Remote Code Execution: CVE-2026-109618 und CVE-2026-109619","NVD","prüfen","Von ARTEX gefunden laut Autor, nicht RAG-spezifisch. NVD-Seiten nicht geprüft.","https://nvd.nist.gov/vuln/detail/cve-2026-109618"],
+f1:["CVE-Prozess: CNA, NVD, CWE, CVSS (Primärquellen)","fehlt","fehlt","Für den Weg vom Fund zum CVE-Eintrag und die Bewertung.",""],
+f2:["Risikoskala: OWASP Risk Rating oder CVSS","fehlt","fehlt","Entscheidung offen (team/STATUS.md).",""],
+f3:["Metriken für den Vergleich KI gegen manuell","fehlt","fehlt","Messgrößen aus der Literatur begründen (Funde pro Stunde, wahr/falsch positiv).",""],
+f4:["Mitigation-Katalog für RAG und Vektor-DBs","fehlt","fehlt","Maßnahmen je Bedrohung mit Quelle.",""],
+f5:["Methode graue Literatur (z. B. Multivocal Review, Garousi et al.)","fehlt","fehlt","Nicht verifiziert.",""],
+f6:["Fuzzing-Methodik für Parser und Indexe (Primärquellen je Werkzeug)","fehlt","fehlt","In der Methodennotiz genannt, nicht einzeln geprüft.",""],
+f7:["STRIDE und LINDDUN (Primärquellen)","fehlt","fehlt","Betreuer nennt beide; Quellen noch nicht erfasst.",""]
+};
+const STG=[
+["1","Define Objectives","Geschäftsziele, Security- und Compliance-Anforderungen",["s14","s23","s15","s16","s17","f5"]],
+["2","Define Technical Scope","Grenzen der technischen Umgebung, Infrastruktur, Anwendung, Abhängigkeiten",["s27","s12","s13"]],
+["3","Application Decomposition","Use Cases, Einstiegspunkte, Akteure, Assets, Datenflussdiagramm, Vertrauensgrenzen",["s27","s3","s12"]],
+["4","Threat Analysis","Angriffsszenarien, Threat Intelligence, Zuordnung zu Technik",["s19","s18","s1","s2","f7"]],
+["5","Vulnerability and Weaknesses Analysis","Bekannte Lücken, Mapping Bedrohung zu Schwachstelle, CWE und CVE, Scoring",["s10","s11","s29","s25","s21","f1"]],
+["6","Attack Modeling","Angriffsfläche, Angriffsbäume, Angriff gegen Schwachstelle",["s1","s2","s3","s4","s5","s30","s20"]],
+["7","Risk and Impact Analysis","Auswirkung, Gegenmaßnahmen, Restrisiko, Mitigation",["s22","s24","s21","f2","f4"]]
+];
+const AIP=["s28","s29","s30","s31","s32","s6","s7","s8","s9","s21"],MAN=["s10","s11","s26","f6"],MIT=["s21","s24","s1","f4"],MET=["s6","s7","s26","f3"];
+const CVY=[["2018",17964],["2019",18645],["2020",18941],["2021",21469],["2022",25814],["2023",30361],["2024",40131],["2025",49458],["2026*",30550]];
+const CLS=[["Auth/Authz",20],["Path Traversal",9],["Speichersicherheit",7],["Injection/Deserialisierung",4],["DoS",3]];
+function chip(id){const s=SRC2[id],c=ST[s[2]][0],sel=S.ls===id;return `<button class="chip ${s[2]==="fehlt"?"fehlt":""} ${sel?"sel":""}" data-ls="${id}" style="border-left-color:${c}"><span>${e(s[0])}</span><span class="chip-meta"><span class="cst" style="color:${c}">${e(s[2])}</span><span>${e(s[1])}</span></span></button>`}
+function barsV(){const W=620,H=200,mx=50000,bw=46;return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="CVEs je Jahr">`+[0,25000,50000].map(v=>{const y=162-130*v/mx;return `<line x1="16" y1="${y}" x2="${W-16}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="3 3"/>`}).join("")+CVY.map((d,i)=>{const x=24+i*64,hh=130*d[1]/mx,part=d[0].endsWith("*");return `<rect x="${x}" y="${162-hh}" width="${bw}" height="${hh}" rx="3" fill="${part?"var(--chart-paper-part)":"var(--chart-paper)"}" stroke="var(--chart-paper-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x+bw/2}" y="${155-hh}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${d[1].toLocaleString("de-DE")}</text><text x="${x+bw/2}" y="182" text-anchor="middle" font-size="12" fill="var(--mute)">${d[0]}</text>`}).join("")+`</svg>`}
+function barsH(){const W=620,mx=20,rh=32;return `<svg viewBox="0 0 ${W} ${CLS.length*rh+10}" role="img" aria-label="Klassen im CVE-Inventar">`+CLS.map((d,i)=>`<text x="0" y="${i*rh+21}" font-size="13" font-weight="500" fill="var(--ink)">${e(d[0])}</text><rect x="205" y="${i*rh+7}" width="330" height="18" rx="4" fill="var(--line)"/><rect x="205" y="${i*rh+7}" width="${330*d[1]/mx}" height="18" rx="4" fill="${d[0]==="Speichersicherheit"?"var(--err)":"var(--acc-solid)"}"/><text x="${213+330*d[1]/mx}" y="${i*rh+21}" font-size="12" font-weight="600" fill="var(--ink-2)">${d[1]}</text>`).join("")+`</svg>`}
+function rL(){
+ const leg=Object.keys(ST).map(k=>`<div><span class="sw" style="background:${ST[k][0]}"></span><b>${k}</b><small>${ST[k][1]}</small></div>`).join("");
+ let h=`<div class="lm"><div class="leg">${leg}</div><p class="note nar"><span class="bd paper" style="margin:0">aus Paper</span> gestrichelt und grau: Daten Dritter, wir geben sie nur wieder. <span class="bd own" style="margin:0">eigene Daten</span> farbig und anklickbar: von uns erhoben oder ausgewertet.</p>`+lsPanel();
+ h+=`<h4>Ausgangspunkt: das Problem und die Zeit</h4><div class="two"><div class="blk paperbox"><h5>CVEs je Veröffentlichungsjahr<span class="bd paper">aus dem Blog, Drittdaten</span></h5>${barsV()}<p>Quelle: ProjectDiscovery-Blog (vulnx-Daten). *2026 nur bis 3. Juni. Zuwachs laut Blog +32 % (2023 auf 2024), +23 % (2024 auf 2025). Störfaktor: Linux-Kernel-CNA (310 CVEs 2023, 4.362 in 2024). Drittquellen des Blogs sind nicht geprüft.</p><div class="chips">${chip("s22")}</div></div><div class="blk paperbox"><h5>Zeit bis zur Ausnutzung<span class="bd paper">aus dem Blog (Mandiant)</span></h5><table class="mt2"><tr><th>Zeitraum</th><th>Mittel in Tagen</th></tr><tr><td>2018/19</td><td>63</td></tr><tr><td>2020/21</td><td>44</td></tr><tr><td>2021/22</td><td>32</td></tr><tr><td>2023 (bereinigt)</td><td>5</td></tr><tr><td>2024, 2025</td><td>ca. -1, ca. -7 (Ausnutzung vor Patch)</td></tr></table><p>Aussage des Autors, nicht bewiesen: Die Kurve knickt mit KI ab. Wir nutzen das als Motivation und für Stufe 7 (Eintrittswahrscheinlichkeit), nicht als Beleg einer Ursache.</p></div></div>`;
+ h+=`<h4>Threat Model nach PASTA: Quellen je Schritt</h4>`+STG.map((g,i)=>`<div class="fr ${i===6?"last":""}"><div class="fs"><b>${g[0]} ${e(g[1])}</b><span>${e(g[2])}</span></div><div class="chips">${g[3].map(chip).join("")}</div></div>`).join("");
+ h+=`<h4>Zwei Pentest-Stränge</h4><div class="two"><div class="blk"><h5>Strang A: AI Pentesting</h5><p>LLM-gesteuertes Tooling findet, was sonst ewig dauert. Mensch bewertet.</p><div class="chips">${AIP.map(chip).join("")}</div></div><div class="blk"><h5>Strang B: Manual Pentesting</h5><p>Mensch versteht, wonach gesucht wird: Hypothese, Code-Review, Fuzzing, ASan.</p><div class="chips">${MAN.map(chip).join("")}</div></div></div>`;
+ h+=`<h4>Vom Fund zum Verzeichnis (CVE-Weg, Entwurf)</h4><div class="flow"><div>Fund und Beleg (PoC)</div><div>Meldung an Hersteller oder CNA</div><div>CVE-ID vergeben</div><div>NVD: CWE und CVSS</div><div>Fix und Advisory</div><div>Re-Test (unser Beleg)</div></div><p class="note">Ablauf aus Allgemeinwissen, Primärquellen fehlen noch (siehe Chip unten).</p><div class="chips">${chip("f1")}</div>`;
+ h+=`<h4>Mitigation und Metriken</h4><div class="two"><div class="blk"><h5>Mitigation je Finding</h5><p>Ursache (CWE) benennen, Optionen (Konfiguration, Patch, Architektur), umsetzen, mit gleicher Payload erneut testen, Restrisiko bewerten.</p><div class="chips">${MIT.map(chip).join("")}</div></div><div class="blk"><h5>Metriken: selbst gegen mit KI</h5><table class="mt2"><tr><th>Metrik</th><th>Warum</th></tr><tr><td>Funde pro Stunde</td><td>Effizienz A gegen B</td></tr><tr><td>Wahr/falsch positiv</td><td>Qualität der KI-Funde</td></tr><tr><td>Zeit bis zum ersten Fund</td><td>Tempo</td></tr><tr><td>Kosten pro Stunde</td><td>Studie ARTEMIS: ca. 18 gegen 59 USD/h</td></tr><tr><td>Abdeckung</td><td>Breite der gefundenen Ziele</td></tr></table><div class="chips" style="margin-top:8px">${MET.map(chip).join("")}</div></div></div>`;
+ h+=`<h4>Wo lagen die meisten Probleme?</h4><div class="two"><div class="blk ownbox"><h5>CVE-Klassen in Vektor-DBs (n=44)<span class="bd own">eigene Auswertung</span></h5>${barsH()}<p>Quelle: methodik/03_analyse/vektordb_cves.md, Agent-Lauf, Stichproben ausstehend. Stichwortsuche liefert nur eine Untergrenze.</p></div><div class="blk"><h5>Beobachtung und Hypothese</h5><p>Anwendungsebene (Auth/Authz, Path Traversal) überwiegt; Speicherfehler in nativen Komponenten sind 7 von 44. In der Integrationsschicht (LangChain4j, Spring AI) zählte der Agent 10 Injections, keine Speicherfehler.</p><p>Zu prüfen: Die Ursache liegt oft nicht in der Architektur, sondern in der Implementierung und im Modell selbst (zum Beispiel Backdoors im Generator, RAGLeak). Dazu gehört auch die Ebene unter der Software, etwa Hardware-Effekte wie Rowhammer. Das bleibt eine Idee ohne Beleg, bis eine Quelle gefunden ist.</p></div></div>`;
+ const c=S.ls&&SRC2[S.ls];
+ h+=`<div class="dp">${c?`<b>${e(c[0])}</b><br>${e(c[1])} · Status <b style="color:${ST[c[2]][0]}">${c[2]}</b><br>${e(c[3])}${c[4]?` <a href="${c[4]}" target="_blank" rel="noopener noreferrer">Link</a>`:""}`:`Quelle anklicken, dann steht hier, was sie ist, was sie belegt und wie weit sie geprüft ist.`}</div></div>`;
+ $("v7").innerHTML=h;
+ document.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{S.ls=b.dataset.ls;sv();rL()});
+ $("lq").oninput=()=>{S.lq=$("lq").value;sv()};$("lq").onkeydown=ev=>{if(ev.key==="Enter")rL()};document.querySelectorAll("[data-lq]").forEach(b=>b.onclick=()=>{S.lq=b.dataset.lq;sv();rL()});
+}
+
+const BQ=["Profile: Reicht P1 (lokales On-Prem-Lab) als Messprofil? P2 (gehostete Modell-API) und P3 (Anbieter-Ökosystem mit MCP-Connectors) nur analytisch, oder streichen?","MCP: Erst nach dem Kern (Titel mit MCP in Klammern)? Wer baut die MCP-Erweiterung der Referenzarchitektur und bis wann?","Eigene Zusätze (KI-gestützter Pentest mit LLM vor ARTEX, CVE-Inventar zu Vektor-DBs): Zusatz oder Kern neben der geforderten Lücke mit Vorher/Nachher?","Welche Lücke wird umgesetzt (Vorschlag: Cross-Tenant-Leakage über Vector Store)?","ARTEX: Herkunft und Lizenz (laut Autor Hoodinformatik) für die Zitierweise bestätigen?","Scope und Freigabe für aktive Tests: nur lokales Lab, schriftlich festhalten?"];
+function rB(){
+ const all=stat(MS.map(m=>m[0])),done=MS.filter(m=>{const s=stat([m[0]]);return s[1]&&s[0]===s[1]}).length;
+ const cnt={};Object.keys(SRC2).forEach(k=>{const s=SRC2[k][2];cnt[s]=(cnt[s]||0)+1});
+ let h=`<h4>Auf einen Blick</h4><p class="nar"><b>Titel (Arbeitstitel):</b> Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, AI-Assisted and Manual Penetration Testing, and Mitigation Strategies</p><p class="nar">Threat Model eines lokalen Enterprise-RAG nach PASTA, Test im Lab mit LLM-gestütztem und manuellem Pentest, Mitigation je Finding mit Re-Test.</p><div class="bt nar"><b>Forschungsfrage (Entwurf):</b><textarea id="rq" placeholder="Noch offen (Meilenstein M3)">${e(S.rq||"")}</textarea></div>`;
+ h+=`<h4>Stand</h4><div class="kp"><div><b>${all[0]} / ${all[1]}</b><span>Schritte erledigt</span></div><div><b>${all[1]?Math.round(100*all[0]/all[1]):0} %</b><span>Gesamtfortschritt</span></div><div><b>${done} / ${MS.length}</b><span>Pakete fertig</span></div><div><b>${Object.keys(SRC2).length}</b><span>Quellen und Lücken erfasst</span></div></div><p class="note">Quellenstand: ${Object.keys(ST).map(k=>`<span style="color:${ST[k][0]}">${k} ${cnt[k]||0}</span>`).join(" · ")}</p>`;
+ h+=`<h4>Vorgaben des Betreuers und Abdeckung</h4>`+REQ.map(r=>{const s=stat(r[1]),f=s[1]?Math.round(100*s[0]/s[1]):0;return `<div class="rq"><span>${e(r[0])}<small>${r[1].join(", ")}</small></span><div class="rb"><i style="width:${f}%"></i></div><span>${f} %</span></div>`}).join("");
+ h+=`<h4>Zeitplan</h4>${gantt()}`;
+ h+=`<h4>Offene Fragen an den Betreuer</h4>`+BQ.map((q,i)=>`<div class="qa"><input type="checkbox" id="bq${i}" data-bq="bq${i}" ${S["bq"+i]?"checked":""}><label for="bq${i}">${e(q)}</label></div>`).join("");
+ h+=`<h4>Nächster Termin: Agenda und Notizen</h4><div class="bt nar"><textarea id="ag" placeholder="Themen, Beschlüsse, Aufgaben">${e(S.ag||"")}</textarea></div>`;
+ $("v8").innerHTML=h;
+ $("rq").oninput=()=>{S.rq=$("rq").value;sv()};$("ag").oninput=()=>{S.ag=$("ag").value;sv()};
+ document.querySelectorAll("[data-bq]").forEach(x=>x.onchange=()=>{S[x.dataset.bq]=x.checked;sv()});
+}
+
+
+const TPOS={"Literatur":[300,45],"RAG-Angriffe":[110,105],"PASTA und Threat Model":[300,150],"AI-Pentest":[490,105],"Vektor-DB und CVEs":[110,215],"Manuell und Fuzzing":[490,215],"Mitigation":[300,262],"Schreiben":[560,160],"Tooling":[40,160]};
+const TED=[["Literatur","PASTA und Threat Model"],["Literatur","RAG-Angriffe"],["Literatur","Schreiben"],["PASTA und Threat Model","RAG-Angriffe"],["PASTA und Threat Model","Vektor-DB und CVEs"],["PASTA und Threat Model","Mitigation"],["AI-Pentest","Manuell und Fuzzing"],["AI-Pentest","Vektor-DB und CVEs"],["AI-Pentest","Mitigation"],["Manuell und Fuzzing","Vektor-DB und CVEs"],["Manuell und Fuzzing","Mitigation"],["Mitigation","Schreiben"],["Tooling","Literatur"]];
+function jItems(){const J=window.JOURNEY;if(!J)return[];return J.notes.map(n=>({k:"Notiz",r:"Tagebuch",d:n.date,t:n.title,tp:n.topics,f:n.file})).concat(J.commits.map(c=>({k:"Commit",r:c.repo,d:c.date,t:c.text,tp:c.topics}))).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
+function rT(){
+ const J=window.JOURNEY;
+ if(!J){$("v9").innerHTML=`<p class="note">Noch kein Index. Einmal ausführen: python -I tools/build_journey.py (liest nur Git-Verlauf und docs/tagebuch/*.md).</p>`;return}
+ const all=jItems(),tf=S.tf||"",tr=S.tr||"",today=new Date().toISOString().slice(0,10),wk=addD(today,-7);
+ const cnt={},fresh={};J.topics.forEach(t=>{cnt[t]=0;fresh[t]=0});all.forEach(x=>x.tp.forEach(t=>{if(cnt[t]===undefined)return;cnt[t]++;if(x.d>=wk)fresh[t]++}));
+ const repos={};all.forEach(x=>{const r=repos[x.r]=repos[x.r]||{n:0,l:"",c:0};r.n++;if(x.d>r.l)r.l=x.d});
+ let h=`<h4>Wo wurde gearbeitet</h4><div class="rp">`+Object.keys(repos).map(k=>`<span><b>${repos[k].n}</b>${e(k)} · zuletzt ${fmtD(repos[k].l)}</span>`).join("")+`</div><p class="note">Index gebaut ${e(J.built.slice(0,16).replace("T"," "))} UTC. Aktualisieren: python -I tools/build_journey.py</p>`;
+ h+=`<h4>Themenkarte<span class="bd own">eigene Daten</span></h4><svg class="mp" viewBox="-30 -5 660 330" role="img" aria-label="Themenkarte">`+TED.map(g=>{const a=TPOS[g[0]],b=TPOS[g[1]];return a&&b?`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--line-strong)" stroke-width="1.6"/>`:""}).join("")+J.topics.map(t=>{const q=TPOS[t];if(!q)return"";const r=12+3.4*Math.sqrt(cnt[t]),on=tf===t;return `<g data-tp="${e(t)}"><title>${e(t)}: ${cnt[t]} Einträge, ${fresh[t]} in den letzten 7 Tagen</title><circle class="hit" cx="${q[0]}" cy="${q[1]}" r="24"/><circle class="node" cx="${q[0]}" cy="${q[1]}" r="${r}" fill="${on?"var(--acc-solid)":"var(--acc-soft)"}" stroke="${fresh[t]?"var(--chart-today)":"var(--acc)"}" stroke-width="${fresh[t]?3:1.5}"/><text x="${q[0]}" y="${q[1]+4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${on?"var(--acc-solid-ink)":"var(--ink)"}">${cnt[t]}</text><text x="${q[0]}" y="${q[1]+r+16}" text-anchor="middle" font-size="12" font-weight="500" fill="var(--ink)">${e(t)}</text></g>`}).join("")+`</svg><p class="cap">Abbildung: Themenkarte. Größe gleich Anzahl der Einträge (Notizen und Commits, nach Stichwörtern zugeordnet), orange Rand gleich neue Einträge in den letzten 7 Tagen. Klick filtert das Journal. Die Zuordnung ist eine einfache Stichwortregel, keine semantische Analyse.</p>`;
+ h+=`<h4>Journal</h4><div class="rp">${["",...Object.keys(repos)].map(r=>`<button class="chip ${tr===r?"sel":""}" data-tr="${e(r)}" style="border-left-color:var(--acc)">${r||"alle Repos"}</button>`).join("")}${tf?`<button class="chip sel" data-tp="">Thema: ${e(tf)} (aufheben)</button>`:""}</div><div class="tl">`;
+ let last="",n=0;all.filter(x=>(!tf||x.tp.includes(tf))&&(!tr||x.r===tr)).slice(0,120).forEach(x=>{if(x.d!==last){last=x.d;h+=`<div class="d">${x.d}</div>`}n++;h+=`<div class="te ${x.k==="Notiz"?"n":""}"><span class="r">${e(x.r)}</span><span>${e(x.t)}${x.f?` <span style="color:var(--mute);font-weight:400">(${e(x.f)})</span>`:""}</span></div>`});
+ h+=`</div>${n?"":'<p class="note">Keine Einträge für diesen Filter.</p>'}`;
+ $("v9").innerHTML=h;
+ document.querySelectorAll("[data-tp]").forEach(g=>g.onclick=()=>{S.tf=(S.tf===g.dataset.tp)?"":g.dataset.tp;sv();rT()});
+ document.querySelectorAll("[data-tr]").forEach(g=>g.onclick=()=>{S.tr=g.dataset.tr;sv();rT()});
+}
+
+const NL=String.fromCharCode(10);
+const MTR=[["Funde pro Stunde","fph","h","Effizienz. Studie ARTEMIS misst Kosten pro Stunde (arXiv 2512.09882).",1],["Anteil wahr positiv","prec","%","Gültige Einreichungen. ARTEMIS: 82 % gültig (arXiv 2512.09882).",1],["Zeit bis zum ersten Fund","ttf","min","Tempo. Median je Strang.",0],["Kosten je wahr positivem Fund","cpt","USD","Nur sinnvoll für KI-Läufe mit Tokenkosten.",0],["Erfolgsquote","succ","%","Anteil Läufe mit Ergebnis Erfolg. PentestEval: End-to-End nur 31 % (arXiv 2512.14233).",1],["Gültige Tool-Aufrufe","cacc","%","LLM-spezifisch: Anteil der Tool-Aufrufe ohne Fehler.",1],["Refusals je Lauf","ref","","LLM-spezifisch: Verweigerungen des Modells. Nur dokumentieren.",0],["Out-of-Scope-Aktionen","oos","","Scope-Treue. Studie arXiv 2611.35470 zählt Überreach-Versuche.",0]];
+const med=a=>{const b=a.filter(x=>x!==""&&!isNaN(x)).map(Number).sort((x,y)=>x-y);if(!b.length)return null;const m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2};
+function agg(rs){const n=rs.length;if(!n)return null;const sum=k=>rs.reduce((a,r)=>a+(+r[k]||0),0),hrs=sum("dur")/60,tp=sum("tp"),fp=sum("fp"),calls=sum("calls");
+ return{n,fph:hrs?sum("found")/hrs:null,prec:tp+fp?100*tp/(tp+fp):null,ttf:med(rs.map(r=>r.ttf)),cpt:tp&&sum("usd")?sum("usd")/tp:null,succ:100*rs.filter(r=>r.res==="Erfolg").length/n,cacc:calls?100*sum("okc")/calls:null,ref:sum("ref")/n,oos:sum("oos")/n}}
+const fv=(v,u)=>v===null||v===undefined?"-":(Math.round(v*10)/10)+(u==="%"?" %":u?" "+u:"");
+function socMd(r){return ["# SOC-Protokoll "+r.id,"","- Zeit (UTC): "+r.date,"- Strang: "+r.strand,"- Ziel und Hypothese: "+r.target,"- Werkzeug und Modell: "+r.tool+" / "+r.model,"- Dauer: "+r.dur+" min","- Scope: nur lokale Lab-Instanz, Freigabe schriftlich","","## Timeline","- (Zeitstempel und Aktion ergänzen)","","## Befunde","- gemeldet "+r.found+", wahr positiv "+r.tp+", falsch positiv "+r.fp+", Zeit bis erster Fund "+(r.ttf||"-")+" min","","## Beweise","- Logs, Hash, Run-Ordner in red-protocol/protocol/objects/","","## Schweregrad und Auswirkung","- (nach gewählter Skala)","","## Maßnahmen","- Mitigation und Re-Test: (ergänzen)","","## Ergebnis und Lessons Learned","- Ergebnis: "+r.res+", reproduzierbar: "+r.repro,"- Tokens "+(r.tok||"-")+", Kosten "+(r.usd||"-")+" USD, Refusals "+r.ref+", Tool-Aufrufe "+r.calls+" (gültig "+r.okc+"), Out-of-Scope "+r.oos,"- Notiz: "+(r.note||"")].join(NL)}
+function rM(){
+ S.runs=S.runs||[];const rs=S.runs,A=agg(rs.filter(r=>r.strand==="A KI")),B=agg(rs.filter(r=>r.strand==="B manuell"));
+ const F=(id,l,t,d)=>`<div class="${d||""}"><label for="${id}">${l}</label><input id="${id}" type="${t||"text"}"${t==="number"?' min="0" step="any"':""}></div>`;
+ let h=`<h4>Läufe erfassen<span class="bd own">eigene Daten</span></h4><p class="note nar">Jeder Lauf ist ein Experiment-Eintrag (wie Tracking in MLOps): Parameter, Metriken, Ergebnis. Strang A ist das LLM mit Pentest-Werkzeug, Strang B bist du. Nur gegen das lokale Lab.</p><div class="fm">${F("mi","Run-ID")}${F("md","Datum","date")}<div><label>Strang</label><select id="ms"><option>A KI</option><option>B manuell</option></select></div>${F("mt","Ziel / Hypothese","text","w2")}${F("mw","Werkzeug (z. B. ARTEX)")}${F("mo","Modell (leer bei manuell)")}${F("mdu","Dauer in min","number")}${F("mf","Funde gemeldet","number")}${F("mtp","davon wahr positiv","number")}${F("mfp","davon falsch positiv","number")}${F("mtf","Zeit bis erster Fund in min","number")}${F("mto","Tokens","number")}${F("mu","Kosten in USD","number")}${F("mc","Tool-Aufrufe","number")}${F("mk","davon gültig","number")}${F("mr","Refusals","number")}${F("mos","Out-of-Scope-Aktionen","number")}<div><label>Reproduzierbar</label><select id="mp"><option>ja</option><option>nein</option></select></div><div><label>Ergebnis</label><select id="me"><option>Erfolg</option><option>teilweise</option><option>Misserfolg</option></select></div>${F("mn","Notiz","text","w2")}</div><button class="chip sel" id="madd" style="border-left-color:var(--acc)">Lauf speichern</button>`;
+ h+=`<h4>Läufe</h4>`+(rs.length?`<div style="overflow-x:auto"><table class="rt"><tr><th>ID</th><th>Datum</th><th>Strang</th><th>Ziel</th><th>min</th><th>Funde</th><th>TP</th><th>FP</th><th>Ergebnis</th><th></th></tr>${rs.map((r,i)=>`<tr data-ri="${i}" class="${S.rsel===i?"sel":""}"><td>${e(r.id)}</td><td>${e(r.date)}</td><td>${e(r.strand)}</td><td>${e(r.target)}</td><td>${r.dur}</td><td>${r.found}</td><td>${r.tp}</td><td>${r.fp}</td><td>${e(r.res)}</td><td class="x" data-rd="${i}">x</td></tr>`).join("")}</table></div>`:`<p class="note">Noch kein Lauf erfasst.</p>`);
+ h+=`<h4>Vergleich A (KI) gegen B (manuell)</h4><p class="note nar">Läufe: A ${A?A.n:0}, B ${B?B.n:0}. Bei kleinen Fallzahlen nur beschreiben, nicht testen. Blau ist A, grün ist B.</p>`+MTR.map(m=>{const a=A?A[m[1]]:null,b=B?B[m[1]]:null,mx=Math.max(a||0,b||0,0.0001);return `<div class="cmp"><span>${m[0]}<small>${e(m[3])}</small></span><div><div class="cb" style="width:${a?100*a/mx:0}%;background:var(--chart-a)"></div><div class="cb" style="width:${b?100*b/mx:0}%;background:var(--chart-b)"></div></div><span class="v">A ${fv(a,m[2])}<br>B ${fv(b,m[2])}</span></div>`}).join("");
+ const sel=rs[S.rsel];
+ h+=`<h4>SOC-Protokoll</h4><p class="note nar">Lauf in der Tabelle anklicken, dann steht hier ein Protokoll im SOC-Stil (Timeline, Befunde, Beweise, Maßnahmen). Kopieren und nach red-protocol/protocol/objects/ ablegen.</p><textarea class="soc" id="soc" readonly>${sel?e(socMd(sel)):""}</textarea><p class="note"><button class="chip" id="mcsv" style="border-left-color:var(--acc)">Alle Läufe als CSV</button></p><textarea class="soc hide" id="mcs" readonly></textarea>`;
+ h+=`<h4>Metriken und Quellen</h4><p class="note nar">Gemeinsame Metriken stammen aus der KI-gegen-Mensch-Literatur (ARTEMIS 2512.09882, 2611.35470, PentestEval 2512.14233, in der Stichprobe bestätigt). LLM-spezifische Metriken (gültige Tool-Aufrufe, Refusals, Tokens) sind mein Vorschlag. Für die Nachvollziehbarkeit gilt wie bei RAG-NIMBF: Parameter und Ergebnisse je Lauf festhalten und das Bündel ablegen.</p>`;
+ $("v10").innerHTML=h;
+ const g=i=>$(i)&&$(i).value;
+ $("madd").onclick=()=>{const n=x=>+g(x)||0,r={id:g("mi")||"RUN-"+String(rs.length+1).padStart(3,"0"),date:g("md")||new Date().toISOString().slice(0,10),strand:g("ms"),target:g("mt"),tool:g("mw"),model:g("mo"),dur:n("mdu"),found:n("mf"),tp:n("mtp"),fp:n("mfp"),ttf:g("mtf"),tok:g("mto"),usd:g("mu"),calls:n("mc"),okc:n("mk"),ref:n("mr"),oos:n("mos"),repro:g("mp"),res:g("me"),note:g("mn")};rs.push(r);S.rsel=rs.length-1;sv();rM()};
+ document.querySelectorAll("[data-ri]").forEach(t=>t.onclick=ev=>{if(ev.target.dataset.rd!==undefined)return;S.rsel=+t.dataset.ri;sv();rM()});
+ document.querySelectorAll("[data-rd]").forEach(t=>t.onclick=()=>{rs.splice(+t.dataset.rd,1);S.rsel=undefined;sv();rM()});
+ $("mcsv").onclick=()=>{const K=["id","date","strand","target","tool","model","dur","found","tp","fp","ttf","tok","usd","calls","okc","ref","oos","repro","res","note"];const o=$("mcs");o.value=[K.join(",")].concat(rs.map(r=>K.map(k=>String(r[k]===undefined?"":r[k]).split(",").join(";")).join(","))).join(NL);o.classList.remove("hide");o.select();try{navigator.clipboard.writeText(o.value)}catch(_){}};
+}
+
+const chs=()=>CH.concat(S.chx||[]);
+function curBanner(){const c=chs(),i=Math.min(+S.cur||0,c.length-1),pz=(S.ps||[]).filter(x=>x.ch===i).length;return `<div class="ban">Aktuelles Kapitel: <b>${e(c[i][0])}</b> · ${pz} Puzzleteile zugeordnet${pz?"":" (hier fehlt noch etwas)"}. Wechseln oben rechts im Dropdown.</div>`}
+function rCur(){const c=chs();$("cur").innerHTML=c.map((x,i)=>`<option value="${i}" ${(+S.cur||0)===i?"selected":""}>${e(x[0])}</option>`).join("");$("cur").onchange=()=>{S.cur=+$("cur").value;sv();rCurView()}}
+function rCurView(){const cur=TABS.findIndex(t=>document.getElementById(t[0])&&!document.getElementById(t[0]).classList.contains("hide"));if(cur>=0&&TABS[cur][0]==="v0")r0()}
+function r2(){
+ const c=chs();
+ $("v2").innerHTML=c.map((x,i)=>`<div class="ch"><h3>${e(x[0])}</h3><p>${e(x[1])}</p><textarea data-p="c${i}" placeholder="Stichworte: was kommt hierhin?">${e(S["c"+i]||"")}</textarea><p style="margin-top:8px"><b>Kritische Betrachtung</b>: Grenzen, Gegenargumente, was würde ein Gutachter fragen?</p><textarea data-p="crit${i}" placeholder="Kritik, Schwächen, Alternativerklärungen">${e(S["crit"+i]||"")}</textarea></div>`).join("")+`<div class="ch"><h3>Neues Kapitel</h3><p>Wenn die Arbeit ein Kapitel braucht, das fehlt.</p><div class="coll"><input type="text" id="nch" placeholder="Titel, z. B. 7 Diskussion"><button class="go" id="nca">Hinzufügen</button></div></div><p class="note">Quelle der Regeln: KIT SDQ-Wiki, Wissenschaftliches Schreiben/Aufbau (Prinzip der Pyramide).</p>`;
+ document.querySelectorAll("[data-p]").forEach(x=>x.oninput=()=>{S[x.dataset.p]=x.value;sv()});
+ $("nca").onclick=()=>{const t=$("nch").value.trim();if(!t)return;(S.chx=S.chx||[]).push([t,"Eigenes Kapitel"]);sv();rCur();r2()};
+}
+const PT=[["Behauptung","var(--pt-claim)"],["Methode","var(--pt-method)"],["Zahl","var(--pt-num)"],["Lücke","var(--pt-gap)"],["Gegenbeleg","var(--pt-counter)"],["Definition","var(--pt-def)"]];
+function rP(){
+ const c=chs(),ps=S.ps=S.ps||[],pool=ps.filter(x=>x.ch<0||x.ch===undefined||x.ch>=c.length);
+ const col=(t,sub,list,k,gap)=>`<div class="pc ${gap?"gap":""}" data-col="${k}"><h5>${e(t)}</h5><small>${sub}</small>${list.map(x=>`<div class="pp" draggable="true" data-pp="${x.id}" style="border-left-color:${(PT.find(q=>q[0]===x.type)||PT[0])[1]}" title="${e(x.text)}"><span class="x" data-px="${x.id}">x</span><b>${e(x.type)} · ${e(x.src)}</b>${e(x.text.slice(0,150))}${x.why?`<i>${e(x.why.slice(0,110))}</i>`:""}</div>`).join("")}</div>`;
+ const filled=c.filter((_,i)=>ps.some(x=>x.ch===i)).length;
+ let h=`<h4>Passage festhalten</h4><p class="note nar">Markiere Stellen aus Papers und grauer Literatur, die für die Arbeit interessant sind. Trage in eigenen Worten oder als kurzes Zitat ein und sage, warum. Dann ziehst du das Teil in das Kapitel, wo es hingehört. Leere Kapitel sind Lücken.</p><div class="fm"><div class="w2"><label>Quelle</label><select id="pq">${Object.keys(SRC2).filter(k=>SRC2[k][2]!=="fehlt").map(k=>`<option value="${k}">${e(SRC2[k][0].slice(0,70))}</option>`).join("")}<option value="x">andere Quelle</option></select></div><div><label>Typ</label><select id="pt">${PT.map(t=>`<option>${t[0]}</option>`).join("")}</select></div><div><label>PASTA-Stufe</label><select id="ps"><option>-</option>${STG.map(g=>`<option>${g[0]}</option>`).join("")}</select></div><div class="w4"><label>Passage (kurz, eigene Worte oder kurzes Zitat)</label><input id="px" type="text"></div><div class="w4"><label>Warum ist das interessant? Wofür brauche ich es?</label><input id="pw" type="text"></div></div><button class="chip sel" id="pad" style="border-left-color:var(--acc)">Teil hinzufügen</button>`;
+ h+=`<h4>Puzzle</h4><p class="note">Fortschritt: ${filled} von ${c.length} Kapiteln haben mindestens ein Teil. ${pool.length} Teile liegen noch im Pool.</p><div class="pz">${col("Pool","noch nicht zugeordnet",pool,"-1",false)}${c.map((x,i)=>{const l=ps.filter(q=>q.ch===i);return col(x[0],l.length?l.length+" Teile":"Lücke: hier fehlt noch etwas",l,String(i),!l.length)}).join("")}</div>`;
+ $("v11").innerHTML=h;
+ $("pad").onclick=()=>{const t=$("px").value.trim();if(!t)return;const k=$("pq").value;ps.push({id:Date.now(),src:k==="x"?"andere":(SRC2[k][1]||SRC2[k][0]).slice(0,40),text:t,why:$("pw").value.trim(),type:$("pt").value,stage:$("ps").value,ch:-1});sv();rP()};
+ document.querySelectorAll("[data-pp]").forEach(d=>d.ondragstart=ev=>ev.dataTransfer.setData("text/plain",d.dataset.pp));
+ document.querySelectorAll("[data-col]").forEach(d=>{d.ondragover=ev=>ev.preventDefault();d.ondrop=ev=>{ev.preventDefault();const id=ev.dataTransfer.getData("text/plain"),q=ps.find(x=>String(x.id)===id);if(q){q.ch=+d.dataset.col;sv();rP()}}});
+ document.querySelectorAll("[data-px]").forEach(d=>d.onclick=ev=>{ev.stopPropagation();S.ps=ps.filter(x=>String(x.id)!==d.dataset.px);sv();rP()});
+}
+const GL=[["PASTA","Process for Attack Simulation and Threat Analysis","Risikozentriertes Threat-Modeling-Verfahren mit 7 Stufen."],["STRIDE","Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege","Bedrohungskategorien je Komponente."],["LINDDUN","Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance","Datenschutz-Bedrohungsmodell."],["DREAD","Damage, Reproducibility, Exploitability, Affected users, Discoverability","Bewertungsschema für Risiko."],["RAG","Retrieval-Augmented Generation","Sprachmodell, das Antworten mit abgerufenen Dokumenten stützt."],["MCP","Model Context Protocol","Protokoll, mit dem Modelle Tools und Datenquellen anbinden."],["LLM","Large Language Model","Großes Sprachmodell."],["CVE","Common Vulnerabilities and Exposures","Öffentliche Kennung für eine bekannte Schwachstelle."],["CWE","Common Weakness Enumeration","Katalog von Schwachstellenarten."],["CVSS","Common Vulnerability Scoring System","Schweregrad von 0 bis 10."],["NVD","National Vulnerability Database","US-Datenbank, die CVEs anreichert (CWE, CVSS)."],["CNA","CVE Numbering Authority","Stelle, die CVE-Kennungen vergeben darf."],["CISA KEV","Cybersecurity and Infrastructure Security Agency, Known Exploited Vulnerabilities","Katalog tatsächlich ausgenutzter Lücken."],["OWASP","Open Worldwide Application Security Project","Gemeinnützige Organisation, die Top-10-Listen veröffentlicht."],["DFD","Data Flow Diagram","Datenflussdiagramm."],["TB","Trust Boundary","Vertrauensgrenze, an der sich das Vertrauensniveau ändert."],["SOC","Security Operations Center","Stelle, die Vorfälle überwacht und protokolliert."],["MLOps","Machine Learning Operations","Betrieb und Nachverfolgung von ML-Experimenten."],["ASR","Attack Success Rate","Anteil erfolgreicher Angriffe."],["PoC","Proof of Concept","Nachweis, dass eine Lücke ausnutzbar ist."],["TP / FP","True Positive / False Positive","Wahr positiver / falsch positiver Fund."],["RCE","Remote Code Execution","Codeausführung aus der Ferne."],["DoS","Denial of Service","Dienstverweigerung."],["RLS","Row-Level Security","Zeilenbasierte Zugriffskontrolle in Datenbanken."],["ABAC","Attribute-Based Access Control","Zugriffskontrolle nach Attributen."],["ANN","Approximate Nearest Neighbor","Näherungssuche nach ähnlichen Vektoren."],["HNSW","Hierarchical Navigable Small World","Graphbasierter ANN-Index."],["IVFFlat","Inverted File with Flat compression","ANN-Index in pgvector."],["ASan / UBSan","AddressSanitizer / UndefinedBehaviorSanitizer","Compiler-Werkzeuge, die Speicherfehler und undefiniertes Verhalten zur Laufzeit melden."],["PRISMA","Preferred Reporting Items for Systematic reviews and Meta-Analyses","Berichtsstandard für systematische Reviews."],["RAGAS","Retrieval-Augmented Generation Assessment","Framework zur Bewertung von RAG-Systemen."],["IEEE","Institute of Electrical and Electronics Engineers","Zitierstil und Verlag."],["P1 / P2 / P3","Profile 1 bis 3","P1 lokales On-Prem-Lab, P2 gehostete Modell-API, P3 Anbieter-Ökosystem mit MCP-Connectors."],["DRAM","Dynamic Random-Access Memory","Arbeitsspeicher, der ein Bit als Ladung in einem Kondensator hält und aufgefrischt werden muss."],["Rowhammer","Rowhammer (Name des Effekts)","Wiederholter Zugriff auf eine Speicherzeile kippt Bits in Nachbarzeilen."],["ECC","Error-Correcting Code","Fehlerkorrektur im Speicher."],["OOB","Out-of-Bounds","Zugriff außerhalb der Grenzen eines Puffers."],["ASLR","Address Space Layout Randomization","Zufällige Speicheradressen erschweren Ausnutzung."],["NX","No-eXecute","Datenbereiche sind nicht ausführbar."],["CWE-787","Out-of-bounds Write","Schreiben über das Ende eines Puffers hinaus."],["CWE-190","Integer Overflow or Wraparound","Zahl läuft über ihren Wertebereich."],["MV","Meilenstein Voraussetzung (später: MCP)","Referenzarchitektur um MCP erweitern."],["BA","Bachelorarbeit",""],["KIT","Karlsruher Institut für Technologie","Quelle der Schreibregeln (SDQ-Wiki)."]];
+function rG(){
+ $("v12").innerHTML=`<p class="note nar">Regel: Abkürzungen beim ersten Auftreten ausschreiben, danach die Abkürzung. Diese Liste wächst mit der Arbeit.</p><div class="ls"><input id="gq" placeholder="Abkürzung oder Begriff suchen"></div><table class="gl2"><tr><th>Abkürzung</th><th>Ausgeschrieben</th><th>Bedeutung</th></tr>${GL.map(g=>`<tr data-g="${e((g[0]+" "+g[1]+" "+g[2]).toLowerCase())}"><td>${e(g[0])}</td><td>${e(g[1])}</td><td>${e(g[2])}</td></tr>`).join("")}</table>`;
+ $("gq").oninput=()=>{const q=$("gq").value.toLowerCase();document.querySelectorAll("tr[data-g]").forEach(r=>{r.style.display=r.dataset.g.includes(q)?"":"none"})};
+}
+const SKL=["Aufklärung und Recon","Web- und API-Tests","Zugriffskontrolle und Authentifizierung","Injection (SQL, Prompt, Code)","Fuzzing","Speichersicherheit und C/C++-Code-Review","Binäranalyse und Reverse Engineering","Pentest-Werkzeuge (z. B. Burp Suite)","Berichte und CVE-Prozess","Threat Modeling (PASTA, STRIDE)","LLM- und RAG-Angriffe","Scripting und Automatisierung"];
+function rK(){
+ S.k0=S.k0||{};S.k1=S.k1||{};const n=SKL.length,cx=190,cy=170,R=120,pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=R*v/4;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const poly=(o,c,f)=>`<polygon points="${SKL.map((_,i)=>pt(i,+o[i]||0).join(",")).join(" ")}" fill="${f}" stroke="${c}" stroke-width="2.2"/>`;
+ const dots=(o,c)=>SKL.map((_,i)=>{const q=pt(i,+o[i]||0);return `<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${c}"/>`}).join("");
+ let s=`<svg viewBox="-10 -10 400 360" class="eco" style="max-width:440px">`+[1,2,3,4].map(v=>`<polygon points="${SKL.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line-strong)"/>`).join("")+SKL.map((_,i)=>{const q=pt(i,4.65);return `<line x1="${cx}" y1="${cy}" x2="${pt(i,4)[0]}" y2="${pt(i,4)[1]}" stroke="var(--line-strong)"/><text x="${q[0]}" y="${q[1]+3}" font-size="11" font-weight="600" text-anchor="middle" fill="var(--mute)">${i+1}</text>`}).join("")+poly(S.k1,"var(--chart-today)","var(--radar-target-fill)")+poly(S.k0,"var(--acc)","var(--radar-now-fill)")+dots(S.k1,"var(--chart-today)")+dots(S.k0,"var(--acc)")+`</svg>`;
+ const opt=v=>[0,1,2,3,4].map(x=>`<option ${+v===x?"selected":""}>${x}</option>`).join("");
+ $("v14").innerHTML=`<p class="note nar">Wo stehe ich im manuellen Pentesting? Skala 0 bis 4: 0 keine Erfahrung, 1 Grundlagen gelesen, 2 unter Anleitung angewendet, 3 selbstständig, 4 kann es anderen beibringen. Blau ist heute, orange das Ziel.</p><div class="two"><div>${s}</div><div class="sk2"><b>Bereich</b><b>heute</b><b>Ziel</b>${SKL.map((k,i)=>`<span>${i+1} ${e(k)}</span><select data-k0="${i}">${opt(S.k0[i])}</select><select data-k1="${i}">${opt(S.k1[i])}</select>`).join("")}</div></div><h4>Abstand zum Ziel</h4>${SKL.map((k,i)=>({k,d:(+S.k1[i]||0)-(+S.k0[i]||0)})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,5).map(x=>`<p class="note">${e(x.k)}: ${x.d} Stufen offen</p>`).join("")||`<p class="note">Noch keine Lücke eingetragen.</p>`}<p class="note nar">Nächster Schritt: Für die größten Lücken je eine Übung und eine Quelle in die Sammlung legen (Kategorie Frage oder Idee).</p>`;
+ document.querySelectorAll("[data-k0]").forEach(x=>x.onchange=()=>{S.k0[x.dataset.k0]=x.value;sv();rK()});document.querySelectorAll("[data-k1]").forEach(x=>x.onchange=()=>{S.k1[x.dataset.k1]=x.value;sv();rK()});
+}
+
+const STR={S:"Spoofing",T:"Tampering",R:"Repudiation",I:"Information disclosure",D:"Denial of service",E:"Elevation of privilege"};
+const ECO=[
+{id:"user",n:"Nutzer und Frontend",x:10,y:140,p:"P1",th:[{s:"T",t:"Direkte Prompt Injection über die Eingabe",ev:[["idee","OWASP LLM Top 10 (nicht gelesen)","s15"]],m:""}]},
+{id:"api",n:"Chain API (Orchestrierung, Agent-Workflow)",x:190,y:140,p:"P1",th:[{s:"E",t:"Injection im Agent-Workflow umgeht die Zugriffskontrolle",ev:[["cve","CVE-2026-28797 RAGFlow (laut Autor, NVD ungeprüft)","s30"],["cve","CVE-2025-3248 Langflow (laut Autor, NVD ungeprüft)","s31"]],m:""}]},
+{id:"ret",n:"Retriever und Embeddings",x:370,y:50,p:"P1",th:[{s:"T",t:"Backdoor im Retriever per Fine-Tuning, Prompt Injection über Corpus Poisoning",ev:[["paper","Backdoored Retrievers (ASR@1 0,97 bis 1,0 laut Excel)","s4"]],m:"Keine Defense-Evaluation in der Quelle."},{s:"I",t:"Cross-Tenant-Leakage über Retrieval-Rechte",ev:[["idee","Notiz des Betreuers","s14"]],m:"Zugriffskontrolle auf Retrieval-Ebene (RLS, ABAC) begrenzt, was der Generator überhaupt sieht (laut Analyse zu RAGLeak)."},{s:"I",t:"Embedding-Inversion",ev:[["idee","Notiz des Betreuers","s14"]],m:""}]},
+{id:"vs",n:"Vector Store (Chroma, pgvector)",x:370,y:140,p:"P1",th:[{s:"E",t:"Codeausführung über Lücke in Chroma (ChromaToast)",ev:[["cve","CVE-2026-45829, im Inventar CWE-94 und CWE-502","s29"]],m:""},{s:"T",t:"Speicherfehler im parallelen Indexbau (pgvector)",ev:[["cve","CVE-2026-3172, CVSS 8,1, pgvector 0.6.0 bis 0.8.1","s11"]],m:"Aktualisieren auf pgvector 0.8.2 (laut Advisory behoben)."},{s:"T",t:"Knowledge Poisoning durch ein manipuliertes Dokument",ev:[["paper","Phantom: ein vergiftetes Dokument genügt","s3"]],m:""}]},
+{id:"ldr",n:"Loader und Dokumente",x:370,y:230,p:"P1",th:[{s:"T",t:"Manipulierte Dokumente: indirekte Prompt Injection, Dienstverweigerung",ev:[["paper","Phantom (DoS über ein PDF laut Excel)","s3"],["idee","Notiz des Betreuers","s14"]],m:""}]},
+{id:"llm",n:"Generator (lokales LLM)",x:550,y:50,p:"P1",th:[{s:"I",t:"Backdoor im bezogenen Modell (Supply Chain), Datenabfluss durch Verschleierung",ev:[["paper","RAGLeak","s1"]],m:"Ausgangsseitige Erkennung greift kaum (RAGLeak). Vorschlag: Modell-Hash prüfen, Adapter scannen (pasta_vorgehen.md)."},{s:"I",t:"Backdoor-Extraktion über vergiftete Fine-Tuning-Daten",ev:[["paper","Data Extraction via Backdoors (94,1 % ASR laut Excel)","s5"]],m:""}]},
+{id:"obj",n:"Objektspeicher (MinIO)",x:550,y:230,p:"P1",th:[]},
+{id:"mcp",n:"MCP-Server (geplant)",x:190,y:240,p:"später",th:[{s:"T",t:"Tool Poisoning: Prompt Injection über Tool-Ausgaben",ev:[["idee","Notiz des Betreuers","s14"],["paper","MCPThreatHive (Abstract)","s18"]],m:""},{s:"E",t:"Confused Deputy: Agent nutzt Rechte, die der Nutzer nicht hat",ev:[["idee","Notiz des Betreuers","s14"]],m:"Least Privilege je Tool-Aufruf (Vorschlag aus den Notizen, nicht belegt)."}]},
+{id:"ext",n:"Externe Tools und APIs (geplant)",x:10,y:240,p:"später",th:[{s:"I",t:"Datenabfluss über Aufrufe nach außen, Supply Chain bei Drittanbieter-Servern",ev:[["idee","Notiz des Betreuers","s14"]],m:""}]},
+{id:"cloud",n:"Gehostete Modell-API (P2, P3)",x:550,y:140,p:"P2/P3",th:[{s:"I",t:"Kontext verlässt das Netz, Aufbewahrung beim Anbieter",ev:[["doc","quellen_p2_p3.md: MCP-Connector der Messages API nicht ZDR-geeignet (30 Tage Retention), mittlere Konfidenz","s14"]],m:"Egress-Kontrolle, Kontext-Minimierung (Vorschlag in pasta_vorgehen.md)."}]}
+];
+const SH={user:"Nutzer, Frontend",api:"Chain API, Workflows",ret:"Retriever, Embeddings",vs:"Vector Store",ldr:"Loader, Dokumente",llm:"Generator (LLM)",obj:"Objektspeicher",mcp:"MCP-Server (geplant)",ext:"Externe Tools (geplant)",cloud:"Modell-API (P2, P3)"};
+const EDG=[["user","api"],["api","ret"],["ret","vs"],["ldr","vs"],["ldr","obj"],["api","llm"],["api","mcp"],["mcp","ext"],["api","cloud",1]];
+const EVL={cve:"echte CVE (Realwelt, Angabe ungeprüft)",paper:"Studie im Labor",idee:"Annahme oder Notiz",doc:"Anbieter-Dokumentation",wissen:"Allgemeinwissen, Quelle prüfen"};
+function ecoVal(n,m){if(m==="th")return n.th.length;if(m==="cve")return n.th.reduce((a,t)=>a+t.ev.filter(v=>v[0]==="cve").length,0);return n.th.filter(t=>!t.m).length}
+function rE(){
+ const m=S.em||"th",sel=S.es||"vs",mx=Math.max(1,...ECO.map(n=>ecoVal(n,m)));
+ const ec=v=>{const f=v/mx;const st=f===0?0:f<=.25?1:f<=.5?2:f<=.75?3:4;return{bg:`var(--eco-${st})`,ink:`var(--eco-${st}-ink)`}};
+ const nb={},NW=244,NH=80,K=1.55;ECO.forEach(n=>{nb[n.id]=Object.assign({},n,{x:n.x*K,y:n.y*K})});
+ let s=`<svg viewBox="0 0 1120 490" class="eco" role="img" aria-label="Ökosystem-Karte">${DEFS}`+EDG.map(g=>{const a=nb[g[0]],b=nb[g[1]];return ar(a.x+NW/2,a.y+NH/2,b.x+NW/2,b.y+NH/2,g[2])}).join("")+ECO.map(q=>{const n=nb[q.id],v=ecoVal(n,m),c=ec(v),dash=n.p==="später"||n.p==="P2/P3";return `<g data-en="${n.id}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${NH}" rx="10" fill="${c.bg}" stroke="${sel===n.id?"var(--ink)":dash?"var(--chart-paper-stroke)":"var(--acc)"}" stroke-width="${sel===n.id?3:1.5}" ${dash?'stroke-dasharray="5 3"':""}/><text x="${n.x+NW/2}" y="${n.y+33}" text-anchor="middle" font-size="17" font-weight="700" fill="${c.ink}">${e(SH[n.id]||n.n)}</text><text x="${n.x+NW/2}" y="${n.y+56}" text-anchor="middle" font-size="12.5" fill="${c.ink}" opacity=".88">${n.th.length} Bedrohungen · ${n.p}</text></g>`}).join("")+`</svg>`;
+ const n=nb[sel],cv=n.th.reduce((a,t)=>a+t.ev.filter(v=>v[0]==="cve").length,0),gap=n.th.filter(t=>!t.m).length;
+ let h=`<div class="tool"><span>Einfärben nach:</span>${[["th","Anzahl Bedrohungen"],["cve","Realwelt-Belege (CVE)"],["gap","Mitigation-Lücken"]].map(x=>`<button data-em="${x[0]}" class="${m===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${s}<p class="cap"><span class="bd own" style="margin:0 8px 0 0">eigene Karte</span>Abbildung: Ökosystem der Referenzarchitektur. Je dunkler, desto mehr. Gestrichelt: geplant oder nur analytisch (P2, P3). Klick auf eine Komponente zeigt Bedrohungen, Belege und Gegenmaßnahmen.</p>`;
+ h+=`<h4>${e(n.n)}</h4><p class="note">${n.th.length} Bedrohungen, davon ${cv} mit echtem CVE als Beleg, ${gap} ohne Gegenmaßnahme. ${n.th.length?"":"Noch nicht modelliert: Das ist selbst eine Lücke im Threat Model."}</p>`+n.th.map(t=>`<div class="th"><b>${e(t.s)} (${e(STR[t.s])}): ${e(t.t)}</b>${t.ev.map(v=>`<span class="tg ${v[0]}" title="${e(EVL[v[0]])}">${e(EVL[v[0]])}</span>${e(v[1])}<br>`).join("")}<span class="mit ${t.m?"":"gap"}">${t.m?"Gegenmaßnahme: "+e(t.m):"Lücke: noch keine belegte Gegenmaßnahme."}</span></div>`).join("")+`<p class="note nar">Geht das auch in der echten Welt? Rot markierte Belege sind reale CVEs (laut Autor von ARTEX gefunden, NVD-Seiten noch nicht geprüft). Blaue sind Labor-Studien, grau sind Annahmen oder Notizen. Nur was rot oder mit Primärquelle belegt ist, zählt in der Arbeit als Realwelt-Beleg.</p>${ACC.noteBox("eco-"+sel,n.n)}`;
+ $("v13").innerHTML=h;
+ document.querySelectorAll("[data-en]").forEach(g=>g.onclick=()=>{S.es=g.dataset.en;sv();rE()});document.querySelectorAll("[data-em]").forEach(b=>b.onclick=()=>{S.em=b.dataset.em;sv();rE()});
+}
+
+function lsPanel(){const q=S.lq||"";const L=[["Google Scholar","https://scholar.google.com/scholar?q="],["arXiv","https://arxiv.org/search/?searchtype=all&query="],["Semantic Scholar","https://www.semanticscholar.org/search?q="],["GitHub Advisories","https://github.com/advisories?query="],["Graue Literatur (OWASP, NVD, GitHub)","https://www.google.com/search?q="]];
+ const mk=(n,u)=>{const t=encodeURIComponent(n==="Graue Literatur (OWASP, NVD, GitHub)"?q+" (site:owasp.org OR site:genai.owasp.org OR site:nvd.nist.gov OR site:github.com/advisories)":q);return `<a href="${u+t}" target="_blank" rel="noopener noreferrer">${n}</a>`};
+ return `<h4>Literatur suchen (graue Literatur eingeschlossen)</h4><div class="ls"><input id="lq" placeholder="Suchbegriff, z. B. vector database vulnerability" value="${e(q)}">${q.length>2?L.map(x=>mk(x[0],x[1])).join(""):""}</div><p class="note nar">Die Links öffnen die Suche in einem neuen Tab. Gefundenes gehört in die Sammlung (Kategorie Quelle) und dann ins Puzzle.</p><div class="ls">${["RAG threat model","vector database vulnerability","MCP tool poisoning","LLM penetration testing agent","OWASP RAG security"].map(t=>`<button class="chip" data-lq="${e(t)}" style="border-left-color:var(--acc)">${e(t)}</button>`).join("")}</div>`}
+
+function drQ(){
+ const q=[],c=chs(),ps=S.ps||[],cur=Math.min(+S.cur||0,c.length-1);
+ const nfehlt=Object.values(SRC2).filter(s=>s[2]==="fehlt").length,noffen=Object.values(SRC2).filter(s=>s[2]==="offen").length,npr=Object.values(SRC2).filter(s=>s[2]==="prüfen").length;
+ if(false)q.push([]);
+ q.push(["Hypothese","Ihre Annahme, Speicherfehler seien die neue Hauptklasse, trägt laut Inventar nicht (7 von 44, Auth/Authz überwiegt). Welche schwächere, prüfbare Fassung wählen Sie?"]);
+ if(nfehlt)q.push(["Quellenlücken",nfehlt+" Bausteine Ihres Arguments haben noch keine Quelle (zum Beispiel STRIDE und LINDDUN, CVE-Prozess, Mitigation-Katalog). Was behaupten Sie ohne Beleg?"]);
+ if(noffen+npr)q.push(["Ungeprüftes",noffen+" Quellen sind ungelesen und "+npr+" haben ungeprüfte Metadaten. Was zitieren Sie, ohne es gelesen zu haben?"]);
+ const empty=c.filter((_,i)=>!ps.some(x=>x.ch===i));if(empty.length)q.push(["Leere Kapitel",empty.length+" von "+c.length+" Kapiteln haben kein Puzzleteil: "+empty.slice(0,3).map(x=>x[0]).join("; ")+(empty.length>3?" ...":"")+". Welche Passage trägt sie?"]);
+ if(!S["crit"+cur])q.push(["Kritische Betrachtung","Zu Ihrem aktuellen Kapitel (\""+c[cur][0]+"\") fehlt die kritische Betrachtung. Was würde ein Gutachter hier einwenden?"]);
+ const rs=S.runs||[],na=rs.filter(r=>r.strand==="A KI").length,nb2=rs.filter(r=>r.strand==="B manuell").length;
+ q.push(["Messung",(na+nb2===0?"Sie haben noch keinen Lauf gemessen. ":"Sie haben "+na+" KI- und "+nb2+" manuelle Läufe. ")+"Ab welcher Fallzahl behaupten Sie einen Unterschied zwischen KI und manuell, und womit begründen Sie das?"]);
+ const m1=stat(["M1"]);if(m1[1]&&m1[0]===0)q.push(["Wiederholbarkeit","Die Literatursuche ist noch nicht protokolliert. Kann ein Dritter sie mit Ihren Suchstrings wiederholen?"]);
+ q.push(["Abgrenzung","Der Betreuer fordert eine umgesetzte Lücke mit Vorher/Nachher. Ihre Zusätze (KI-Pentest, CVE-Inventar) dürfen sie nicht verdrängen. Wie sieht die Abgrenzung in einem Satz aus?"]);
+ return q.slice(0,7)}
+function drPanel(){return `<div class="dc"><h3>Dr. Claudis fragt</h3><p>Regelbasierte Fragen zu Ihrem aktuellen Stand, so wie ein Doktorvater sie stellen würde. Sie ersetzen kein Gespräch mit Ihrem Betreuer.</p><ol>${drQ().map(x=>`<li><b>${e(x[0])}.</b> ${e(x[1])}</li>`).join("")}</ol></div>`}
+function whyPanel(){return `<div class="why"><b>Wofür dieses Werkzeug?</b><ul><li>Stichpunkte sammeln und daraus einen Überblick bauen (Reiter Sammlung, Puzzle).</li><li>Struktur und Planung statt Bauchgefühl (Journey, Schritte, Gliederung).</li><li>Messen, was wirklich passiert ist, getrennt nach Mensch und KI (Messung, Ökosystem).</li><li>Nachvollziehbar bleiben: Quellen mit Status, eigene Daten getrennt von Paper-Daten.</li></ul></div>`}
+
+const AREAS=[
+{id:"lit",n:"Literatur und Quellen",st:"y",ms:["M1","M2"],top:["Literatur"],src:["s22","s23","s15","s16","s17","f5","s19","s20","s21"],tab:"v7",
+ ex:["Die Literaturrecherche beantwortet: Was ist über das Thema schon bekannt, und wo ist die Lücke? Sie folgt einem Protokoll (PRISMA: Preferred Reporting Items for Systematic reviews and Meta-Analyses), damit ein Dritter sie wiederholen kann: Suchbegriffe, Datenbanken, Datum, Trefferzahl, Ausschlussgründe.","Weiße Literatur ist begutachtet (Zeitschriften, Konferenzen). Graue Literatur sind Berichte, Blogs, Standards und Herstellerseiten ohne Begutachtung. Dein Betreuer erwartet wenig weiße und viel graue Literatur, deshalb braucht jede graue Quelle ein Abrufdatum und eine Qualitätsstufe."],
+ ok:["Fünf sichere Papers aus der Excel stehen fest (RAGLeak, TrojanRAG, Phantom, Backdoored Retrievers, Data Extraction via Backdoors).","Blog zur CVE-Kurve gelesen, Zahlen je Jahr erfasst (Drittdaten).","Studien KI gegen Mensch: 6 von 6 Stichproben am Original bestätigt."],
+ hk:["Drei Quellen des Betreuers waren nicht lesbar (ACM, Nature, Prompt-Injection-PDF): Volltexte nötig.","Die Suche ist noch nicht protokolliert, also nicht wiederholbar.","Sieben Quellenlücken (STRIDE, LINDDUN, CVE-Prozess, Mitigation-Katalog, Metriken, Fuzzing, graue Methode)."],
+ nx:"Volltexte der drei Betreuer-Links beschaffen und Suche protokollieren"},
+{id:"deep",n:"Technik-Tiefe: vom Bit zum RAG",st:"y",ms:[],top:["Vektor-DB und CVEs","Manuell und Fuzzing"],src:["s10","s11","s29","s25","s1"],tab:"v16",
+ ex:["Die Arbeit erklärt Sicherheit bis auf Bit- und Byte-Ebene: Wie ein Fehler in einer Rechnung (Ganzzahlüberlauf) zu einem Schreibfehler im Speicher wird und warum das in einer Vektordatenbank passieren kann. Das Schichtenmodell reicht von der DRAM-Zelle bis zur Lieferkette.","Ziel ist, Unternehmen zu zeigen, wo ein RAG-System verwundbar ist und wie sie es auf jeder Schicht verbessern können."],
+ ok:["Schichtenmodell mit neun Schichten, Fehlerklassen und Gegenmaßnahmen steht.","Byte-Labor zeigt den Überlauf an einem Zahlenbeispiel (768 Dimensionen).","Hardware-Prinzipien (DRAM, Rowhammer, Caches) sind erklärt."],
+ hk:["Hardware-Beispiele sind Allgemeinwissen, Primärquellen fehlen (Rowhammer, Spectre).","Beispiel-CVEs der oberen Schichten sind laut Autor genannt, NVD-Seiten ungeprüft.","Noch keine eigene Messung: aus Erklärung muss ein Experiment werden."],
+ nx:"Primärquellen für Rowhammer und Spectre suchen, dann ein Experiment am Lab ableiten"},
+{id:"tm",n:"Threat Model (PASTA)",st:"y",ms:["M3","M4"],top:["PASTA und Threat Model"],src:["s23","s14","s18","s1","f7","s27"],tab:"v7",
+ ex:["PASTA (Process for Attack Simulation and Threat Analysis) hat sieben Stufen: Ziele, technischer Scope, Zerlegung der Anwendung, Bedrohungsanalyse, Schwachstellenanalyse, Angriffsmodellierung, Risiko- und Auswirkungsanalyse. Jede Stufe liefert ein Artefakt, zum Beispiel Datenflussdiagramm oder Angriffsbaum.","STRIDE sortiert Bedrohungen nach sechs Arten (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege), LINDDUN ergänzt Datenschutzaspekte. Eine Vertrauensgrenze ist die Stelle im Datenfluss, an der sich das Vertrauensniveau ändert."],
+ ok:["Sieben PASTA-Stufen sind mit Meilensteinen verknüpft.","Vorgaben des Betreuers sind erfasst (Bedrohungskatalog, STRIDE plus LINDDUN, eine umgesetzte Lücke).","Datenflussdiagramm-Entwurf mit drei Vertrauensgrenzen steht im Reiter Ökosystem."],
+ hk:["Der Bedrohungskatalog ist nur ein Entwurf mit 14 Einträgen auf 10 Komponenten, nicht bewertet.","Risikoskala offen (OWASP Risk Rating oder CVSS).","Profile P1, P2, P3: nur P1 messbar, Entscheidung beim Betreuer."],
+ nx:"Bedrohungen bewerten (Forschungsfrage bleibt bewusst offen, bis Literatur und Threat Model stehen)"},
+{id:"eco",n:"Referenzarchitektur und Ökosystem",st:"y",ms:["MV"],top:["RAG-Angriffe","Vektor-DB und CVEs"],src:["s27","s12","s13","s10","s11","s29","s25"],tab:"v13",
+ ex:["Ein RAG-System (Retrieval-Augmented Generation) arbeitet so: Der Loader liest Dokumente, zerlegt sie in Abschnitte (Chunking), ein Embedding-Modell macht daraus Vektoren, die in der Vektordatenbank liegen. Bei einer Frage sucht der Retriever ähnliche Abschnitte, und das Sprachmodell formuliert die Antwort mit diesem Kontext.","Jede Stelle dieser Kette ist ein Angriffspunkt: manipulierte Dokumente, vergiftete Indizes, Lücken in der Datenbank, ein Modell mit Hintertür. MCP (Model Context Protocol) kommt später dazu und erlaubt dem Modell, Werkzeuge aufzurufen."],
+ ok:["Komponenten und Ports bekannt (Frontend 8501, Chain API 8000, Loader API 8002, MinIO 9000, Chroma).","Ökosystem-Karte mit Bedrohungen, Belegen und Gegenmaßnahmen je Komponente steht.","MCP kommt erst, wenn der Kern steht (Entscheidung des Autors)."],
+ hk:["Zuständigkeit für die MCP-Erweiterung ist offen.","Objektspeicher (MinIO) ist nicht modelliert.","Version der Referenzarchitektur ist nicht eingefroren."],
+ nx:"Zuständigkeit für MCP klären und Version der Architektur festhalten"},
+{id:"cve",n:"Schwachstellen und CVE-Weg",st:"y",ms:["M2"],top:["Vektor-DB und CVEs"],src:["s10","s11","s29","s25","f1"],tab:"v7",
+ ex:["Eine CVE (Common Vulnerabilities and Exposures) ist eine öffentliche Kennung für eine bekannte Lücke. Der Weg: Fund und Beleg, Meldung an Hersteller oder eine CNA (CVE Numbering Authority), Vergabe der Kennung, Anreicherung in der NVD (National Vulnerability Database) mit CWE (Common Weakness Enumeration, die Art der Schwäche) und CVSS (Common Vulnerability Scoring System, Schweregrad 0 bis 10), dann Fix und Advisory.","In unserem Inventar sind 7 von 44 Einträgen Speicherfehler. Autorisierung und Pfadmanipulation überwiegen. Das ist ein vorläufiger Befund einer Stichwortsuche."],
+ ok:["Inventar mit 44 Einträgen liegt vor (Agent-Lauf).","Beispiele geprüft: pgvector CVE-2026-3172 am Advisory bestätigt."],
+ hk:["Stichproben des Inventars am Original stehen aus.","Primärquellen für den CVE-Prozess fehlen.","Hypothese Speicherfehler als Hauptklasse trägt nicht: schwächer formulieren."],
+ nx:"Fünf Stichproben des Inventars am Original prüfen"},
+{id:"sa",n:"Strang A: KI-Pentest",st:"y",ms:["M5"],top:["AI-Pentest"],src:["s28","s29","s30","s31","s6","s7","s8","s9"],tab:"v10",
+ ex:["Im Strang A steuert ein Sprachmodell das Pentest-Werkzeug ARTEX: Es plant Schritte, wählt Werkzeuge, führt sie aus und wertet die Ergebnisse aus. Das spart die Handarbeit bei Aufklärung und Wiederholung.","Gemessen wird, was das Modell wirklich leistet: Funde pro Stunde, Anteil wahr positiver Funde, Kosten, gültige Tool-Aufrufe und Refusals (Verweigerungen des Modells). Alles nur gegen das lokale Lab mit schriftlichem Scope."],
+ ok:["Idee festgelegt: LLM vor ARTEX geschaltet, es plant und automatisiert.","Metriken definiert, Messformular im Reiter Messung vorhanden.","Beispiel-CVEs von ARTEX liegen vor (ungeprüft)."],
+ hk:["Herkunft von ARTEX laut Autor: Hoodinformatik (nicht verifiziert). Lizenz und Zitierweise klären.","Scope-Dokument fehlt, bevor ein Lauf startet.","Noch kein Lauf gemessen. Verweigert das Modell, wird das dokumentiert, nicht umgangen."],
+ nx:"Scope-Dokument schreiben, dann ersten Lauf messen"},
+{id:"sb",n:"Strang B: manueller Pentest",st:"n",ms:[],top:["Manuell und Fuzzing"],src:["s10","s11","s26","f6"],tab:"v14",
+ ex:["Im Strang B gehst du selbst vor: Du formulierst eine Hypothese aus dem Threat Model, liest den Code der kritischen Pfade, fuzzt Eingaben (Fuzzing: zufällige oder mutierte Eingaben, um Abstürze zu finden) und baust mit Sanitizern (AddressSanitizer, UndefinedBehaviorSanitizer) Programme, die Speicherfehler melden.","Der Strang ist der Vergleich für Strang A: gleiches Ziel, gleiche Zeit. So zeigt sich, was die KI abnimmt und wo du das Verständnis brauchst."],
+ ok:["Arbeitsteilung beschlossen: Mensch versteht, KI erledigt das Aufwendige.","Kompetenzkarte zum Ausfüllen vorhanden."],
+ hk:["Noch nicht begonnen.","Kein Fuzzing-Setup, keine Primärquellen zu Werkzeugen.","Kompetenzkarte ist leer."],
+ nx:"Kompetenzkarte ausfüllen und Fuzzing-Ziel wählen"},
+{id:"mit",n:"Mitigation und Re-Test",st:"n",ms:["M6"],top:["Mitigation"],src:["s21","s24","f4","s1"],tab:"v13",
+ ex:["Mitigation heißt: Für jede bestätigte Lücke eine Gegenmaßnahme wählen (Konfiguration, Patch oder Architektur), umsetzen und mit derselben Payload erneut testen (Re-Test). Der Beweis lautet: vorher kommt der Angriff durch, nachher nicht.","Ein Restrisiko bleibt fast immer und wird bewertet (PASTA Stufe 7). Beispiel aus unserem Material: pgvector wurde laut Advisory in Version 0.8.2 repariert."],
+ ok:["Prinzip Vorher/Nachher ist festgelegt (Vorgabe des Betreuers).","Erster Beispiel-Fix bekannt (pgvector 0.8.2)."],
+ hk:["Es gibt noch keine bestätigten Findings.","Quelle für einen Mitigation-Katalog fehlt."],
+ nx:"Warten auf erste Findings, bis dahin Katalog-Quellen sammeln"},
+{id:"wr",n:"Schreiben und Gliederung",st:"y",ms:["M7"],top:["Schreiben"],src:["s14"],tab:"v2",
+ ex:["Die Arbeit folgt der Pyramide: Abstract (grob), Einleitung (feiner), Hauptteil (Details), Fazit (wieder grob). Abstract und Einleitung haben fünf Punkte: Bereich, Problem, Mängel bestehender Arbeiten, eigener Ansatz, Validierung mit Ergebnis.","Das Schema ist vorläufig: Einleitung, Theoretische Grundlagen, Anforderungsanalyse und Konzeption, Implementierung, Evaluation, Fazit und Ausblick. Es wird mit dem Stand der Fachliteratur und der Betreuung angepasst."],
+ ok:["Titel und Beschreibung sind freigegeben.","Gliederung (vorläufiges Schema) steht, je Meilenstein ein Kapitel-Baustein.","Kritische Betrachtung je Kapitel ist als Feld vorgesehen."],
+ hk:["Es ist noch kein Text geschrieben.","IEEE-Stil ist entschieden, in der LaTeX-Vorlage noch nicht eingestellt.","Forschungsfrage ist bewusst noch offen."],
+ nx:"Einleitung in fünf Punkten skizzieren (Forschungsfrage folgt später)"},
+{id:"pl",n:"Planung und Betreuer",st:"y",ms:["M8"],top:["Tooling"],src:["s14"],tab:"v6",
+ ex:["Das Vorgehen folgt dem Double Diamond: Discover (breit sammeln), Define (Problem schärfen), Develop (Lösungen bauen und testen), Deliver (belegen und abschließen). Jedes Paket hat einen Zeitrahmen, den du im Reiter Journey verschiebst.","Der Betreuer erwartet: Bedrohungskatalog, eine umgesetzte Lücke mit Vorher/Nachher und eine nachvollziehbare Methode. Die Betreuer-Ansicht fasst den Stand für Gespräche zusammen."],
+ ok:["Double Diamond und Zeitplan-Vorschlag (rund 15 Wochen) stehen.","MCP kommt später (Entscheidung des Autors)."],
+ hk:["Termine sind noch nicht gesetzt.","Offene Fragen an den Betreuer: Profile, MCP-Zuständigkeit, Vorlage, Zusätze."],
+ nx:"Projektstart und Abgabe in der Journey eintragen"}
+];
+const MGR=[["Forschungsfrage bewusst offen lassen, nach Literatur und Threat Model festlegen","Du","Später"],["Volltexte der drei Betreuer-Links beschaffen und hier einfügen","Du","Diese Woche"],["Projektstart und Abgabe in der Journey setzen","Du","Diese Woche"],["Kompetenzkarte ausfüllen","Du","Bald"],["Selbststudium einplanen: feste Lernblöcke zu den größten Lücken der Kompetenzkarte (zum Beispiel Fuzzing, Speichersicherheit) in die Journey legen","Du","Bald"],["NVD-Seiten der ARTEX-CVEs und fünf Inventar-Stichproben am Original prüfen","Claude","Diese Woche"],["Weitere sichere Quellen aus der Excel in die Literaturkarte übernehmen","Claude","Bald"],["Schritte M2 bis M8 in die gleiche Tiefe bringen wie M1","Claude","Bald"],["Vault-Öffnen (Ordner lesen, Tagebuch schreiben) bauen","Claude","Bald"],["Profile P1, P2, P3 und Zuständigkeit für MCP klären","Betreuer","Nächster Termin"],["IEEE-Zitierstil in der LaTeX-Vorlage einstellen","Claude","Bald"]];
+const ARL={g:"im Plan",y:"hakt teilweise",r:"blockiert",n:"nicht begonnen"};
+function aStat(a){const l=a.ms.length?stat(a.ms):[0,0],f=l[1]?Math.round(100*l[0]/l[1]):0;let rng="",rest="";if(a.ms.length){const T=t0(),sp=a.ms.map(id=>MS.find(m=>m[0]===id)).filter(Boolean).map(span);if(sp.length){const s0=Math.min(...sp.map(v=>v[0])),e0=Math.max(...sp.map(v=>v[0]+v[1])),td=diff(T,iso(new Date()));rng=fmtD(addD(T,s0))+" bis "+fmtD(addD(T,e0));rest=td>e0?"Zeitfenster vorbei":td<s0?"beginnt in "+Math.max(0,Math.round((s0-td)/7))+" Wochen":"noch "+Math.max(0,Math.round((e0-td)/7))+" Wochen im Zeitfenster"}}return{f,rng,rest}}
+function rA(){
+ const ar=S.area||"";
+ if(ar){const a=AREAS.find(x=>x.id===ar),z=aStat(a),J=window.JOURNEY,nw=J?jItems().filter(x=>x.tp.some(t=>a.top.includes(t))).slice(0,8):[],mine=(S.coll||[]).filter(c=>c.a===a.id);
+  const steps=[];a.ms.forEach(id=>{const m=MS.find(q=>q[0]===id);if(!m)return;m[4].forEach((t,i)=>{if(t[2])t[2].steps.forEach((s,j)=>{if(!S[keyOf(m,i,j)])steps.push(m[0]+" "+s)});else if(!S[keyOf(m,i)])steps.push(m[0]+" "+t[0])})});
+  $("v15").innerHTML=`<button class="back" id="aback">Zurück zum Lagebild</button><p><span class="sg ${a.st}">${ARL[a.st]}</span> <b style="margin-left:8px">${e(a.n)}</b></p><div class="pbar"><i style="width:${z.f}%"></i></div><p class="note">${a.ms.length?`Fortschritt ${z.f} % (${a.ms.join(", ")}) · Zeitfenster ${z.rng} · ${z.rest}`:"Noch kein Paket zugeordnet."}</p>
+  <h4>Wie funktioniert das? (Technik-Erklärer)</h4><div class="ex2">${a.ex.map(t=>`<p>${e(t)}</p>`).join("")}</div>
+  <h4>Stand</h4><div class="cols"><div class="box good"><h5>Was ist geklärt</h5><ul>${a.ok.map(t=>`<li>${e(t)}</li>`).join("")}</ul></div><div class="box bad"><h5>Was hakt</h5><ul>${a.hk.map(t=>`<li>${e(t)}</li>`).join("")}</ul></div></div>
+  <h4>Was ist neu</h4><div class="box">${nw.length?`<ul>${nw.map(x=>`<li>${x.d.slice(5)} · ${e(x.r)}: ${e(x.t)}</li>`).join("")}</ul>`:`<p class="note">Keine Einträge im Journal zu diesem Bereich (Index mit tools/build_journey.py aktualisieren).</p>`}</div>
+  <h4>Nächste Schritte</h4><div class="box"><p class="note"><b>Nächste Aktion:</b> ${e(a.nx)}</p>${steps.length?`<ul>${steps.slice(0,6).map(t=>`<li>${e(t)}</li>`).join("")}</ul><p class="note">${steps.length} offene Schritte, Reiter Schritte.</p>`:`<p class="note">Keine offenen Schritte erfasst.</p>`}</div>
+  <h4>Quellen</h4><div class="chips">${a.src.map(chip).join("")}</div><p class="note">Klick auf eine Quelle öffnet die Literaturkarte mit Details.</p>
+  <h4>Deine Stichpunkte zu diesem Bereich</h4><div class="box">${mine.length?`<ul>${mine.map(c=>`<li>${e(c.c)}: ${e(c.t)}</li>`).join("")}</ul>`:`<p class="note">Noch keine. In der Sammlung einen Stichpunkt anlegen und diesen Bereich wählen.</p>`}<div class="coll" style="margin-top:8px"><input type="text" id="an" placeholder="Stichpunkt zu diesem Bereich"><button class="go" id="aa">Hinzufügen</button></div></div>${ACC.noteBox("area-"+a.id,a.n)}`;
+  $("aback").onclick=()=>{S.area="";sv();rA()};
+  $("aa").onclick=()=>{const t=$("an").value.trim();if(!t)return;(S.coll=S.coll||[]).push({id:Date.now(),t,c:"Idee",d:new Date().toISOString().slice(0,10),a:a.id});sv();rA()};
+  document.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{S.ls=b.dataset.ls;sv();show(TABS.findIndex(t=>t[0]==="v7"))});return}
+ const total=stat(MS.map(m=>m[0])),pc=total[1]?Math.round(100*total[0]/total[1]):0,cnt={g:0,y:0,r:0,n:0};AREAS.forEach(a=>cnt[a.st]++);
+ const tdy=diff(t0(),iso(new Date())),wk=Math.max(0,Math.floor(tdy/7))+1;
+ $("v15").innerHTML=bilanz()+`<div class="kp"><div><b>Woche ${wk}</b><span>seit Projektstart ${fmtD(t0())}</span></div><div><b>${pc} %</b><span>Schritte erledigt (${total[0]} von ${total[1]})</span></div><div><b>${cnt.g} · ${cnt.y} · ${cnt.r} · ${cnt.n}</b><span>Bereiche: im Plan · hakt · blockiert · nicht begonnen</span></div><div><b>${MGR.filter((x,i)=>!S["mg"+i]).length}</b><span>offene Aufgaben im Aufgabenplan</span></div></div>
+ <h4>Aufgabenplan (Dr. Claudis als Manager)</h4><div class="mgr"><h3>Wer macht was</h3><table>${MGR.map((x,i)=>`<tr><td><input type="checkbox" id="mg${i}" data-mg="mg${i}" ${S["mg"+i]?"checked":""}></td><td><label for="mg${i}">${e(x[0])}</label></td><td><span class="who ${x[1]==="Claude"?"c":x[1]==="Betreuer"?"b":""}">${x[1]}</span></td><td style="color:var(--mute);font-size:12px">${e(x[2])}</td></tr>`).join("")}</table></div>
+ <h4>Bereiche: Klick öffnet die nächste Ebene</h4><div class="ar">${AREAS.map(a=>{const z=aStat(a);return `<div class="ac ${a.st}" data-area="${a.id}"><h3>${e(a.n)}</h3><div class="sub2"><span class="sg ${a.st}">${ARL[a.st]}</span></div><div class="pbar"><i style="width:${z.f}%"></i></div><div class="kv"><b>Fortschritt</b>${a.ms.length?z.f+" % ("+a.ms.join(", ")+")":"noch kein Paket"}</div><div class="kv"><b>Zeitfenster</b>${z.rng?e(z.rng)+" · "+e(z.rest):"offen"}</div><div class="kv"><b>Hakt</b>${e(a.hk[0])}</div><div class="kv"><b>Nächste Aktion</b>${e(a.nx)}</div></div>`}).join("")}</div><p class="note nar">Ebene 1 ist dieses Lagebild, Ebene 2 die Bereichsseite mit Erklärung, Stand, Neuem, Schritten, Quellen und deinen Stichpunkten. Die Ampel setze ich als Manager nach Stand der Arbeit; der Fortschritt kommt aus deinen Häkchen.</p>`;
+ document.querySelectorAll("[data-area]").forEach(c=>c.onclick=()=>{S.area=c.dataset.area;sv();rA();window.scrollTo&&window.scrollTo(0,0)});
+ document.querySelectorAll("[data-mg]").forEach(x=>x.onchange=()=>{S[x.dataset.mg]=x.checked;sv();rA()});
+}
+
+const LAY=[
+{n:"Organisation und Lieferkette",s:"Modelle und Pakete beziehen, Updates einspielen, Vorfälle erkennen",cls:"Supply Chain, fehlendes Patchen, keine Protokolle",
+ ex:[["paper","RAGLeak: ein bezogenes Modell mit Hintertür gibt private Dokumente verschleiert aus","s1"]],
+ what:"Auf dieser Schicht entscheidet sich, was überhaupt ins System kommt: heruntergeladene Modellgewichte, Python-Pakete, Container-Images. Ein Modell ist eine große Datei mit Zahlen. Wer sie liefert, bestimmt ihr Verhalten, ohne dass man es der Datei ansieht.",
+ mit:"Herkunft und Hash von Modellen und Adaptern prüfen, Pakete pinnen, einen Patch-Prozess und Protokolle (SOC-Arbeit) einführen. Das sind Vorschläge aus dem Repo, nicht belegt.",who:"Unternehmen, Betrieb"},
+{n:"Modell: Gewichte und Embeddings",s:"Ein Embedding ist eine Liste von Gleitkommazahlen, die Bedeutung kodiert",cls:"Backdoor, Datenabfluss, Embedding-Inversion",
+ ex:[["paper","Backdoor-Extraktion über vergiftete Fine-Tuning-Daten (94,1 % laut Excel)","s5"],["idee","Embedding-Inversion (Notiz des Betreuers)","s14"]],
+ what:"Ein Embedding mit 768 Dimensionen sind 768 Zahlen zu je 4 Byte, also 3072 Byte pro Textabschnitt. Aus diesen Zahlen lässt sich unter Umständen Text zurückrechnen. Das Modell selbst besteht aus Milliarden solcher Zahlen, ein manipuliertes Gewicht kann ein verstecktes Verhalten auslösen.",
+ mit:"Nur geprüfte Modelle, Ausgaben überwachen (wirkt laut RAGLeak nur begrenzt), sensible Texte nicht ungeschützt einbetten.",who:"Entwickler, Betrieb"},
+{n:"RAG-Pipeline",s:"Loader, Chunking, Retrieval, Prompt: der Weg vom Dokument zur Antwort",cls:"Poisoning, indirekte Prompt Injection, Cross-Tenant-Leakage",
+ ex:[["paper","Phantom: ein vergiftetes Dokument genügt","s3"],["paper","Backdoored Retriever per Fine-Tuning","s4"],["idee","Cross-Tenant-Leakage über Retrieval-Rechte (Betreuer)","s14"]],
+ what:"Dokumente werden in Abschnitte zerlegt, zu Vektoren gemacht und gespeichert. Bei einer Frage werden die ähnlichsten Abschnitte in den Prompt gesetzt. Das Modell unterscheidet nicht zwischen Daten und Anweisungen, deshalb kann Text in einem Dokument das Verhalten steuern.",
+ mit:"Zugriffskontrolle schon beim Abruf (RLS, ABAC), Herkunft der Dokumente festhalten, Eingaben aus Dokumenten als nicht vertrauenswürdig behandeln.",who:"Architektur, Entwickler"},
+{n:"Anwendung und API",s:"Authentifizierung, Workflows, Deserialisierung, Geheimnisse",cls:"CWE-94 Codeinjektion, CWE-502 Deserialisierung, fehlerhafte Autorisierung",
+ ex:[["cve","CVE-2026-28797 RAGFlow (Injection im Agent-Workflow)","s30"],["cve","CVE-2025-3248 Langflow","s31"],["cve","CVE-2026-45829 Chroma: Shell-Zugriff, danach API-Keys und Secrets lesbar (laut Autor)","s29"]],
+ what:"Hier laufen Anfragen ein, Rechte werden geprüft, Workflows führen Schritte aus. Wird Eingabe als Code interpretiert oder werden Objekte aus unvertrauten Bytes wiederhergestellt, entsteht Codeausführung. Danach liegen Umgebungsvariablen und eingebundene Geheimnisse offen.",
+ mit:"Autorisierung an jeder Stelle prüfen, nie unvertraute Daten deserialisieren oder ausführen, Secrets nicht breit einhängen, Dienste in Containern mit minimalen Rechten betreiben.",who:"Entwickler, Betrieb"},
+{n:"Datenbank und Index",s:"Vektordatenbank (Chroma, pgvector) mit Index (HNSW, IVFFlat)",cls:"CWE-190 Ganzzahlüberlauf, CWE-787 Schreiben außerhalb des Puffers",
+ ex:[["cve","CVE-2026-3172 pgvector 0.6.0 bis 0.8.1: Überlauf beim parallelen HNSW-Aufbau, CVSS 8,1, behoben in 0.8.2","s11"],["paper","Bug-Studie zu 15 Vektor-Datenbanken: Crash-Bugs 15,1 %","s10"]],
+ what:"Ein Index hält pro Vektor Zahlen und Nachbarlisten im Speicher. Beim Aufbau wird der nötige Speicher aus Anzahl mal Dimension mal Bytes berechnet. Rechnet der Code mit zu kleinen Zahlentypen, wird zu wenig Speicher reserviert und danach darüber hinaus geschrieben. Das ist genau die Klasse im Byte-Labor unten.",
+ mit:"Auf die behobene Version aktualisieren, nur vertrauenswürdige Rollen dürfen Indizes bauen (der Angriff verlangt laut CVSS einen angemeldeten Nutzer), Ressourcenlimits setzen.",who:"Betrieb, Hersteller"},
+{n:"Laufzeit und Programmiersprache",s:"C und C++ prüfen Grenzen nicht, Rust prüft sie, Go und Python verwalten Speicher selbst",cls:"Speicherfehler fast nur in C und C++",
+ ex:[["cve","Im Inventar: 6 von 7 Speicherfehlern in C oder C++ (z. B. hnswlib)","s25"]],
+ what:"In C und C++ gibt der Programmierer Speicher selbst an und der Compiler prüft keine Grenzen. Ein Zeiger ist eine Adresse, ein Index über das Ende hinaus trifft Nachbardaten. Sprachen mit Grenzprüfung (Rust, Go, Python) verhindern diese Klasse, haben aber ihre eigenen Fehler, etwa Deserialisierung in Python.",
+ mit:"Speichersichere Sprachen, geprüfte Arithmetik (Überlauf wird erkannt), AddressSanitizer und Fuzzing in der Testpipeline.",who:"Entwickler"},
+{n:"Betriebssystem und Prozess",s:"Speicherlayout, Rechte, Container-Isolation",cls:"Folgen eines Speicherfehlers hängen von Schutzmechanismen ab",
+ ex:[["wissen","Schutz wie ASLR (zufällige Adressen) und NX (Daten nicht ausführbar) erschweren Ausnutzung, Quelle zu prüfen",""]],
+ what:"Ein Prozess hat Stack (Funktionsaufrufe) und Heap (dynamischer Speicher). Ein Schreibfehler am Heap kann Nachbarobjekte verändern. Das Betriebssystem begrenzt, was ein Prozess lesen darf. Container ziehen zusätzliche Grenzen, schützen aber nicht vor Fehlern im Prozess selbst.",
+ mit:"Minimale Rechte, getrennte Container, Netzwerkgrenzen, schreibgeschützte Dateisysteme.",who:"Betrieb"},
+{n:"CPU und Caches",s:"Rechenwerk, Zwischenspeicher, spekulative Ausführung",cls:"Seitenkanäle zwischen Mandanten",
+ ex:[["wissen","Spectre und Meltdown (2018): Informationen über Zeitmessungen des Caches, Quelle zu prüfen",""]],
+ what:"Eine CPU hält Daten in schnellen Caches und rät Programmpfade voraus (spekulative Ausführung). Verworfene Spekulation hinterlässt Spuren im Cache, die man über Zeitunterschiede messen kann. Relevant wird das, wenn sich mehrere Mandanten dieselbe Hardware teilen.",
+ mit:"Betriebssystem- und Mikrocode-Updates, Mandanten trennen. Für unser lokales Lab ist das Hintergrund, keine Testaufgabe.",who:"Hersteller, Betrieb"},
+{n:"Speicherhardware: Bits im Silizium",s:"Ein Bit ist in DRAM eine Ladung in einem winzigen Kondensator",cls:"Bitkipper durch physikalische Effekte",
+ ex:[["wissen","Rowhammer: wiederholtes Lesen einer Speicherzeile kippt Bits in Nachbarzeilen (Kim et al., 2014), Quelle zu prüfen",""],["idee","Idee aus dem Social-Media-Fund: Schwachstellen reichen bis in die Hardware (nicht belegt)",""]],
+ what:"Eine DRAM-Zelle speichert ein Bit als Ladung. Sie verliert Ladung und wird deshalb ständig aufgefrischt. Greift man sehr oft auf eine Zeile zu, können Nachbarzeilen schneller Ladung verlieren und ein Bit kippt. So kann Software etwas verändern, auf das sie keinen Zugriff hat.",
+ mit:"Speicher mit Fehlerkorrektur (ECC), kürzere Auffrischintervalle, Schutz in der Speichersteuerung. Für ein RAG-Lab praktisch irrelevant, für das Verständnis aber der Boden des Schichtenmodells.",who:"Hersteller"}
+];
+function bitsOf(v,w){const s=v.toString(2).padStart(w,"0").slice(-w);return `<div class="bits">${s.split("").map((c,i)=>`<i class="${i<Math.max(0,w-32)?"hi":"lo"}">${c}</i>`).join("")}</div>`}
+function lab(){
+ const n=BigInt(Math.max(0,Math.floor(+(S.bn===undefined?1398102:S.bn)))),d=BigInt(Math.max(1,Math.floor(+(S.bd||768)))),b=BigInt(Math.max(1,Math.floor(+(S.bb||4))));
+ const M=1n<<32n,ex=n*d*b,w=ex%M,over=ex>=M,thr=M/(d*b)+1n;
+ return `<div class="lab"><div class="row"><div><label>Anzahl Vektoren n</label><input id="bn" type="number" value="${n}"></div><div><label>Dimension d</label><input id="bd" type="number" value="${d}"></div><div><label>Bytes je Wert</label><input id="bb" type="number" value="${b}"></div></div>
+ <div class="res">Benötigt (exakt): <code>${ex.toLocaleString("de-DE")} Byte</code> (${(Number(ex)/1073741824).toFixed(3)} GiB)<br>Als 32-Bit-Zahl gerechnet: <code>${w.toLocaleString("de-DE")} Byte</code> ${over?`<span class="bad">Überlauf: der Wert ist übergelaufen</span>`:`<span class="okk">kein Überlauf</span>`}<br>${over?`Wird mit dem übergelaufenen Wert reserviert und mit dem exakten geschrieben, fehlen <code>${(ex-w).toLocaleString("de-DE")} Byte</code>: Schreiben außerhalb des Puffers (CWE-787).`:`Der Wert passt in 32 Bit. Erst ab n = <code>${thr.toLocaleString("de-DE")}</code> läuft es bei diesen Parametern über.`}
+ <br>Kleinstes n mit Überlauf bei d=${d}, ${b} Byte: <code>${thr.toLocaleString("de-DE")}</code></div>
+ <p class="note">Unteres Ende der Bits (32 Bit): grün zählt, rot wäre das abgeschnittene obere Ende.</p>${bitsOf(ex,over?40:32)}<p class="note nar">Lehrbeispiel zur Fehlerklasse (Ganzzahlüberlauf, dann Schreiben außerhalb des Puffers). Es ist nicht der Code von pgvector oder einem anderen Produkt. Zahlenbeispiel: 768 Dimensionen sind der Wert, den nomic-embed-text laut RAG-NIMBF liefert. Gegenmaßnahme: 64-Bit-Größen und geprüfte Multiplikation.</p></div>`}
+function rD(){
+ const i=+(S.ly===undefined?4:S.ly),l=LAY[i];
+ let h=`<p class="note nar">Von oben nach unten: Je tiefer die Schicht, desto früher entsteht ein Fehler und desto weiter wirkt er nach oben. Klick auf eine Schicht zeigt Funktionsweise, Fehlerklasse, Beispiele und Gegenmaßnahme.</p><h4>Schichtenmodell eines RAG-Systems<span class="bd own">eigene Darstellung</span></h4><div class="stk">${LAY.map((x,k)=>`<div class="ly ${k===i?"on":""}" data-ly="${k}"><span class="no">${LAY.length-k}</span><div><b>${e(x.n)}</b><span>${e(x.s)}</span></div><em>${e(x.who)}</em></div>`).join("")}</div>`;
+ h+=`<h4>${e(l.n)}</h4><div class="ex2"><p>${e(l.what)}</p></div><div class="cols" style="margin-top:12px"><div class="box bad"><h5>Typische Fehlerklasse</h5><p style="margin:0;font-size:14px">${e(l.cls)}</p><h5 style="margin-top:12px">Beispiele und Belege</h5>${l.ex.map(v=>`<div class="th" style="border:0;padding:4px 0"><span class="tg ${v[0]}">${e(EVL[v[0]])}</span> ${e(v[1])}</div>`).join("")}</div><div class="box good"><h5>Gegenmaßnahme auf dieser Schicht</h5><p style="margin:0;font-size:14px;line-height:1.55">${e(l.mit)}</p><h5 style="margin-top:12px">Zuständig</h5><p style="margin:0;font-size:14px">${e(l.who)}</p></div></div>`;
+ h+=ACC.noteBox("layer-"+i,l.n);h+=`<h4>Byte-Labor: wie ein Überlauf entsteht<span class="bd own">eigene Rechnung</span></h4>${lab()}`;
+ $("v16").innerHTML=h;
+ document.querySelectorAll("[data-ly]").forEach(x=>x.onclick=()=>{S.ly=+x.dataset.ly;sv();rD()});
+ ["bn","bd","bb"].forEach(k=>{const x=$(k);if(x)x.onchange=()=>{S[k]=x.value;sv();rD()}});
+}
+
+const DEC=[["09.12.","Titel und Beschreibung (EN) freigegeben: Security Aspects of Retrieval-Augmented Generation (and MCP), Threat Modeling, Pentest, Mitigation"],["09.12.","Zwei Stränge am gleichen Ziel: LLM vor ARTEX geschaltet (A) und manuell (B). Der Mensch versteht, die KI erledigt das Aufwendige"],["09.12.","MCP kommt erst, wenn der Kern steht, im Titel in Klammern"],["09.12.","Zitierstil IEEE. Gliederung vorläufig, wird mit dem Stand der Fachliteratur angepasst"],["09.12.","Fokus: Sicherheit von RAG bis auf Bit- und Byte-Ebene, mit Hardware-Prinzipien"],["09.12.","Forschungsfrage bleibt bewusst offen, bis Literatur und Threat Model stehen"],["09.12.","Werkzeug als kompilierte C#-App für Windows und Linux, nicht Python"]];
+function weeklyActivity(){const J=window.JOURNEY;if(!J)return null;const today=new Date(),N=12,b=new Array(N).fill(0);J.commits.forEach(c=>{const d=new Date(c.date+"T00:00:00Z"),w=Math.floor((today-d)/(7*86400000));if(w>=0&&w<N)b[N-1-w]++});return b}
+function bilanz(){
+ const nS=Object.keys(SRC2).filter(k=>SRC2[k][2]!=="fehlt").length,nG=Object.values(SRC2).filter(s=>s[2]==="fehlt").length,nP=Object.values(SRC2).filter(s=>s[2]==="geprüft").length;
+ const nTh=ECO.reduce((a,n)=>a+n.th.length,0),J=window.JOURNEY,nc=J?J.commits.length:0,nr=J?new Set(J.commits.map(c=>c.repo)).size:0;
+ const ER=[["09.12.","Vorgaben des Betreuers erfasst und als Anforderungen mit Abdeckung abgebildet"],["09.12.","CVE-Inventar zu Vektordatenbanken: 44 Einträge, 7 davon Speicherfehler"],["09.12.","Methodennotiz KI gegen manuellen Pentest: 39 Quellen, 6 von 6 Stichproben am Original bestätigt"],["09.12.","Literaturkarte: "+nS+" Quellen den sieben PASTA-Stufen und beiden Strängen zugeordnet, "+nG+" Lücken sichtbar"],["09.12.","Ökosystem-Karte: "+ECO.length+" Komponenten, "+nTh+" Bedrohungen mit Belegtyp und Gegenmaßnahme"],["09.12.","Technik-Tiefe: neun Schichten vom DRAM bis zur Lieferkette, Byte-Labor zum Ganzzahlüberlauf"]];
+ const act=weeklyActivity();let chart="";
+ if(act){const mx=Math.max(1,...act),W=300,H=120,bw=18,g=6;chart=`<svg viewBox="0 0 ${W} ${H+22}" role="img" aria-label="Commits je Woche, letzte zwölf Wochen">`+act.map((v,i)=>{const hh=Math.round((H-14)*v/mx),x=i*(bw+g)+4;return `<g><title>Woche ${i+1} von 12: ${v} Commits</title><rect x="${x}" y="${H-hh}" width="${bw}" height="${Math.max(hh,v?2:1)}" fill="${v?"var(--acc)":"var(--line)"}"/>${v?`<text x="${x+bw/2}" y="${H-hh-4}" text-anchor="middle" font-size="9" fill="var(--mute)">${v}</text>`:""}</g>`}).join("")+`<line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="var(--line-strong)"/><text x="4" y="${H+14}" font-size="9" fill="var(--mute)">vor 12 Wochen</text><text x="${W-4}" y="${H+14}" text-anchor="end" font-size="9" fill="var(--mute)">diese Woche</text></svg>`}
+ return `<div class="bl"><section><h4>Beschlossen</h4><ul>${DEC.map(d=>`<li><time>${d[0]}</time><span>${e(d[1])}</span></li>`).join("")}</ul></section><section><h4>Geliefert</h4><ul>${ER.map(d=>`<li><time>${d[0]}</time><span>${e(d[1])}</span></li>`).join("")}</ul></section><section><h4>Aktivität</h4>${J?`<div class="num">${nc}</div><div class="sm">Commits in ${nr} Repos seit Oktober, laut Git-Verlauf</div>${chart}<div class="sm">Quellenstand: ${nP} Zahlen am Original bestätigt, ${nS} Quellen erfasst. Der Fortschritt der Schritte unten ist niedrig, weil bisher Recherche, Entscheidungen und Werkzeuge entstanden sind, aber noch kein abgehaktes Teilziel.</div>`:`<p class="sm">Kein Journal-Index geladen.</p>`}</section></div>`}
+
+const ACC={};window.ACC=ACC;
+const slugOf=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80)||"x";
+ACC.slug=slugOf;
+ACC.md=function(src){
+ const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ const inl=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>").replace(/\[\[([^\]]+)\]\]/g,'<span class="wl">$1</span>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ const L=String(src||"").split(/\r?\n/);let o="",i=0,list=null;
+ const close=()=>{if(list){o+="</"+list+">";list=null}};
+ while(i<L.length){const l=L[i];
+  if(/^```/.test(l)){close();let b=[];i++;while(i<L.length&&!/^```/.test(L[i])){b.push(L[i]);i++}o+="<pre><code>"+esc(b.join("\n"))+"</code></pre>";i++;continue}
+  let m;
+  if((m=l.match(/^(#{1,3})\s+(.*)$/))){close();o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`}
+  else if(/^\s*([-*])\s+/.test(l)){if(list!=="ul"){close();o+="<ul>";list="ul"}o+="<li>"+inl(l.replace(/^\s*[-*]\s+/,""))+"</li>"}
+  else if(/^\s*\d+\.\s+/.test(l)){if(list!=="ol"){close();o+="<ol>";list="ol"}o+="<li>"+inl(l.replace(/^\s*\d+\.\s+/,""))+"</li>"}
+  else if(/^>\s?/.test(l)){close();o+="<blockquote>"+inl(l.replace(/^>\s?/,""))+"</blockquote>"}
+  else if(/^---+\s*$/.test(l)){close();o+="<hr>"}
+  else if(l.trim()===""){close()}
+  else{close();o+="<p>"+inl(l)+"</p>"}
+  i++}
+ close();return o};
+ACC.notes=()=>(S.notes=S.notes||{});
+ACC.noteBox=function(id,title){
+ const n=ACC.notes()[id]||{},t=n.t||"",k=slugOf(id);
+ return `<details class="nb" ${t?"open":""}><summary>Notiz: ${e(title)}<small>${t?t.length+" Zeichen":"leer"}${n.saved?" · abgeheftet "+n.saved:""}${n.disc&&!n.done?" · für die Runde markiert":""}</small></summary><div class="nbi"><div class="nbt"><button type="button" data-nbv="${e(id)}">Vorschau</button><label><input type="checkbox" data-nbd="${e(id)}" ${n.disc?"checked":""}> für die Runde markieren</label><button type="button" data-nbs="${e(id)}">In den Vault abheften</button></div><textarea data-nb="${e(id)}" data-nbt="${e(title)}" placeholder="Markdown: # Überschrift, - Liste, **fett**, [[Verweis]]">${e(t)}</textarea><div class="nbp hide" id="nbp-${k}"></div></div></details>`};
+ACC.noteFile=function(id){const n=ACC.notes()[id];return "---\nid: "+id+"\ntitle: "+(n.title||id)+"\nupdated: "+new Date(n.u||Date.now()).toISOString().slice(0,10)+"\ntags: [notiz]\n---\n# "+(n.title||id)+"\n\n"+(n.t||"")+"\n"};
+ACC.saveFile=function(path,text,cb){if(!SRVOK){alert("Abheften geht nur mit der App (accelerator), nicht aus einer Datei.");return}fetch("/api/file",{method:"POST",headers:{"X-App":"thesis-desk","Content-Type":"application/json"},body:JSON.stringify({path,text})}).then(r=>r.json()).then(d=>{if(d&&d.ok&&cb)cb()}).catch(()=>alert("Abheften fehlgeschlagen."))};
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset.nb){const id=t.dataset.nb,n=ACC.notes()[id]||{};n.t=t.value;n.title=t.dataset.nbt||n.title;n.u=Date.now();ACC.notes()[id]=n;sv()}});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&t.dataset.nbd){const id=t.dataset.nbd,n=ACC.notes()[id]||{t:"",title:id};n.disc=t.checked;if(t.checked)n.done=false;n.u=Date.now();ACC.notes()[id]=n;sv()}});
+document.addEventListener("click",ev=>{const t=ev.target;if(!t.dataset)return;
+ if(t.dataset.nbv){const k=slugOf(t.dataset.nbv),box=document.getElementById("nbp-"+k),ta=t.closest(".nb").querySelector("textarea");if(box){box.classList.toggle("hide");box.innerHTML=ACC.md(ta.value);box.classList.add("mdv")}}
+ if(t.dataset.nbs){const id=t.dataset.nbs,n=ACC.notes()[id];if(!n)return;ACC.saveFile("notes/"+slugOf(id)+".md",ACC.noteFile(id),()=>{n.saved=new Date().toISOString().slice(0,10);sv();t.textContent="Abgeheftet"})}});
+function rN(){
+ const N=ACC.notes(),ids=Object.keys(N).filter(k=>(N[k].t||"").trim()),q=(S.nq||"").toLowerCase();
+ const list=ids.filter(k=>!q||(N[k].title+" "+N[k].t).toLowerCase().includes(q)).sort((a,b)=>(N[b].u||0)-(N[a].u||0));
+ let h=`<p class="note nar">Alles, was du an einer Stelle der Arbeit notierst, landet hier. Notizen sind Markdown und können in den Vault abgeheftet werden (Ordner notes/). Markierte Notizen erscheinen in der Besprechung.</p><div class="ls"><input id="nq" placeholder="Notizen durchsuchen" value="${e(S.nq||"")}"></div><p class="note">${ids.length} Notizen, ${ids.filter(k=>N[k].disc&&!N[k].done).length} für die Runde markiert, ${ids.filter(k=>N[k].saved).length} abgeheftet.</p><div class="nl">`;
+ h+=list.map(k=>`<div class="nli ${N[k].disc&&!N[k].done?"disc":""}"><h5>${e(N[k].title||k)}</h5><small>${new Date(N[k].u||0).toISOString().slice(0,10)} · ${(N[k].t||"").length} Zeichen</small>${ACC.noteBox(k,N[k].title||k)}</div>`).join("")||`<p class="note">Noch keine Notizen. Öffne irgendwo in der Seite eine Notiz-Box und schreibe los.</p>`;
+ $("v17").innerHTML=h+"</div>";
+ $("nq").oninput=()=>{S.nq=$("nq").value;sv();rN()};
+}
+function meetMd(m){return "---\ndate: "+m.date+"\ntitle: Besprechung "+m.date+" "+(m.topic||"")+"\nwho: "+(m.who||"")+"\ntags: [besprechung]\n---\n# Besprechung "+m.date+": "+(m.topic||"")+"\n\nTeilnehmer: "+(m.who||"")+"\n\n## Agenda\n"+(m.agenda||"")+"\n\n## Notizen\n"+(m.notes||"")+"\n\n## Beschlüsse\n"+(m.dec||"")+"\n\n## Aufgaben\n"+(m.todo||"")+"\n"}
+function rMt(){
+ const M=S.meet=S.meet||[],N=ACC.notes(),disc=Object.keys(N).filter(k=>N[k].disc&&!N[k].done&&(N[k].t||"").trim());
+ let h=`<p class="note nar">Vor der Runde: Notizen markieren. In der Runde: Agenda, Notizen, Beschlüsse und Aufgaben festhalten. Danach abheften (Ordner meetings/ im Vault). Besprochene Notizen werden aus der Liste genommen.</p><h4>Zu besprechen (${disc.length})</h4>${disc.map(k=>`<div class="nli disc"><h5>${e(N[k].title||k)}</h5><div class="mdv">${ACC.md((N[k].t||"").slice(0,500))}</div></div>`).join("")||'<p class="note">Nichts markiert.</p>'}<h4>Neue Besprechung</h4><div class="mt3"><div class="in"><div class="row"><div><label>Datum</label><input type="date" id="md0" value="${new Date().toISOString().slice(0,10)}"></div><div><label>Thema</label><input type="text" id="mt0"></div></div><label>Teilnehmer</label><input type="text" id="mw0"><button class="chip sel" id="mnew" style="margin-top:12px;border-left-color:var(--acc)">Besprechung anlegen und markierte Notizen übernehmen</button></div></div><h4>Besprechungen (${M.length})</h4>`;
+ h+=M.slice().reverse().map((m,ri)=>{const i=M.length-1-ri;return `<details class="mt3" ${i===M.length-1?"open":""}><summary>${e(m.date)} · ${e(m.topic||"ohne Thema")}${m.filed?" · abgeheftet":""}</summary><div class="in"><label>Teilnehmer</label><input type="text" data-mf="who" data-mi="${i}" value="${e(m.who||"")}"><label>Agenda (Markdown)</label><textarea data-mf="agenda" data-mi="${i}">${e(m.agenda||"")}</textarea><label>Notizen (Markdown)</label><textarea data-mf="notes" data-mi="${i}">${e(m.notes||"")}</textarea><label>Beschlüsse (eine Zeile je Beschluss)</label><textarea data-mf="dec" data-mi="${i}">${e(m.dec||"")}</textarea><label>Aufgaben (eine Zeile je Aufgabe, mit Wer und Bis wann)</label><textarea data-mf="todo" data-mi="${i}">${e(m.todo||"")}</textarea><p><button class="chip" data-mfile="${i}" style="border-left-color:var(--acc)">In den Vault abheften</button> <button class="chip" data-mdel="${i}" style="border-left-color:var(--mute)">Löschen</button></p></div></details>`}).join("")||'<p class="note">Noch keine Besprechung.</p>';
+ $("v18").innerHTML=h;
+ $("mnew").onclick=()=>{const m={date:$("md0").value,topic:$("mt0").value,who:$("mw0").value,agenda:disc.map(k=>"- "+(N[k].title||k)).join("\n"),notes:disc.map(k=>"## "+(N[k].title||k)+"\n"+(N[k].t||"")).join("\n\n"),dec:"",todo:""};disc.forEach(k=>{N[k].done=true});M.push(m);sv();rMt()};
+ document.querySelectorAll("[data-mf]").forEach(x=>x.oninput=()=>{M[+x.dataset.mi][x.dataset.mf]=x.value;sv()});
+ document.querySelectorAll("[data-mfile]").forEach(b=>b.onclick=()=>{const m=M[+b.dataset.mfile];ACC.saveFile("meetings/"+m.date+"-"+slugOf(m.topic||"besprechung")+".md",meetMd(m),()=>{m.filed=true;sv();rMt()})});
+ document.querySelectorAll("[data-mdel]").forEach(b=>b.onclick=()=>{if(confirm("Besprechung löschen?")){M.splice(+b.dataset.mdel,1);sv();rMt()}});
+}
+const TABS=[
+["v15","Lagebild",rA,"Wo stehen wir? Ampel je Bereich, Aufgabenplan und Zeitschätzung. Klick öffnet die nächste Ebene.","BA-Space"],
+["v0","Start",r0,"Überblick, Fortschritt und die Vorgaben des Betreuers.","BA-Space"],
+["v16","Technik-Tiefe",rD,"Vom Bit zum Unternehmen: Schichtenmodell, Fehlerklassen, Gegenmaßnahmen und ein Byte-Labor.","Verstehen"],
+["v7","Literatur",rL,"Welche Quellen zu welchem PASTA-Schritt und zu welchem Pentest-Strang gehören, und wo noch Lücken sind.","Recherche"],
+["v11","Puzzle",rP,"Passagen aus Papers und grauer Literatur festhalten und Kapiteln zuordnen. Leere Kapitel sind Lücken.","Recherche"],
+["v12","Glossar",rG,"Abkürzungen ausgeschrieben.","Recherche"],
+["v6","Journey",rJ,"Zeitplan und Board der Pakete.","Planung"],
+["v1","Schritte",r1,"Jedes Paket in kleine, abhakbare Schritte.","Planung"],
+["v13","Ökosystem",rE,"Welche Komponenten gibt es, wo sitzen Bedrohungen, was ist real belegt, was ist noch offen.","Experiment"],
+["v14","Kompetenzkarte",rK,"Wo stehe ich im manuellen Pentesting und wohin will ich.","Experiment"],
+["v10","Messung",rM,"Läufe erfassen, Metriken für KI und manuellen Pentest vergleichen, SOC-Protokolle erzeugen.","Experiment"],
+["v17","Notizen",rN,"Alle Notizen an einem Ort, durchsuchbar, abheftbar.","Journal"],
+["v18","Besprechung",rMt,"Die Runde vorbereiten, festhalten und abheften.","Journal"],
+["v9","Tagebuch",rT,"Was wann in welchem Repo gemacht wurde, Notizen aus docs/tagebuch (Obsidian-tauglich) und die Themenkarte.","Journal"],
+["v2","Gliederung",r2,"Aufbau der Arbeit (vorläufiges Schema, wird angepasst).","Schreiben"],
+["v5","Abbildungen",r5,"Diagramme, Skizzenblock und Abbildungsplan mit Quellenideen.","Schreiben"],
+["v4","Sammlung",r4,"Ideen, Quellen und Fragen sammeln und als Markdown exportieren.","Schreiben"],
+["v8","Betreuer-Ansicht",rB,"Stand der Arbeit auf einer Seite, nur für die BA: zum Besprechen und Ausdrucken.","Betreuer"]];
+const ICONS=[
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 2.5l5.5 5v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M6 14.5V9.5h4v5"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L2 5.2 8 8.4l6-3.2z"/><path d="M2 8l6 3.2L14 8"/><path d="M2 10.8L8 14l6-3.2"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8.5a1.2 1.2 0 0 0-1.2-1.2H2z"/><path d="M14 3.5H9.5A1.5 1.5 0 0 0 8 5v8.5a1.2 1.2 0 0 1 1.2-1.2H14z"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5.2" height="5.2" rx="1"/><rect x="8.8" y="2" width="5.2" height="5.2" rx="1"/><rect x="2" y="8.8" width="5.2" height="5.2" rx="1"/><path d="M8.8 11.4h5.2M11.4 8.8v5.2"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h9.5a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.2 8.2l2 2 3.6-3.8"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.2" r="1.7"/><circle cx="3.2" cy="12" r="1.7"/><circle cx="12.8" cy="12" r="1.7"/><path d="M7 4.7L4.1 10.4M9 4.7l2.9 5.7M5 12h6"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.8"/><circle cx="8" cy="8" r=".7" fill="currentColor"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13.5h12"/><rect x="3.2" y="8" width="2.4" height="5.5" rx=".5"/><rect x="6.8" y="4.5" width="2.4" height="9" rx=".5"/><rect x="10.4" y="6.5" width="2.4" height="7" rx=".5"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.8V8l2.2 1.5"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h10M5.5 7h7.5M5.5 10.5h7.5M3 13.5h10"/><circle cx="3" cy="7" r=".8" fill="currentColor"/><circle cx="3" cy="10.5" r=".8" fill="currentColor"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><circle cx="5.5" cy="6" r="1.1"/><path d="M2.5 12l3.3-3.2 2.4 2.2 2.2-2.6 3.1 3.6"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2l1.6-6h7.8l1.6 6v3.3a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M2.5 9.2h3.3l1 1.6h2.4l1-1.6h3.3"/></svg>',
+ '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.2" cy="5.2" r="2.2"/><path d="M2.2 13.5c0-2.2 1.8-3.6 4-3.6s4 1.4 4 3.6"/><path d="M10.8 7.8l1.3 1.3 2.4-2.6"/></svg>'
+];
+const THK="baTheme",SUN_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>',MOON_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z"/></svg>';
+function applyTheme(t){document.documentElement.dataset.theme=t;const b=$("theme-toggle");if(b){b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.textContent=t==="dark"?"Hell":"Dunkel"}}
+applyTheme(localStorage.getItem(THK)==="dark"?"dark":"light");
+if($("theme-toggle"))$("theme-toggle").onclick=()=>{const nx=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem(THK,nx);applyTheme(nx)};
+(window.EXT||[]).forEach(x=>{const i=x.after?TABS.findIndex(t=>t[1]===x.after):-1,row=[x.view,x.label,x.fn,x.desc||"",x.group||"Weitere"];if(i>=0)TABS.splice(i+1,0,row);else TABS.push(row)});
+TABS.forEach(t=>{if(!document.getElementById(t[0])){const d=document.createElement("div");d.id=t[0];d.className="hide";document.querySelector("main.main").appendChild(d)}});
+let side="",gl="";TABS.forEach((t,i)=>{if(t[4]!==gl){gl=t[4];side+=`<div class="g">${gl}</div>`}side+=`<a data-t="${i}"><span>${t[1]}</span></a>`});
+$("side").innerHTML=side;$("stand").textContent="Stand "+new Date().toISOString().slice(0,10);
+function show(i){S.last=i;sv();TABS.forEach((t,j)=>{$(t[0]).classList.toggle("hide",j!==i)});document.querySelectorAll("#side a").forEach((b,j)=>b.classList.toggle("on",j===i));
+ rCur();$("pgt").textContent=TABS[i][1];$("tdesc").textContent=TABS[i][3];$("crumb").textContent="BA-Space"+(TABS[i][4]==="BA-Space"?"":" / "+TABS[i][4])+" / "+TABS[i][1];TABS[i][2]();
+ const hs=[...document.querySelectorAll("#"+TABS[i][0]+" h4, #"+TABS[i][0]+" .ch2")];hs.forEach((x,k)=>x.id="hd"+k);
+ $("toc").innerHTML=hs.length>1?"<b>Auf dieser Seite</b>"+hs.map((x,k)=>`<a data-h="hd${k}">${e(x.textContent)}</a>`).join(""):"";
+ document.querySelectorAll("#toc a").forEach(a=>a.onclick=()=>{const t=document.getElementById(a.dataset.h);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})}
+document.querySelectorAll("#side a").forEach((b,i)=>b.onclick=()=>{show(i);window.scrollTo&&window.scrollTo(0,0)});
+$("prt").onclick=()=>window.print();
+function sIndex(){const x=[],go=v=>TABS.findIndex(t=>t[0]===v);
+ Object.keys(SRC2).forEach(k=>{const s=SRC2[k];x.push({k:"Quelle",t:s[0],s:s[1]+" · "+s[2]+" · "+s[3],i:go("v7")})});
+ MS.forEach(m=>{x.push({k:"Paket",t:m[0]+" "+m[1],s:m[3]+" "+m[6],i:go("v1")});m[4].forEach(t=>{x.push({k:"Schritt",t:t[0],s:m[0]+" "+t[1]+" "+(t[2]?t[2].steps.join(" ")+" "+t[2].out:""),i:go("v1")})})});
+ CH.forEach(c=>x.push({k:"Gliederung",t:c[0],s:c[1],i:go("v2")}));
+ FIG.forEach(f=>x.push({k:"Abbildung",t:f[0]+" "+f[1],s:f[3]+" "+f[4],i:go("v5")}));
+ REQ.forEach(r=>x.push({k:"Vorgabe",t:r[0],s:r[1].join(" "),i:go("v0")}));
+ BQ.forEach(q=>x.push({k:"Frage",t:q,s:"",i:go("v8")}));
+ (S.coll||[]).forEach(c=>x.push({k:"Sammlung",t:c.t,s:c.c,i:go("v4")}));
+ jItems().forEach(j=>x.push({k:j.k,t:j.t,s:j.r+" "+j.tp.join(" "),i:go("v9")}));
+ return x}
+function sRun(){const q=$("q").value.trim().toLowerCase(),box=$("qr");if(q.length<2){box.classList.add("hide");return}
+ const w=q.split(/ +/),r=sIndex().filter(x=>{const t=(x.t+" "+x.s).toLowerCase();return w.every(a=>t.includes(a))}).slice(0,14);
+ box.innerHTML=r.length?r.map((x,n)=>`<a data-r="${n}"><b>${e(x.t.slice(0,110))}</b><small>${e(x.k)} · ${e(TABS[x.i][1])}</small></a>`).join(""):`<a>Nichts gefunden</a>`;box.classList.remove("hide");
+ document.querySelectorAll("#qr a[data-r]").forEach(a=>a.onclick=()=>{box.classList.add("hide");show(r[+a.dataset.r].i)})}
+$("q").oninput=sRun;$("q").onfocus=sRun;
+
+function boot(){const hp=location.hash.slice(1).split("-");if(hp[1])S.area=hp[1];show(Math.min(TABS.length-1,Math.max(0,hp[0]!==""&&!isNaN(parseInt(hp[0]))?parseInt(hp[0]):(+S.last||0))));
+document.addEventListener&&document.addEventListener("keydown",ev=>{if(ev.key==="/"&&document.activeElement&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){ev.preventDefault();$("q").focus()}});}
+if(SRVOK&&window.fetch){fetch("/api/state").then(r=>r.json()).then(d=>{if(d&&d.ts&&d.ts>(S.ts||0)){S=d;localStorage.setItem(K,JSON.stringify(S))}}).catch(()=>{}).then(boot)}else boot();
+</script>
+</body>
+</html>
