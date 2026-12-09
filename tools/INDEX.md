@@ -48,3 +48,5 @@ Hängt davon ab, was du wiederholt brauchst. Nichts davon ist verschoben oder ge
 | Optional | `ads_enrich.py` | Venue/Peer-Check per NASA ADS, ungetestet, braucht `ADS_API_TOKEN`. |
 
 Vorschlag (noch nicht umgesetzt, bitte bestätigen): die Zeilen "Einmalig" und "Erledigt" nach `tools/archiv/` legen und die Pfade in `INDEX.md` und `app/` nachziehen.
+| `tools/build_journey.py` | Kern. Indexiert Git-Verlauf der BA-Repos und docs/tagebuch/*.md nach docs/data/journey.js für die Seite docs/meilensteine.html (Tagebuch, Themenkarte, Suche). Nur lesend. |
+| `tools/export_data.py` | Kern. Exportiert Papers (aus `paper_ratings.xlsx`) und das CVE-Inventar (aus `methodik/03_analyse/vektordb_cves.md`) nach `docs/data/` für den Accelerator. Nur lesend. |

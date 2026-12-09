@@ -1,0 +1,4 @@
+{
+  "repos": [".", "../red-protocol", "../../github/Enterprise_RAG_Blueprint"],
+  "diary": "docs/tagebuch"
+}

@@ -2,3 +2,8 @@
 .venv/
 __pycache__/
 cache/
+
+# Accelerator: persoenlicher Arbeitsstand
+.accelerator/state.json
+# Accelerator: erzeugte Datendateien (neu erzeugen mit tools/export_data.py und tools/build_journey.py)
+docs/data/
