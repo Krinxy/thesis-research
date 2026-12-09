@@ -1,0 +1,20 @@
+@startuml arbeitsteilung
+title Arbeitsteilung Mensch und KI im Pentest (Strang A und B)
+skinparam shadowing false
+|Mensch|
+start
+:Bedrohung und Hypothese aus dem Threat Model\n(versteht, wonach gesucht wird);
+|KI|
+:Aufwendiges erledigen: Recon, Enumeration,\nPayload-Läufe, Fuzz-Auswertung;
+|Mensch|
+:Treffer prüfen: wahr oder falsch positiv,\nUrsache (CWE) verstehen;
+|KI|
+:Variationen und Re-Test automatisch wiederholen;
+|Mensch|
+:Mitigation bewerten und festlegen;
+stop
+note right
+Strang B (nur Mensch) läuft als Vergleich
+am gleichen Ziel mit gleicher Zeit.
+end note
+@enduml

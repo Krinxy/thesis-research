@@ -1,0 +1,27 @@
+@startuml dfd_referenzarchitektur
+title DFD Referenzarchitektur mit Vertrauensgrenzen (Entwurf, MCP geplant)
+skinparam shadowing false
+actor Nutzer
+rectangle "TB1: Nutzer zu Anwendung" {
+  [Frontend :8501] as FE
+}
+rectangle "TB2: Anwendung zu Datenhaltung" {
+  [Chain API :8000] as CH
+  [Loader API :8002] as LO
+  database "Vector Store (Chroma)" as VS
+  database "MinIO :9000" as MI
+  [LLM] as LLM
+}
+rectangle "TB3: Agent zu MCP und extern (geplant)" #eeeeee {
+  [MCP-Server] as MCP
+  [Externe Tools/APIs] as EXT
+}
+Nutzer --> FE
+FE --> CH
+CH --> VS : Retrieval
+CH --> LLM
+LO --> MI
+LO --> VS : Indexierung
+CH ..> MCP : geplant
+MCP ..> EXT : geplant
+@enduml
