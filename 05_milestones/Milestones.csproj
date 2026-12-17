@@ -4,18 +4,20 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
-    <AssemblyName>accelerator</AssemblyName>
+    <AssemblyName>milestones</AssemblyName>
     <InvariantGlobalization>true</InvariantGlobalization>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Old reference copy of the security block, already merged into Program.cs. Safe to delete. -->
     <EmbeddedResource Include="wwwroot/index.html" LogicalName="index.html" />
-    <EmbeddedResource Include="wwwroot/accelerator.css" LogicalName="accelerator.css" Condition="Exists('wwwroot/accelerator.css')" />
-    <EmbeddedResource Include="wwwroot/assets/layers-sprite.png" LogicalName="layers-sprite.png" />
+    <EmbeddedResource Include="wwwroot/milestones.css" LogicalName="milestones.css" Condition="Exists('wwwroot/milestones.css')" />
     <EmbeddedResource Include="wwwroot/data/papers.js" LogicalName="data.papers.js" Condition="Exists('wwwroot/data/papers.js')" />
     <EmbeddedResource Include="wwwroot/data/cves.js" LogicalName="data.cves.js" Condition="Exists('wwwroot/data/cves.js')" />
     <EmbeddedResource Include="wwwroot/m/*.js" LogicalName="m.%(Filename)%(Extension)" />
+    <!-- Images: LogicalName img.<dir>.<file> (the Windows backslash in RecursiveDir is turned into a dot). -->
+    <EmbeddedResource Include="wwwroot/img/**/*" LogicalName="img.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
