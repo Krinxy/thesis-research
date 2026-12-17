@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <AssemblyName>accelerator</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot/index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="wwwroot/accelerator.css" LogicalName="accelerator.css" Condition="Exists('wwwroot/accelerator.css')" />
+    <EmbeddedResource Include="wwwroot/assets/layers-sprite.png" LogicalName="layers-sprite.png" />
+    <EmbeddedResource Include="wwwroot/data/papers.js" LogicalName="data.papers.js" Condition="Exists('wwwroot/data/papers.js')" />
+    <EmbeddedResource Include="wwwroot/data/cves.js" LogicalName="data.cves.js" Condition="Exists('wwwroot/data/cves.js')" />
+    <EmbeddedResource Include="wwwroot/m/*.js" LogicalName="m.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

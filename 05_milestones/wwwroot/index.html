@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BA Meilensteine</title>
+<title>Accelerator</title>
 <style>
 :root{
   --bg:#f7f8fa;
@@ -168,7 +168,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc-solid);cursor
 /* Top Bar */
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-sm)}
 .logo{background:var(--acc-solid);color:var(--acc-solid-ink);font:700 12px/1 var(--font-sans);padding:6px 9px;border-radius:var(--rad-sm);letter-spacing:.06em;flex-shrink:0}
-.tt1{font:600 14.5px/1.2 var(--font-serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.tt1{font:600 14.5px/1.2 var(--font-sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
 .cs{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);flex-shrink:0}
 .cs label{white-space:nowrap}
 .cs select{max-width:210px;min-height:38px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:4px 10px;font-size:13px;background:var(--surface);cursor:pointer}
@@ -189,8 +189,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc-solid);cursor
 /* 3-Column Confluence App Shell */
 .app{display:grid;grid-template-columns:256px minmax(0,1fr) 216px;min-height:calc(100vh - 56px)}
 .side{border-right:1px solid var(--line);background:var(--surface-alt);padding:16px 12px 32px;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
-.side .g{font:700 11px/1.2 var(--font-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 12px 6px}
-.side .g:first-child{margin-top:4px}
+.side .g{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;text-align:left;font:700 11px/1.2 var(--font-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 4px;padding:8px 12px;cursor:pointer;border-radius:var(--rad-sm)}
+.side .g:first-child{margin-top:0}
+.side .g:hover{color:var(--ink);background:var(--surface-hover)}
+.side .g .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .14s}
+.side .g[aria-expanded="false"] .chev{transform:rotate(-45deg)}
 .side a{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;margin:2px 0;border-radius:var(--rad-sm);color:var(--ink-2);font-size:14px;font-weight:450;cursor:pointer;text-decoration:none;transition:background .14s,color .14s,box-shadow .14s}
 .side a .nav-ico{width:16px;height:16px;flex-shrink:0;opacity:.76;transition:opacity .14s}
 .side a:hover{background:var(--surface-hover);color:var(--ink);text-decoration:none}
@@ -200,7 +203,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc-solid);cursor
 
 .main{padding:28px 44px 96px;min-width:0;max-width:1160px}
 .crumb{font-size:12.5px;color:var(--mute);letter-spacing:.01em}
-.pgt{font:700 30px/1.22 var(--font-serif);margin:6px 0 6px;color:var(--ink);letter-spacing:-.015em}
+.pgt{font:650 28px/1.22 var(--font-sans);margin:6px 0 6px;color:var(--ink);letter-spacing:-.025em}
 #tdesc{margin:0 0 24px}
 
 .toc{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:28px 16px;border-left:1px solid var(--line);font-size:12.5px}
@@ -213,7 +216,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc-solid);cursor
 
 /* Headings inside Views */
 .ov h4,.main h4,.ch2{margin:28px 0 10px;font:700 12px/1.3 var(--font-sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding-bottom:6px;border-bottom:1px solid var(--line)}
-.ttl{font:600 22px/1.32 var(--font-serif);margin:0 0 8px;color:var(--ink)}
+.ttl{font:600 20px/1.35 var(--font-sans);margin:0 0 8px;color:var(--ink)}
 .ov ul{margin:8px 0 0;padding-left:20px}.ov li{margin:4px 0;line-height:1.6}
 
 /* Shared Cards, Badges & Interactive Buttons */
@@ -247,8 +250,8 @@ button{transition:background .14s,border-color .14s,box-shadow .14s,transform .1
 
 
 /* Lagebild: Manager Table & Area Grid */
-.mgr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);padding:16px 20px;margin:0 0 22px;box-shadow:var(--sh-sm);overflow-x:auto}
-.mgr h3{margin:0 0 10px;font:600 18px/1.3 var(--font-serif);color:var(--ink)}
+.mgr{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:16px 20px;margin:0 0 22px;overflow-x:auto}
+.mgr h3{margin:0 0 10px;font:600 17px/1.3 var(--font-sans);color:var(--ink)}
 .mgr table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}
 .mgr td{border-top:1px solid var(--line);padding:10px;vertical-align:middle}
 .mgr tr:hover td{background:var(--surface-hover)}
@@ -260,10 +263,10 @@ button{transition:background .14s,border-color .14s,box-shadow .14s,transform .1
 .who.b{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
 
 .ar{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin:12px 0 24px}
-.ac{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--neut-bd);border-radius:var(--rad);padding:18px 20px;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s,border-color .15s}
-.ac:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--line-strong)}
+.ac{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;cursor:pointer;transition:background .15s,border-color .15s}
+.ac:hover{background:var(--surface-hover);border-color:var(--line-strong)}
 .ac.g{border-top-color:var(--ok)}.ac.y{border-top-color:var(--warn)}.ac.r{border-top-color:var(--err)}.ac.n{border-top-color:var(--neut-bd);border-top-style:dashed}
-.ac h3{margin:0 0 8px;font:600 18.5px/1.28 var(--font-serif);color:var(--ink)}
+.ac h3{margin:0 0 8px;font:600 17px/1.3 var(--font-sans);color:var(--ink)}
 .ac .sub2{margin-bottom:10px}
 .ac .kv{font-size:13.5px;margin:6px 0;line-height:1.5;color:var(--ink-2)}
 .ac .kv b{color:var(--mute);font-weight:600;margin-right:6px}
@@ -279,8 +282,8 @@ button{transition:background .14s,border-color .14s,box-shadow .14s,transform .1
 .box ul{margin:0;padding-left:18px}.box li{margin:6px 0;font-size:14px;line-height:1.55}
 .box.bad{border-left:4px solid var(--err)}.box.good{border-left:4px solid var(--ok)}
 
-.dc{border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--surface);border-radius:var(--rad);padding:16px 20px;margin:0 0 20px;box-shadow:var(--sh-sm)}
-.dc h3{margin:0 0 4px;font:600 18.5px/1.3 var(--font-serif);color:var(--ink)}
+.dc{border:1px solid var(--line);background:var(--surface);border-radius:var(--rad);padding:16px 20px;margin:0 0 20px}
+.dc h3{margin:0 0 4px;font:600 17px/1.3 var(--font-sans);color:var(--ink)}
 .dc p{margin:0 0 10px;color:var(--mute);font-size:13.5px}
 .dc ol{margin:0;padding-left:20px}.dc li{margin:7px 0;font-size:14px;line-height:1.55}.dc li b{color:var(--acc)}
 .why{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:14px 20px;margin:0 0 18px;font-size:14px;box-shadow:var(--sh-sm)}
@@ -479,13 +482,18 @@ svg[role=img]{max-width:100%;height:auto;display:block}
 
 /* Gliederung, Sammlung, Betreuer */
 .ch{border-bottom:1px solid var(--line);padding:18px 0}
-.ch h3{margin:0 0 4px;font:600 17px/1.3 var(--font-serif);color:var(--ink)}
+.ch h3{margin:0 0 4px;font:600 16px/1.35 var(--font-sans);color:var(--ink)}
 .ch p{margin:0 0 8px;color:var(--mute);font-size:13.5px}
 .ch textarea,.bt textarea{width:100%;min-height:64px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:10px 12px;font-size:14px;line-height:1.55;background:var(--surface);resize:vertical}
 .bt textarea{min-height:92px}
 .coll{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .coll input[type=text]{flex:1;min-width:220px;min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:7px 11px;background:var(--surface)}
 .coll select{min-height:40px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--rad-sm);padding:6px 10px}
+.task-form input[type=date]{min-height:40px;border:1px solid var(--line-strong);border-radius:var(--rad-sm);padding:6px 10px;background:var(--surface)}
+.task-form button{min-height:40px}
+.task-row.done label{text-decoration:line-through;color:var(--mute)}
+.task-row .task-delete{border:0;background:transparent;color:var(--mute);cursor:pointer;padding:6px 8px;border-radius:var(--rad-sm)}
+.task-row .task-delete:hover{background:var(--err-bg);color:var(--err)}
 .fl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .it{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .it .c{font-size:11.5px;font-weight:600;color:var(--acc);background:var(--acc-soft);border:1px solid var(--line);border-radius:12px;padding:3px 10px;white-space:nowrap}
@@ -505,7 +513,7 @@ svg[role=img]{max-width:100%;height:auto;display:block}
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:10px}
-  .side .g{flex-basis:100%;margin:10px 6px 2px}
+  .side .g{flex-basis:100%;margin:8px 0 2px}
   .side a{padding:6px 10px}
   .main{padding:20px 16px 64px}
   .cards,.kp,.kb{grid-template-columns:1fr}
@@ -523,9 +531,10 @@ svg[role=img]{max-width:100%;height:auto;display:block}
 .nl{display:grid;grid-template-columns:1fr;gap:0}.nli{border-bottom:1px solid var(--line);padding:10px 0}.nli h5{margin:0 0 2px;font-size:14px}.nli small{color:var(--mute)}.disc{border-left:4px solid var(--acc);padding-left:12px}
 .mt3{border:1px solid var(--line-strong);border-radius:var(--rad);background:var(--surface);margin:12px 0}.mt3>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}.mt3>summary::-webkit-details-marker{display:none}.mt3 .in{padding:0 16px 16px}.mt3 label{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}.mt3 input[type=text],.mt3 input[type=date],.mt3 textarea{width:100%;border:1px solid var(--line-strong);border-radius:4px;padding:7px 9px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}.mt3 textarea{min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:13px}.mt3 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px}
 </style>
+<link rel="stylesheet" href="/assets/accelerator.css">
 </head>
 <body>
-<header class="top"><span class="logo">BA</span><span class="tt1">Threat Modeling für RAG-Systeme</span><span class="cs"><label for="cur">Ich arbeite an</label><select id="cur"></select></span><span class="sr"><input id="q" type="search" placeholder="Suchen: Quellen, Schritte, Tagebuch ..." autocomplete="off"><div class="qr hide" id="qr"></div></span><span class="stand" id="stand"></span><button class="pb" id="theme-toggle" type="button" title="Hell/Dunkel umschalten" aria-pressed="false"></button><button class="pb" id="prt">Drucken / PDF</button></header>
+<header class="top"><a class="logo" href="#start" aria-label="arXiv – zur Startseite"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.75h9l5 5v11.5H5zM14 3.75v5h5M8 15h8M8 18h5"/><path d="m8 11 2 2 4-4"/></svg><span>arXiv</span></a><span class="tt1">Projektzentrale</span><span class="sr"><input id="q" type="search" placeholder="Suchen: Quellen, Schritte, Tagebuch ..." autocomplete="off"><div class="qr hide" id="qr"></div></span><span class="stand" id="stand"></span><button class="pb" id="theme-toggle" type="button" title="Hell/Dunkel umschalten" aria-pressed="false"></button><button class="pb" id="prt">Drucken / PDF</button></header>
 <div class="app">
 <nav class="side" id="side"></nav>
 <main class="main"><div class="crumb" id="crumb"></div><h2 class="pgt" id="pgt"></h2><p class="sub" id="tdesc"></p>
@@ -533,8 +542,12 @@ svg[role=img]{max-width:100%;height:auto;display:block}
 </main>
 <aside class="toc" id="toc"></aside>
 </div>
-<script src="data/journey.js"></script><script src="data/papers.js"></script><script src="data/cves.js"></script>
-<script src="m/papers.js"></script><script src="m/cves.js"></script><script src="m/threats.js"></script>
+<script src="/data/journey.js"></script>
+<script src="/data/papers.js"></script>
+<script src="/data/cves.js"></script>
+<script src="/assets/modules/papers.js"></script>
+<script src="/assets/modules/cves.js"></script>
+
 <script>
 const PH={D1:["Discover","divergent: breit sammeln","Kap. 2 Grundlagen, Kap. 3 Verwandte Arbeiten"],D2:["Define","konvergent: Problem schärfen","Abstract, Kap. 1 Einleitung"],D3:["Develop","divergent: Lösungswege bauen und testen","Kap. 4 Methodik, Kap. 5 Umsetzung"],D4:["Deliver","konvergent: belegen, abschliessen","Kap. 5 Ergebnisse, Kap. 6 Grenzen, Kap. 7 Fazit"]};
 const MS=[
@@ -1192,41 +1205,65 @@ const FIG=[
 ["A10","Mitigation-Übersicht: Finding, Maßnahme, Re-Test-Ergebnis","Kap. 5.3","red-protocol/protocol/mitigations/","eigene Läufe"]
 ];
 const SRC=["Jede Abbildung entsteht aus einem Skript im Repo (Vorlage: red-protocol/writing/plots.py, scientific_palette.py), nicht von Hand.","Jede Abbildung hat Beschriftung, Quelle und Datei der Rohdaten.","Statistik: Anzahl, Spanne und Unsicherheit angeben; bei kleinen Fallzahlen keine Prozente ohne n.","Jede Quelle in Zotero, Metadaten verifiziert (verify.md); Webquellen mit Abrufdatum.","Eigene Funde als FIND-xxx mit Run-Protokoll, nie nur im Text behauptet."];
-const K="baMS";let S=JSON.parse(localStorage.getItem(K)||"{}");if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}
+const K="accelerator.copy.state.v1";let S=JSON.parse(localStorage.getItem(K)||"{}");if(S.v!==2){Object.keys(S).forEach(k=>{if(/^M\d+$/.test(k))delete S[k]});S.v=2}
 let pushT=null;const SRVOK=location.protocol.startsWith("http");
 function push(){if(!SRVOK)return;clearTimeout(pushT);pushT=setTimeout(()=>{fetch("/api/state",{method:"POST",headers:{"X-App":"thesis-desk","Content-Type":"application/json"},body:JSON.stringify(S)}).catch(()=>{})},400)}
 const sv=()=>{S.ts=Date.now();localStorage.setItem(K,JSON.stringify(S));push()};
 const $=i=>document.getElementById(i);
 const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function r0(){
- const st=[["1","Define Objectives","M3"],["2","Define Technical Scope","M4"],["3","Application Decomposition","M4"],["4","Threat Analysis","M2"],["5","Vulnerability and Weaknesses Analysis","M2"],["6","Attack Modeling","M5"],["7","Risk and Impact Analysis","M6"]];
- $("v0").innerHTML=whyPanel()+drPanel()+curBanner()+r3()+`<div class="ov"><p class="ttl">Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, AI-Assisted and Manual Penetration Testing, and Mitigation Strategies</p>
- <p class="sub">Arbeitstitel, vom Autor freigegeben. Bachelorarbeit, Gliederung nach KIT-Pyramide, Zitierstil IEEE.</p>
- <h4>Worum es geht</h4><ul><li>KI-Tools beschleunigen das Finden von Schwachstellen.</li><li>Vektor-DBs und andere RAG-Komponenten tauchen schon in CVEs auf.</li><li>Früh verstehen und mitigieren, damit es nicht systemisch wird wie früher SQL-Injection.</li><li>Threat Model eines lokalen Enterprise-RAG (API, Loader, Frontend, Vektor-DB, ggf. MCP) nach PASTA.</li><li>Je Finding: Mitigation beschreiben und per Re-Test prüfen.</li></ul>
- <h4>Zwei Handlungsstränge</h4><ul><li>Mensch: versteht, wonach gesucht wird (Hypothese, Ursache, Bewertung).</li><li>KI (Strang A): ein LLM wird vor das Pentest-Werkzeug (ARTEX) geschaltet, plant, automatisiert und wertet aus; erledigt das Aufwendige, alles protokolliert.</li><li>Manuell (Strang B): gleiches Ziel, gleiche Zeit, als Vergleich im Lab-Notizbuch.</li><li>Ergebnis: Arbeitsteilung und Vergleich A gegen B, Mitigation je Finding.</li></ul>
- <h4>PASTA und Meilensteine</h4>${st.map(s=>`<div class="st"><span>${s[0]}</span><span>${s[1]}</span><span>${s[2]}</span></div>`).join("")}
- <h4>Vorgehen</h4><ul><li>Double Diamond: Discover (M1, M2), Define (M3), Develop (M4, M5), Deliver (M6 bis M8).</li><li>Nur lokales Lab, Scope vorher schriftlich.</li><li>Jede Aussage mit Quelle, jede Zahl aus Daten, jede Abbildung aus einem Skript.</li></ul>
- <h4>Offene Entscheidungen</h4>${OPEN.map((o,i)=>`<div class="task"><input type="checkbox" id="q${i}" data-q="q${i}" ${S["q"+i]?"checked":""}><label for="q${i}">${e(o)}</label></div>`).join("")}<h4>Stand der Evidenz</h4><ul><li>CVE-Inventar: 7 von 44 Einträgen Speicherfehler, Auth/Authz überwiegt. Hypothese entsprechend abschwächen.</li><li>KI gegen manuell: Studien vorhanden, keine für Vektor-DB-Stacks. Stichprobe 6 von 6 bestätigt.</li></ul></div><p class="note"><b>Ich darf vorbereiten, du gibst frei:</b> Zotero-Push (erst Dry-Run), Commits, Push auf main. Tests nur lokal.</p><button class="rst" id="rst">Alles zurücksetzen</button>`;
+ const total=stat(MS.map(m=>m[0])),pc=total[1]?Math.round(100*total[0]/total[1]):0;
+ const own=(S.userTasks||[]).filter(x=>!x.done),planned=MGR.map((x,i)=>({x,i})).filter(v=>!S["mg"+v.i]&&v.x[2]==="Diese Woche"),next=nextMilestoneInfo();
+ const upcoming=own.length?own.slice(0,3).map(x=>'<li><span class="start-task-dot"></span><span>'+e(x.title)+'</span></li>').join(""):planned.slice(0,3).map(v=>'<li><span class="start-task-dot"></span><span>'+e(v.x[0])+'</span><small>'+e(v.x[2])+'</small></li>').join("");
+ const open=OPEN.map((o,i)=>'<label class="start-decision"><input type="checkbox" id="q'+i+'" data-q="q'+i+'" '+(S["q"+i]?"checked":"")+'><span>'+e(o)+'</span></label>').join("");
+ const steps=[["v1","Meilensteine","Von Arbeitspaket bis Einzelschritt"],["v6","Journey","Zeiträume und Board"],["v7","Literatur","Quellen und Beleglücken"],["v16","Technik-Tiefe","Schicht für Schicht verstehen"]];
+ const milestone=next?'<section class="start-milestone"><div class="start-milestone-head"><div><span class="start-kicker">ALS NÄCHSTES AN DER REIHE</span><h3>'+e(next.m[0])+' · '+e(next.m[1])+'</h3><p>'+e(next.phase)+' · '+e(next.m[3])+'</p></div><div class="start-milestone-progress"><strong>'+next.done+'<small> / '+next.total+'</small></strong><span>Einzelschritte erledigt</span></div></div><div class="start-milestone-bar"><i style="width:'+next.percent+'%"></i></div><div class="start-pipeline"><div><small>MEILENSTEIN</small><b>'+e(next.m[0])+'</b></div><span aria-hidden="true">→</span><div><small>ARBEITSPAKETE</small><b>'+next.packages+'</b></div><span aria-hidden="true">→</span><div><small>EINZELSCHRITTE</small><b>'+next.total+'</b></div><span aria-hidden="true">→</span><div><small>ABNAHME</small><b>Eingabe · Ergebnis · Kriterium</b></div></div><div class="start-milestone-next"><div><span class="start-kicker">JETZT WEITER MIT</span><b>'+e(next.workTitle)+'</b>'+(next.granular?'<small>Erster Einzelschritt: '+e(next.granular)+'</small>':'')+'</div><button type="button" class="go" data-start-milestone>Meilenstein öffnen <span aria-hidden="true">→</span></button></div></section>':'<section class="start-milestone"><span class="start-kicker">MEILENSTEINE</span><h3>Alle aktiven Meilensteine sind abgeschlossen</h3><button type="button" class="start-secondary" data-start-go="v1">Meilensteinübersicht öffnen</button></section>';
+ $("v0").innerHTML='<div class="start-page"><section class="start-hero"><span class="start-kicker">BACHELORARBEIT · PROJEKTZENTRALE</span><h2>Threat Modeling für RAG-Systeme</h2><p>Ein lokales Enterprise-RAG wird nach PASTA analysiert. KI-gestützter und manueller Pentest vergleichen sich am selben Ziel; bestätigte Findings werden mitigiert und erneut getestet.</p></section>'+
+ milestone+
+ '<div class="start-summary"><article><span>Gesamtfortschritt</span><strong>'+pc+' %</strong><small>'+total[0]+' von '+total[1]+' Einzelschritten</small></article><article><span>Eigene Aufgaben</span><strong>'+own.length+'</strong><small>noch offen</small></article><article><span>Arbeitsbereiche</span><strong>'+AREAS.length+'</strong><small>Status und nächste Aktion je Bereich</small></article></div>'+
+ '<section class="start-section"><div class="start-section-head"><div><span class="start-kicker">DIESE WOCHE</span><h3>Nächste Aufgaben</h3></div><button type="button" class="start-link" data-start-go="v15">Aufgaben ansehen →</button></div><ul class="start-next-list">'+(upcoming||'<li class="start-empty">Keine Aufgaben für diese Woche hinterlegt.</li>')+'</ul></section>'+
+ '<section class="start-section"><div class="start-section-head"><div><span class="start-kicker">SCHNELLZUGRIFF</span><h3>Weiterarbeiten</h3></div></div><div class="start-shortcuts">'+steps.map(x=>'<button type="button" data-start-go="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><i aria-hidden="true">→</i></button>').join("")+'</div></section>'+
+ '<details class="start-details"><summary><span>Vorgehen und Rahmen</span><small>PASTA · zwei Teststränge · lokales Lab</small></summary><div class="start-detail-grid"><article><h4>Methodik</h4><p>Double Diamond: breit recherchieren, den Scope definieren, im Lab entwickeln und Findings mit Belegen abschließen. PASTA führt von Geschäftszielen bis zur Risiko- und Auswirkungsanalyse.</p></article><article><h4>Vergleich</h4><p>Strang A nutzt ein LLM vor dem Pentest-Werkzeug. Strang B prüft dasselbe Ziel manuell. Gleicher Scope und gleiche Zeit machen die Ergebnisse vergleichbar.</p></article><article><h4>Sicherheitsrahmen</h4><p>Tests laufen nur im lokalen Lab mit vorher schriftlich festgelegtem Scope. Eine Mitigation gilt erst nach einem Re-Test mit derselben Payload als belegt.</p></article></div></details>'+
+ '<details class="start-details"><summary><span>Offene Entscheidungen</span><small>'+OPEN.filter((_,i)=>!S["q"+i]).length+' offen</small></summary><div class="start-decisions">'+open+'</div></details>'+
+ '<details class="start-details"><summary><span>Arbeitstitel und Evidenzhinweise</span><small>Hintergrund</small></summary><div class="start-detail-grid"><article class="start-wide"><h4>Freigegebener Arbeitstitel</h4><p>Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, AI-Assisted and Manual Penetration Testing, and Mitigation Strategies</p></article><article><h4>Forschungsfrage</h4><p>Bleibt bewusst offen, bis Literatur und Threat Model ausreichend stehen.</p></article><article><h4>Belege</h4><p>Eigene Messungen, geprüfte Primärquellen und externe Daten werden in der App getrennt markiert.</p></article></div></details>'+
+ '<details class="start-details start-maintenance"><summary><span>Datenverwaltung</span><small>Zurücksetzen</small></summary><div class="start-maintenance-content"><p>Setzt den lokalen Arbeitsstand dieser Kopie zurück.</p><button class="rst" id="rst">Arbeitsstand zurücksetzen</button></div></details></div>';
  document.querySelectorAll("[data-q]").forEach(x=>x.onchange=()=>{S[x.dataset.q]=x.checked;sv()});
- $("rst").onclick=()=>{if(confirm("Alles zurücksetzen?")){S={};sv();show(0)}};
+ document.querySelectorAll("[data-start-go]").forEach(x=>x.onclick=()=>show(TABS.findIndex(t=>t[0]===x.dataset.startGo)));
+ document.querySelectorAll("[data-start-milestone]").forEach(x=>x.onclick=()=>{if(!next)return;S["o"+next.m[0]]=true;if(next.item&&next.item[2])S["o"+keyOf(next.m,next.itemIndex)]=true;sv();show(TABS.findIndex(t=>t[0]==="v1"))});
+ $("rst").onclick=()=>{if(confirm("Den lokalen Arbeitsstand dieser Kopie zurücksetzen?")){S={};sv();show(TABS.findIndex(t=>t[0]==="v0"))}};
+ rCur();
 }
 const keyOf=(m,i,j)=>m[0]+i+(j===undefined?"":"_"+j);
 const leaves=m=>m[4].flatMap((t,i)=>t[2]?t[2].steps.map((_,j)=>keyOf(m,i,j)):[keyOf(m,i)]);
+const TICKET_FIB=[1,2,3,5,8,13,21];
+const TICKET_DAYS={1:[1,1],2:[1,2],3:[2,3],5:[3,5],8:[5,8],13:[8,13],21:[13,21]};
+function ticketMeta(k){S.tickets=S.tickets||{};return S.tickets[k]||(S.tickets[k]={})}
+function ticketAddWorkdays(s,n){let d=pd(s),count=0;while(count<n){const day=d.getUTCDay();if(day!==0&&day!==6)count++;if(count<n)d=new Date(d.getTime()+DAY)}return iso(d)}
+function ticketDayText(points){const r=TICKET_DAYS[points];return r?r[0]===r[1]?r[0]+" Arbeitstag":r[0]+"-"+r[1]+" Arbeitstage":"Noch nicht gesch\u00e4tzt"}
 function r1(){
- let a=0,d=0;MS.forEach(m=>leaves(m).forEach(k=>{a++;if(S[k])d++}));
- let h=`<div class="prog"><span>${d} / ${a}</span><div class="bar"><i style="width:${100*d/a}%"></i></div></div>`;
- let ph="";MS.forEach(m=>{const lv=leaves(m),n=lv.filter(k=>S[k]).length;
-  if(m[2]!==ph){ph=m[2];const q=PH[ph];h+=`<div class="ph"><b>${q[0]}</b> <span>${q[1]}</span><em>${q[2]}</em></div>`}
-  h+=`<details ${S["o"+m[0]]?"open":""} data-o="${m[0]}"><summary><span class="id">${m[0]}</span><span class="t">${e(m[1])}</span><span class="n">${n}/${lv.length}</span></summary><div class="in"><p class="goal">${e(m[3])}</p>`;
-  m[4].forEach((t,i)=>{const x=t[2];
-   if(!x){h+=`<div class="task"><input type="checkbox" id="${keyOf(m,i)}" data-k="${keyOf(m,i)}" ${S[keyOf(m,i)]?"checked":""}><label for="${keyOf(m,i)}">${e(t[0])}<small>${e(t[1])}</small></label></div>`;return}
-   const dn=x.steps.filter((_,j)=>S[keyOf(m,i,j)]).length;
-   h+=`<details class="tk" ${S["o"+keyOf(m,i)]?"open":""} data-o="${keyOf(m,i)}"><summary><span class="tt">${e(t[0])}<small>${e(t[1])}</small></span><span class="n">${dn}/${x.steps.length}</span></summary><div class="tb">${x.steps.map((s,j)=>`<div class="task"><input type="checkbox" id="${keyOf(m,i,j)}" data-k="${keyOf(m,i,j)}" ${S[keyOf(m,i,j)]?"checked":""}><label for="${keyOf(m,i,j)}">${e(s)}</label></div>`).join("")}<p class="mt"><b>Eingabe</b> ${e(x.in)}</p><p class="mt"><b>Ergebnis</b> ${e(x.out)}</p><p class="mt ok"><b>Fertig, wenn</b> ${e(x.done)}</p></div></details>`});
-  h+=`<div class="fin">Fertig, wenn: ${e(m[5])}</div><div class="bs">Baustein: ${e(m[6])}</div><div class="dl">Termin <input type="date" data-d="${m[0]}" value="${S["d"+m[0]]||""}"></div></div></details>`});
+ let all=0,done=0;MS.forEach(m=>leaves(m).forEach(k=>{all++;if(S[k])done++}));
+ let h=`<section class="ticket-intro"><div><span class="start-kicker">ARBEITSPLAN</span><h3>Meilensteine in umsetzbare Tickets zerlegen</h3><p>Jedes Arbeitspaket ist ein Ticket: Status, Aufwand in Fibonacci-Punkten, Tagesspanne und Abnahmekriterien. Kleine Tickets bleiben klein; grosse Tickets werden weiter zerlegt.</p></div><div class="ticket-progress"><b>${done}<small> / ${all}</small></b><span>Einzelschritte erledigt</span></div></section><div class="breakdown-guide" aria-label="Aufbau der Meilensteinplanung"><div><small>01</small><b>Meilenstein</b><span>Was soll erreicht sein?</span></div><i aria-hidden="true">&#8250;</i><div><small>02</small><b>Arbeitspaket</b><span>Welche zusammenh\u00e4ngende Arbeit f\u00fchrt dahin?</span></div><i aria-hidden="true">&#8250;</i><div><small>03</small><b>Einzelschritt</b><span>Was ist der n\u00e4chste konkrete Handgriff?</span></div><i aria-hidden="true">&#8250;</i><div><small>04</small><b>Abnahme</b><span>Woran erkennen wir das Ergebnis?</span></div></div><div class="ticket-scale"><b>Fibonacci-Aufwand</b><span>1 \u00b7 kurz</span><span>2 \u00b7 klein</span><span>3 \u00b7 mittel</span><span>5 \u00b7 gro\u00df</span><span>8+ \u00b7 weiter aufteilen</span><small>Tagesspannen sind grobe Arbeitstage, keine Zusage.</small></div><div class="prog"><span>${done} / ${all} Einzelschritte</span><div class="bar"><i style="width:${all?100*done/all:0}%"></i></div></div>`;
+ const defaultMilestone=nextMilestoneInfo()?.m[0];S.milestoneOpen=S.milestoneOpen||{};S.ticketOpen=S.ticketOpen||{};if(defaultMilestone&&!Object.keys(S.milestoneOpen).length)S.milestoneOpen[defaultMilestone]=true;if(defaultMilestone&&!Object.keys(S.ticketOpen).length)S.ticketOpen[defaultMilestone+":0"]=true;let phase="";MS.forEach(m=>{
+  const ls=leaves(m),n=ls.filter(k=>S[k]).length,mOpen=!!S.milestoneOpen[m[0]];
+  if(m[2]!==phase){phase=m[2];const q=PH[phase];h+=`<div class="ticket-phase"><b>${e(q[0])}</b><span>${e(q[1])}</span><small>${e(q[2])}</small></div>`}
+  h+=`<details class="milestone-ticket" ${mOpen?"open":""} data-o="${m[0]}"><summary><span class="ticket-code">${e(m[0])}</span><span class="ticket-title"><b>${e(m[1])}</b><small>${e(m[3])}</small></span><span class="ticket-count">${n}/${ls.length}</span></summary><div class="milestone-body"><div class="milestone-heading"><span>ARBEITSPAKETE</span><b>${m[4].length} Tickets</b></div>`;
+  m[4].forEach((t,i)=>{
+   const x=t[2],key=m[0]+":"+i,meta=ticketMeta(key),checks=x?x.steps.map((_,j)=>keyOf(m,i,j)):[keyOf(m,i)],checked=checks.filter(k=>S[k]).length,tOpen=!!S.ticketOpen[key];
+   const status=meta.status||(checked===checks.length?"done":checked?"doing":"todo"),points=meta.points||"",start=meta.start||"",end=start&&points?ticketAddWorkdays(start,TICKET_DAYS[points][1]):"";
+   const statusText={todo:"Offen",doing:"In Arbeit",review:"Pr\u00fcfen",done:"Fertig"}[status]||"Offen";
+   const opts=TICKET_FIB.map(v=>`<option value="${v}" ${String(points)===String(v)?"selected":""}>${v}${v===1?" Punkt":" Punkte"}</option>`).join("");
+   h+=`<details class="work-ticket" ${tOpen?"open":""} data-o="${keyOf(m,i)}" data-ticket-id="${key}"><summary><span class="ticket-key">${e(m[0])}-${String(i+1).padStart(2,"0")}</span><span class="work-ticket-name"><b>${e(t[0])}</b><small>${e(t[1])}</small></span><span class="ticket-status ${status}">${statusText}</span><span class="ticket-estimate">${points?points+" Punkte":"Sch\u00e4tzung offen"}</span><span class="ticket-checks">${checked}/${checks.length}</span></summary><div class="work-ticket-body"><div class="ticket-fields"><label>Status<select data-ticket-status="${key}"><option value="todo" ${status==="todo"?"selected":""}>Offen</option><option value="doing" ${status==="doing"?"selected":""}>In Arbeit</option><option value="review" ${status==="review"?"selected":""}>Pr\u00fcfen</option><option value="done" ${status==="done"?"selected":""}>Fertig</option></select></label><label>Aufwand<select data-ticket-points="${key}"><option value="">Noch nicht gesch\u00e4tzt</option>${opts}</select></label><div class="ticket-days"><small>Grobe Dauer</small><b>${ticketDayText(points)}</b><span>Arbeitstage</span></div><label>Geplanter Start<input type="date" data-ticket-start="${key}" value="${e(start)}"></label></div>${end?`<p class="ticket-window">Bei Start am ${fmtD(start)} liegt das grobe Ende zwischen ${fmtD(ticketAddWorkdays(start,TICKET_DAYS[points][0]))} und ${fmtD(end)}.</p>`:""}<div class="ticket-checklist">${x?x.steps.map((step,j)=>`<label class="ticket-step"><input type="checkbox" id="${keyOf(m,i,j)}" data-k="${keyOf(m,i,j)}" ${S[keyOf(m,i,j)]?"checked":""}><span>${e(step)}</span></label>`).join(""):`<label class="ticket-step"><input type="checkbox" id="${keyOf(m,i)}" data-k="${keyOf(m,i)}" ${S[keyOf(m,i)]?"checked":""}><span>${e(t[0])}</span></label>`}</div>${x?`<div class="ticket-acceptance"><div><small>EINGABE</small><p>${e(x.in)}</p></div><div><small>ERGEBNIS</small><p>${e(x.out)}</p></div><div><small>ABNAHME</small><p>${e(x.done)}</p></div></div>`:`<div class="ticket-acceptance"><div><small>ABNAHME</small><p>${e(t[1])}</p></div></div>`}</div></details>`;
+  });
+  const estimates=m[4].map((t,i)=>ticketMeta(m[0]+":"+i).points).filter(Boolean).map(Number),range=estimates.reduce((r,p)=>[r[0]+TICKET_DAYS[p][0],r[1]+TICKET_DAYS[p][1]],[0,0]);
+  h+=`<div class="milestone-footer"><div><b>Abnahme des Meilensteins</b><span>${e(m[5])}</span></div><div><b>Baustein</b><span>${e(m[6])}</span></div><label>Meilenstein-Termin<input type="date" data-d="${m[0]}" value="${S["d"+m[0]]||""}"></label><div class="milestone-total"><b>Tickets gesch\u00e4tzt</b><span>${estimates.length} von ${m[4].length}${estimates.length?" ? "+range[0]+"-"+range[1]+" Arbeitstage":""}</span></div></div></div></details>`;
+ });
  $("v1").innerHTML=h;
- document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{S[x.dataset.k]=x.checked;(S.log=S.log||[]).push([x.dataset.k,x.checked?1:-1,Date.now()]);sv();r1()});
+ document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{S[x.dataset.k]=x.checked;const card=x.closest(".work-ticket");if(card){const steps=[...card.querySelectorAll("[data-k]")],meta=ticketMeta(card.dataset.ticketId);if(steps.length&&steps.every(y=>y.checked))meta.status="done";else if(meta.status==="done")meta.status=steps.some(y=>y.checked)?"doing":"todo"};(S.log=S.log||[]).push([x.dataset.k,x.checked?1:-1,Date.now()]);sv();r1()});
  document.querySelectorAll("[data-d]").forEach(x=>x.onchange=()=>{S["d"+x.dataset.d]=x.value;sv()});
- document.querySelectorAll("details[data-o]").forEach(x=>x.ontoggle=()=>{S["o"+x.dataset.o]=x.open;sv()});
+ document.querySelectorAll("[data-ticket-status]").forEach(x=>x.onchange=()=>{const key=x.dataset.ticketStatus,meta=ticketMeta(key);meta.status=x.value;if(x.value==="done"){const card=x.closest(".work-ticket");card?.querySelectorAll("[data-k]").forEach(y=>{S[y.dataset.k]=true})};sv();r1()});
+ document.querySelectorAll("[data-ticket-points]").forEach(x=>x.onchange=()=>{ticketMeta(x.dataset.ticketPoints).points=x.value;sv();r1()});
+ document.querySelectorAll("[data-ticket-start]").forEach(x=>x.onchange=()=>{ticketMeta(x.dataset.ticketStart).start=x.value;sv();r1()});
+ document.querySelectorAll("details[data-o]").forEach(x=>x.ontoggle=()=>{if(x.classList.contains("work-ticket"))S.ticketOpen[x.dataset.ticketId]=x.open;else S.milestoneOpen[x.dataset.o]=x.open;sv()});
 }
 const REQ=[
 ["Systematische Literaturrecherche (wenig White, viel Grey Literature)",["M1","M2"]],
@@ -1241,6 +1278,13 @@ const REQ=[
 ];
 const PC={D1:"var(--ph-d1)",D2:"var(--ph-d2)",D3:"var(--ph-d3)",D4:"var(--ph-d4)"};
 function stat(ids){let a=0,d=0;MS.filter(m=>ids.includes(m[0])).forEach(m=>{const l=leaves(m);a+=l.length;d+=l.filter(k=>S[k]).length});return[d,a]}
+function nextMilestoneInfo(){
+ const m=MS.filter(x=>x[0]!=="MV").find(x=>{const [d,t]=stat([x[0]]);return t>d});
+ if(!m)return null;
+ const [done,total]=stat([m[0]]),itemIndex=m[4].findIndex((t,i)=>t[2]?t[2].steps.some((_,j)=>!S[keyOf(m,i,j)]):!S[keyOf(m,i)]);
+ const item=itemIndex>=0?m[4][itemIndex]:null,granular=item&&item[2]?item[2].steps.find((_,j)=>!S[keyOf(m,itemIndex,j)]):"";
+ return {m,done,total,percent:total?Math.round(done*100/total):0,packages:m[4].length,phase:PH[m[2]]?PH[m[2]][0]:"",itemIndex,item,workTitle:item?item[0]:"Meilenstein abschlie\u00dfen",granular};
+}
 function r3(){
  const all=stat(MS.map(m=>m[0])),done=MS.filter(m=>{const s=stat([m[0]]);return s[1]&&s[0]===s[1]}).length;
  let h=`<div class="cards"><div class="card"><b>${all[0]} / ${all[1]}</b><span>Schritte erledigt</span></div><div class="card"><b>${all[1]?Math.round(100*all[0]/all[1]):0} %</b><span>Gesamtfortschritt</span></div><div class="card"><b>${done} / ${MS.length}</b><span>Bausteine fertig</span></div></div>`;
@@ -1423,12 +1467,12 @@ function barsH(){const W=620,mx=20,rh=32;return `<svg viewBox="0 0 ${W} ${CLS.le
 function rL(){
  const leg=Object.keys(ST).map(k=>`<div><span class="sw" style="background:${ST[k][0]}"></span><b>${k}</b><small>${ST[k][1]}</small></div>`).join("");
  let h=`<div class="lm"><div class="leg">${leg}</div><p class="note nar"><span class="bd paper" style="margin:0">aus Paper</span> gestrichelt und grau: Daten Dritter, wir geben sie nur wieder. <span class="bd own" style="margin:0">eigene Daten</span> farbig und anklickbar: von uns erhoben oder ausgewertet.</p>`+lsPanel();
- h+=`<h4>Ausgangspunkt: das Problem und die Zeit</h4><div class="two"><div class="blk paperbox"><h5>CVEs je Veröffentlichungsjahr<span class="bd paper">aus dem Blog, Drittdaten</span></h5>${barsV()}<p>Quelle: ProjectDiscovery-Blog (vulnx-Daten). *2026 nur bis 3. Juni. Zuwachs laut Blog +32 % (2023 auf 2024), +23 % (2024 auf 2025). Störfaktor: Linux-Kernel-CNA (310 CVEs 2023, 4.362 in 2024). Drittquellen des Blogs sind nicht geprüft.</p><div class="chips">${chip("s22")}</div></div><div class="blk paperbox"><h5>Zeit bis zur Ausnutzung<span class="bd paper">aus dem Blog (Mandiant)</span></h5><table class="mt2"><tr><th>Zeitraum</th><th>Mittel in Tagen</th></tr><tr><td>2018/19</td><td>63</td></tr><tr><td>2020/21</td><td>44</td></tr><tr><td>2021/22</td><td>32</td></tr><tr><td>2023 (bereinigt)</td><td>5</td></tr><tr><td>2024, 2025</td><td>ca. -1, ca. -7 (Ausnutzung vor Patch)</td></tr></table><p>Aussage des Autors, nicht bewiesen: Die Kurve knickt mit KI ab. Wir nutzen das als Motivation und für Stufe 7 (Eintrittswahrscheinlichkeit), nicht als Beleg einer Ursache.</p></div></div>`;
+ h+=`<h4>Ausgangspunkt: das Problem und die Zeit</h4><div class="two"><div class="blk paperbox"><h5>CVEs je Veröffentlichungsjahr<span class="bd paper">aus dem Blog, Drittdaten</span></h5>${barsV()}<details class="library-context"><summary>Datenquelle und Einschränkungen</summary><p>Quelle: ProjectDiscovery-Blog (vulnx-Daten). *2026 nur bis 3. Juni. Zuwachs laut Blog +32 % (2023 auf 2024), +23 % (2024 auf 2025). Störfaktor: Linux-Kernel-CNA (310 CVEs 2023, 4.362 in 2024). Drittquellen des Blogs sind nicht geprüft.</p></details><div class="chips">${chip("s22")}</div></div><div class="blk paperbox"><h5>Zeit bis zur Ausnutzung<span class="bd paper">aus dem Blog (Mandiant)</span></h5><table class="mt2"><tr><th>Zeitraum</th><th>Mittel in Tagen</th></tr><tr><td>2018/19</td><td>63</td></tr><tr><td>2020/21</td><td>44</td></tr><tr><td>2021/22</td><td>32</td></tr><tr><td>2023 (bereinigt)</td><td>5</td></tr><tr><td>2024, 2025</td><td>ca. -1, ca. -7 (Ausnutzung vor Patch)</td></tr></table><details class="library-context"><summary>Interpretation und Grenzen</summary><p>Aussage des Autors, nicht bewiesen: Die Kurve knickt mit KI ab. Wir nutzen das als Motivation und für Stufe 7 (Eintrittswahrscheinlichkeit), nicht als Beleg einer Ursache.</p></details></div></div>`;
  h+=`<h4>Threat Model nach PASTA: Quellen je Schritt</h4>`+STG.map((g,i)=>`<div class="fr ${i===6?"last":""}"><div class="fs"><b>${g[0]} ${e(g[1])}</b><span>${e(g[2])}</span></div><div class="chips">${g[3].map(chip).join("")}</div></div>`).join("");
  h+=`<h4>Zwei Pentest-Stränge</h4><div class="two"><div class="blk"><h5>Strang A: AI Pentesting</h5><p>LLM-gesteuertes Tooling findet, was sonst ewig dauert. Mensch bewertet.</p><div class="chips">${AIP.map(chip).join("")}</div></div><div class="blk"><h5>Strang B: Manual Pentesting</h5><p>Mensch versteht, wonach gesucht wird: Hypothese, Code-Review, Fuzzing, ASan.</p><div class="chips">${MAN.map(chip).join("")}</div></div></div>`;
- h+=`<h4>Vom Fund zum Verzeichnis (CVE-Weg, Entwurf)</h4><div class="flow"><div>Fund und Beleg (PoC)</div><div>Meldung an Hersteller oder CNA</div><div>CVE-ID vergeben</div><div>NVD: CWE und CVSS</div><div>Fix und Advisory</div><div>Re-Test (unser Beleg)</div></div><p class="note">Ablauf aus Allgemeinwissen, Primärquellen fehlen noch (siehe Chip unten).</p><div class="chips">${chip("f1")}</div>`;
+ h+=`<h4>Vom Fund zum Verzeichnis (CVE-Weg, Entwurf)</h4><div class="flow"><div>Fund und Beleg (PoC)</div><div>Meldung an Hersteller oder CNA</div><div>CVE-ID vergeben</div><div>NVD: CWE und CVSS</div><div>Fix und Advisory</div><div>Re-Test (unser Beleg)</div></div><details class="library-context"><summary>Quellenlage zum CVE-Ablauf</summary><p>Ablauf aus Allgemeinwissen, Primärquellen fehlen noch (siehe Chip unten).</p></details><div class="chips">${chip("f1")}</div>`;
  h+=`<h4>Mitigation und Metriken</h4><div class="two"><div class="blk"><h5>Mitigation je Finding</h5><p>Ursache (CWE) benennen, Optionen (Konfiguration, Patch, Architektur), umsetzen, mit gleicher Payload erneut testen, Restrisiko bewerten.</p><div class="chips">${MIT.map(chip).join("")}</div></div><div class="blk"><h5>Metriken: selbst gegen mit KI</h5><table class="mt2"><tr><th>Metrik</th><th>Warum</th></tr><tr><td>Funde pro Stunde</td><td>Effizienz A gegen B</td></tr><tr><td>Wahr/falsch positiv</td><td>Qualität der KI-Funde</td></tr><tr><td>Zeit bis zum ersten Fund</td><td>Tempo</td></tr><tr><td>Kosten pro Stunde</td><td>Studie ARTEMIS: ca. 18 gegen 59 USD/h</td></tr><tr><td>Abdeckung</td><td>Breite der gefundenen Ziele</td></tr></table><div class="chips" style="margin-top:8px">${MET.map(chip).join("")}</div></div></div>`;
- h+=`<h4>Wo lagen die meisten Probleme?</h4><div class="two"><div class="blk ownbox"><h5>CVE-Klassen in Vektor-DBs (n=44)<span class="bd own">eigene Auswertung</span></h5>${barsH()}<p>Quelle: methodik/03_analyse/vektordb_cves.md, Agent-Lauf, Stichproben ausstehend. Stichwortsuche liefert nur eine Untergrenze.</p></div><div class="blk"><h5>Beobachtung und Hypothese</h5><p>Anwendungsebene (Auth/Authz, Path Traversal) überwiegt; Speicherfehler in nativen Komponenten sind 7 von 44. In der Integrationsschicht (LangChain4j, Spring AI) zählte der Agent 10 Injections, keine Speicherfehler.</p><p>Zu prüfen: Die Ursache liegt oft nicht in der Architektur, sondern in der Implementierung und im Modell selbst (zum Beispiel Backdoors im Generator, RAGLeak). Dazu gehört auch die Ebene unter der Software, etwa Hardware-Effekte wie Rowhammer. Das bleibt eine Idee ohne Beleg, bis eine Quelle gefunden ist.</p></div></div>`;
+ h+=`<h4>Wo lagen die meisten Probleme?</h4><div class="two"><div class="blk ownbox"><h5>CVE-Klassen in Vektor-DBs (n=44)<span class="bd own">eigene Auswertung</span></h5>${barsH()}<p>Quelle: methodik/03_analyse/vektordb_cves.md, Agent-Lauf, Stichproben ausstehend. Stichwortsuche liefert nur eine Untergrenze.</p></div><div class="blk"><h5>Beobachtung und Hypothese</h5><p>Anwendungsebene (Auth/Authz, Path Traversal) überwiegt; Speicherfehler in nativen Komponenten sind 7 von 44. In der Integrationsschicht (LangChain4j, Spring AI) zählte der Agent 10 Injections, keine Speicherfehler.</p><details class="library-context"><summary>Offene Hypothese · noch ohne Beleg</summary><p>Zu prüfen: Die Ursache liegt oft nicht in der Architektur, sondern in der Implementierung und im Modell selbst (zum Beispiel Backdoors im Generator, RAGLeak). Dazu gehört auch die Ebene unter der Software, etwa Hardware-Effekte wie Rowhammer. Das bleibt eine Idee ohne Beleg, bis eine Quelle gefunden ist.</p></details></div></div>`;
  const c=S.ls&&SRC2[S.ls];
  h+=`<div class="dp">${c?`<b>${e(c[0])}</b><br>${e(c[1])} · Status <b style="color:${ST[c[2]][0]}">${c[2]}</b><br>${e(c[3])}${c[4]?` <a href="${c[4]}" target="_blank" rel="noopener noreferrer">Link</a>`:""}`:`Quelle anklicken, dann steht hier, was sie ist, was sie belegt und wie weit sie geprüft ist.`}</div></div>`;
  $("v7").innerHTML=h;
@@ -1496,8 +1540,8 @@ function rM(){
 }
 
 const chs=()=>CH.concat(S.chx||[]);
-function curBanner(){const c=chs(),i=Math.min(+S.cur||0,c.length-1),pz=(S.ps||[]).filter(x=>x.ch===i).length;return `<div class="ban">Aktuelles Kapitel: <b>${e(c[i][0])}</b> · ${pz} Puzzleteile zugeordnet${pz?"":" (hier fehlt noch etwas)"}. Wechseln oben rechts im Dropdown.</div>`}
-function rCur(){const c=chs();$("cur").innerHTML=c.map((x,i)=>`<option value="${i}" ${(+S.cur||0)===i?"selected":""}>${e(x[0])}</option>`).join("");$("cur").onchange=()=>{S.cur=+$("cur").value;sv();rCurView()}}
+function curBanner(){const c=chs(),i=Math.min(+S.cur||0,c.length-1),pz=(S.ps||[]).filter(x=>x.ch===i).length;return `<div class="ban"><div class="focus-line"><label for="cur">Kapitel-Fokus</label><select id="cur"></select></div><b>Aktuelles Kapitel:</b> ${e(c[i][0])} · ${pz} Puzzleteile zugeordnet${pz?"":" (hier fehlt noch etwas)"}.</div>`}
+function rCur(){const el=$("cur");if(!el)return;const c=chs();el.innerHTML=c.map((x,i)=>`<option value="${i}" ${(+S.cur||0)===i?"selected":""}>${e(x[0])}</option>`).join("");el.onchange=()=>{S.cur=+el.value;sv();rCurView()}}
 function rCurView(){const cur=TABS.findIndex(t=>document.getElementById(t[0])&&!document.getElementById(t[0]).classList.contains("hide"));if(cur>=0&&TABS[cur][0]==="v0")r0()}
 function r2(){
  const c=chs();
@@ -1552,15 +1596,22 @@ const EDG=[["user","api"],["api","ret"],["ret","vs"],["ldr","vs"],["ldr","obj"],
 const EVL={cve:"echte CVE (Realwelt, Angabe ungeprüft)",paper:"Studie im Labor",idee:"Annahme oder Notiz",doc:"Anbieter-Dokumentation",wissen:"Allgemeinwissen, Quelle prüfen"};
 function ecoVal(n,m){if(m==="th")return n.th.length;if(m==="cve")return n.th.reduce((a,t)=>a+t.ev.filter(v=>v[0]==="cve").length,0);return n.th.filter(t=>!t.m).length}
 function rE(){
- const m=S.em||"th",sel=S.es||"vs",mx=Math.max(1,...ECO.map(n=>ecoVal(n,m)));
- const ec=v=>{const f=v/mx;const st=f===0?0:f<=.25?1:f<=.5?2:f<=.75?3:4;return{bg:`var(--eco-${st})`,ink:`var(--eco-${st}-ink)`}};
- const nb={},NW=244,NH=80,K=1.55;ECO.forEach(n=>{nb[n.id]=Object.assign({},n,{x:n.x*K,y:n.y*K})});
- let s=`<svg viewBox="0 0 1120 490" class="eco" role="img" aria-label="Ökosystem-Karte">${DEFS}`+EDG.map(g=>{const a=nb[g[0]],b=nb[g[1]];return ar(a.x+NW/2,a.y+NH/2,b.x+NW/2,b.y+NH/2,g[2])}).join("")+ECO.map(q=>{const n=nb[q.id],v=ecoVal(n,m),c=ec(v),dash=n.p==="später"||n.p==="P2/P3";return `<g data-en="${n.id}"><rect x="${n.x}" y="${n.y}" width="${NW}" height="${NH}" rx="10" fill="${c.bg}" stroke="${sel===n.id?"var(--ink)":dash?"var(--chart-paper-stroke)":"var(--acc)"}" stroke-width="${sel===n.id?3:1.5}" ${dash?'stroke-dasharray="5 3"':""}/><text x="${n.x+NW/2}" y="${n.y+33}" text-anchor="middle" font-size="17" font-weight="700" fill="${c.ink}">${e(SH[n.id]||n.n)}</text><text x="${n.x+NW/2}" y="${n.y+56}" text-anchor="middle" font-size="12.5" fill="${c.ink}" opacity=".88">${n.th.length} Bedrohungen · ${n.p}</text></g>`}).join("")+`</svg>`;
- const n=nb[sel],cv=n.th.reduce((a,t)=>a+t.ev.filter(v=>v[0]==="cve").length,0),gap=n.th.filter(t=>!t.m).length;
- let h=`<div class="tool"><span>Einfärben nach:</span>${[["th","Anzahl Bedrohungen"],["cve","Realwelt-Belege (CVE)"],["gap","Mitigation-Lücken"]].map(x=>`<button data-em="${x[0]}" class="${m===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${s}<p class="cap"><span class="bd own" style="margin:0 8px 0 0">eigene Karte</span>Abbildung: Ökosystem der Referenzarchitektur. Je dunkler, desto mehr. Gestrichelt: geplant oder nur analytisch (P2, P3). Klick auf eine Komponente zeigt Bedrohungen, Belege und Gegenmaßnahmen.</p>`;
- h+=`<h4>${e(n.n)}</h4><p class="note">${n.th.length} Bedrohungen, davon ${cv} mit echtem CVE als Beleg, ${gap} ohne Gegenmaßnahme. ${n.th.length?"":"Noch nicht modelliert: Das ist selbst eine Lücke im Threat Model."}</p>`+n.th.map(t=>`<div class="th"><b>${e(t.s)} (${e(STR[t.s])}): ${e(t.t)}</b>${t.ev.map(v=>`<span class="tg ${v[0]}" title="${e(EVL[v[0]])}">${e(EVL[v[0]])}</span>${e(v[1])}<br>`).join("")}<span class="mit ${t.m?"":"gap"}">${t.m?"Gegenmaßnahme: "+e(t.m):"Lücke: noch keine belegte Gegenmaßnahme."}</span></div>`).join("")+`<p class="note nar">Geht das auch in der echten Welt? Rot markierte Belege sind reale CVEs (laut Autor von ARTEX gefunden, NVD-Seiten noch nicht geprüft). Blaue sind Labor-Studien, grau sind Annahmen oder Notizen. Nur was rot oder mit Primärquelle belegt ist, zählt in der Arbeit als Realwelt-Beleg.</p>${ACC.noteBox("eco-"+sel,n.n)}`;
+ const metric=S.em||"th",sel=S.es||"vs",metrics=[
+  {id:"th",label:"Bedrohungen",unit:"Bedrohungen"},
+  {id:"cve",label:"CVE-Verweise",unit:"Verweise"},
+  {id:"gap",label:"Offene Gegenma\u00dfnahmen",unit:"offen"}
+ ],groups=[
+  {id:"P1",title:"1 \u00b7 Kernpfad",hint:"Im aktuellen Umfang der Referenzarchitektur"},
+  {id:"P2/P3",title:"2 \u00b7 Optionale Modell-APIs",hint:"Daten verlassen die lokale Umgebung"},
+  {id:"sp\u00e4ter",title:"3 \u00b7 Erweiterungen",hint:"MCP und externe Werkzeuge kommen sp\u00e4ter"}
+ ];
+ const selected=ECO.find(n=>n.id===sel)||ECO[0],desc={user:"Eingabe und Identität",api:"Anfragefluss und Orchestrierung",ret:"Vektorsuche und Kontextabruf",vs:"Index und Vektorhaltung",ldr:"Import und Segmentierung",llm:"Antwortgenerierung",obj:"Dateien und Quellmaterial",mcp:"Geplante Tool-Schnittstelle",ext:"Geplante externe Dienste",cloud:"Optionale gehostete Modellnutzung"},flow=["Nutzer","Frontend","Chain API","Retriever","Vector Store","Generator","Antwort"];
+ let h=`<section class="eco-intro"><div><span class="start-kicker">REFERENZARCHITEKTUR</span><h3>Ein RAG-System, drei Ausbau-Stufen</h3><p>Erst den lokalen Kern verstehen. Optionale Modell-APIs und MCP sind getrennt markiert, damit der geplante Umfang nicht mit dem bestehenden System verschwimmt.</p></div><div class="eco-total"><b>${ECO.length}</b><span>Komponenten</span></div></section><section class="eco-flow"><div class="eco-section-title"><b>Vereinfachter Anfrageweg</b><small>Orientierung \u00b7 kein vollst\u00e4ndiger Datenflussplan</small></div><div class="eco-flow-steps">${flow.map((x,i)=>`<span>${e(x)}</span>${i<flow.length-1?'<i aria-hidden="true">&#8250;</i>':''}`).join("")}</div><p>Dokumente gehen zus\u00e4tzlich \u00fcber Loader und Objektspeicher in den Index. Der Retriever liest daraus passende Abschnitte f\u00fcr den Generator.</p></section><div class="eco-metrics" role="group" aria-label="Kennzahl f\u00fcr Komponenten">${metrics.map(x=>`<button type="button" class="eco-metric ${metric===x.id?"active":""}" data-em="${x.id}" aria-pressed="${metric===x.id}"><span>${x.label}</span><small>${x.id==="th"?"Wie viele Threats?":x.id==="cve"?"Wie viele Inventarverweise?":"Wie viele ohne Ma\u00dfnahme?"}</small></button>`).join("")}</div>`;
+ groups.forEach(g=>{const nodes=ECO.filter(n=>n.p===g.id);h+=`<section class="eco-group"><header><div><h4>${g.title}</h4><p>${g.hint}</p></div><span>${nodes.length} ${nodes.length===1?"Komponente":"Komponenten"}</span></header><div class="eco-components">${nodes.map(n=>{const value=ecoVal(n,metric),active=n.id===selected.id;return `<button type="button" class="eco-component ${active?"selected":""} ${n.p!=="P1"?"planned":""}" data-en="${n.id}" aria-pressed="${active}"><span class="eco-component-main"><small>${n.p==="P1"?"KERN":n.p==="sp\u00e4ter"?"GEPLANT":n.p+" OPTIONAL"}</small><b>${e(n.n)}</b><span>${e(desc[n.id])}</span></span><span class="eco-component-count"><b>${value}</b><small>${metrics.find(x=>x.id===metric).unit}</small></span></button>`}).join("")}</div></section>`});
+ const cve=selected.th.reduce((a,t)=>a+t.ev.filter(v=>v[0]==="cve").length,0),gaps=selected.th.filter(t=>!t.m).length;
+ h+=`<section class="eco-detail"><header><div><span class="start-kicker">KOMPONENTE ${e(selected.p=== "P1"?"\u00b7 KERNUMFANG":"\u00b7 "+selected.p)}</span><h3>${e(selected.n)}</h3><p>${e(desc[selected.id])}</p></div><span class="eco-detail-count">${selected.th.length} Bedrohungen</span></header><div class="eco-summary"><span><b>${selected.th.length}</b> Threats erfasst</span><span><b>${cve}</b> CVE-Verweise, Original noch pr\u00fcfen</span><span><b>${gaps}</b> ohne dokumentierte Ma\u00dfnahme</span></div>${selected.th.length?`<div class="eco-threats">${selected.th.map(t=>`<article class="eco-threat"><div class="eco-threat-title"><span class="eco-str">${e(t.s)} \u00b7 ${e(STR[t.s])}</span><b>${e(t.t)}</b></div><div class="eco-evidence">${t.ev.length?t.ev.map(v=>`<span class="eco-evidence-item ${v[0]}"><b>${v[0]==="cve"?"CVE-Verweis":v[0]==="paper"?"Studie / Labor":v[0]==="doc"?"Dokumentation":v[0]==="idee"?"Annahme / Notiz":"Kontext"}</b>${e(v[1])}</span>`).join(""):'<span class="eco-evidence-item">Noch kein Beleg zugeordnet.</span>'}</div><div class="eco-mitigation ${t.m?"":"missing"}"><b>${t.m?"M\u00f6gliche Ma\u00dfnahme":"N\u00e4chster Schritt"}</b><span>${t.m?e(t.m):"Ma\u00dfnahme recherchieren, begr\u00fcnden und mit einer Quelle belegen."}</span></div></article>`).join("")}</div>`:'<div class="eco-empty">F\u00fcr diese Komponente ist noch kein Threat eingetragen. Das ist ein offener Modellierungsschritt, kein Nachweis f\u00fcr Risikofreiheit.</div>'}<p class="eco-caveat">CVE-Verweise stammen aus dem Inventar und sind noch nicht automatisch verifiziert. Erst nach Pr\u00fcfung der NVD- oder Herstellerquelle als Realwelt-Beleg verwenden. Papers belegen Laborergebnisse; Notizen und Annahmen bleiben als solche gekennzeichnet.</p>${ACC.noteBox("eco-"+selected.id,selected.n)}</section>`;
  $("v13").innerHTML=h;
- document.querySelectorAll("[data-en]").forEach(g=>g.onclick=()=>{S.es=g.dataset.en;sv();rE()});document.querySelectorAll("[data-em]").forEach(b=>b.onclick=()=>{S.em=b.dataset.em;sv();rE()});
+ document.querySelectorAll("[data-en]").forEach(x=>x.onclick=()=>{S.es=x.dataset.en;sv();rE()});document.querySelectorAll("[data-em]").forEach(x=>x.onclick=()=>{S.em=x.dataset.em;sv();rE()});
 }
 
 function lsPanel(){const q=S.lq||"";const L=[["Google Scholar","https://scholar.google.com/scholar?q="],["arXiv","https://arxiv.org/search/?searchtype=all&query="],["Semantic Scholar","https://www.semanticscholar.org/search?q="],["GitHub Advisories","https://github.com/advisories?query="],["Graue Literatur (OWASP, NVD, GitHub)","https://www.google.com/search?q="]];
@@ -1639,26 +1690,36 @@ const AREAS=[
 const MGR=[["Forschungsfrage bewusst offen lassen, nach Literatur und Threat Model festlegen","Du","Später"],["Volltexte der drei Betreuer-Links beschaffen und hier einfügen","Du","Diese Woche"],["Projektstart und Abgabe in der Journey setzen","Du","Diese Woche"],["Kompetenzkarte ausfüllen","Du","Bald"],["Selbststudium einplanen: feste Lernblöcke zu den größten Lücken der Kompetenzkarte (zum Beispiel Fuzzing, Speichersicherheit) in die Journey legen","Du","Bald"],["NVD-Seiten der ARTEX-CVEs und fünf Inventar-Stichproben am Original prüfen","Claude","Diese Woche"],["Weitere sichere Quellen aus der Excel in die Literaturkarte übernehmen","Claude","Bald"],["Schritte M2 bis M8 in die gleiche Tiefe bringen wie M1","Claude","Bald"],["Vault-Öffnen (Ordner lesen, Tagebuch schreiben) bauen","Claude","Bald"],["Profile P1, P2, P3 und Zuständigkeit für MCP klären","Betreuer","Nächster Termin"],["IEEE-Zitierstil in der LaTeX-Vorlage einstellen","Claude","Bald"]];
 const ARL={g:"im Plan",y:"hakt teilweise",r:"blockiert",n:"nicht begonnen"};
 function aStat(a){const l=a.ms.length?stat(a.ms):[0,0],f=l[1]?Math.round(100*l[0]/l[1]):0;let rng="",rest="";if(a.ms.length){const T=t0(),sp=a.ms.map(id=>MS.find(m=>m[0]===id)).filter(Boolean).map(span);if(sp.length){const s0=Math.min(...sp.map(v=>v[0])),e0=Math.max(...sp.map(v=>v[0]+v[1])),td=diff(T,iso(new Date()));rng=fmtD(addD(T,s0))+" bis "+fmtD(addD(T,e0));rest=td>e0?"Zeitfenster vorbei":td<s0?"beginnt in "+Math.max(0,Math.round((s0-td)/7))+" Wochen":"noch "+Math.max(0,Math.round((e0-td)/7))+" Wochen im Zeitfenster"}}return{f,rng,rest}}
+function areaBrief(t,max=132){if(!t||t.length<=max)return t||"";const cut=t.slice(0,max),space=cut.lastIndexOf(" ");return cut.slice(0,space>max*.65?space:max).trimEnd()+"…"}
 function rA(){
- const ar=S.area||"";
+ const ar=S.area||"",ownTasks=S.userTasks||[];
  if(ar){const a=AREAS.find(x=>x.id===ar),z=aStat(a),J=window.JOURNEY,nw=J?jItems().filter(x=>x.tp.some(t=>a.top.includes(t))).slice(0,8):[],mine=(S.coll||[]).filter(c=>c.a===a.id);
   const steps=[];a.ms.forEach(id=>{const m=MS.find(q=>q[0]===id);if(!m)return;m[4].forEach((t,i)=>{if(t[2])t[2].steps.forEach((s,j)=>{if(!S[keyOf(m,i,j)])steps.push(m[0]+" "+s)});else if(!S[keyOf(m,i)])steps.push(m[0]+" "+t[0])})});
-  $("v15").innerHTML=`<button class="back" id="aback">Zurück zum Lagebild</button><p><span class="sg ${a.st}">${ARL[a.st]}</span> <b style="margin-left:8px">${e(a.n)}</b></p><div class="pbar"><i style="width:${z.f}%"></i></div><p class="note">${a.ms.length?`Fortschritt ${z.f} % (${a.ms.join(", ")}) · Zeitfenster ${z.rng} · ${z.rest}`:"Noch kein Paket zugeordnet."}</p>
-  <h4>Wie funktioniert das? (Technik-Erklärer)</h4><div class="ex2">${a.ex.map(t=>`<p>${e(t)}</p>`).join("")}</div>
-  <h4>Stand</h4><div class="cols"><div class="box good"><h5>Was ist geklärt</h5><ul>${a.ok.map(t=>`<li>${e(t)}</li>`).join("")}</ul></div><div class="box bad"><h5>Was hakt</h5><ul>${a.hk.map(t=>`<li>${e(t)}</li>`).join("")}</ul></div></div>
-  <h4>Was ist neu</h4><div class="box">${nw.length?`<ul>${nw.map(x=>`<li>${x.d.slice(5)} · ${e(x.r)}: ${e(x.t)}</li>`).join("")}</ul>`:`<p class="note">Keine Einträge im Journal zu diesem Bereich (Index mit tools/build_journey.py aktualisieren).</p>`}</div>
-  <h4>Nächste Schritte</h4><div class="box"><p class="note"><b>Nächste Aktion:</b> ${e(a.nx)}</p>${steps.length?`<ul>${steps.slice(0,6).map(t=>`<li>${e(t)}</li>`).join("")}</ul><p class="note">${steps.length} offene Schritte, Reiter Schritte.</p>`:`<p class="note">Keine offenen Schritte erfasst.</p>`}</div>
-  <h4>Quellen</h4><div class="chips">${a.src.map(chip).join("")}</div><p class="note">Klick auf eine Quelle öffnet die Literaturkarte mit Details.</p>
-  <h4>Deine Stichpunkte zu diesem Bereich</h4><div class="box">${mine.length?`<ul>${mine.map(c=>`<li>${e(c.c)}: ${e(c.t)}</li>`).join("")}</ul>`:`<p class="note">Noch keine. In der Sammlung einen Stichpunkt anlegen und diesen Bereich wählen.</p>`}<div class="coll" style="margin-top:8px"><input type="text" id="an" placeholder="Stichpunkt zu diesem Bereich"><button class="go" id="aa">Hinzufügen</button></div></div>${ACC.noteBox("area-"+a.id,a.n)}`;
+  $("v15").innerHTML=`<div class="area-page"><div class="area-hero ${a.st}"><button class="area-back" id="aback">← Alle Bereiche</button><div class="area-hero-main"><div class="area-identity"><span class="area-eyebrow">ARBEITSBEREICH</span><h2>${e(a.n)}</h2><p>${e(areaBrief(a.ex[0],154))}</p></div><div class="area-progress-card"><span class="sg ${a.st}">${ARL[a.st]}</span><strong>${z.f}<small>%</small></strong><span>Fortschritt</span><div class="pbar"><i style="width:${z.f}%"></i></div></div></div><div class="area-facts">${a.ms.length?`<span>${a.ms.length} Meilenstein${a.ms.length===1?"":"e"}</span><span>${e(z.rng||"Zeitraum offen")}</span><span>${e(z.rest||"")}</span>`:`<span>Noch kein Meilenstein zugeordnet</span>`}</div></div>
+  <div class="area-next-panel"><div><span class="area-eyebrow">ALS NÄCHSTES</span><h3>${e(a.nx)}</h3></div><button class="go" id="a-open-task">Schritte öffnen</button></div>
+  <div class="area-status-grid"><article class="area-status-card good"><span class="area-eyebrow">GUT AUFGESTELLT</span><p>${e(areaBrief(a.ok[0],150))}</p>${a.ok.length>1?`<details class="area-inline-details"><summary>${a.ok.length} belegte Punkte</summary><ul>${a.ok.map(t=>`<li>${e(t)}</li>`).join("")}</ul></details>`:""}</article><article class="area-status-card warn"><span class="area-eyebrow">BRAUCHT AUFMERKSAMKEIT</span><p>${e(areaBrief(a.hk[0],150))}</p><details class="area-inline-details"><summary>Alle ${a.hk.length} offenen Punkte</summary><ul>${a.hk.map(t=>`<li>${e(t)}</li>`).join("")}</ul></details></article></div>
+  <details class="area-fold"><summary><span>Hintergrund und Vorgehen</span><small>${a.ex.length} kurze Erläuterungen</small></summary><div class="area-fold-content">${a.ex.map(t=>`<p>${e(t)}</p>`).join("")}</div></details>
+  ${nw.length?`<details class="area-fold"><summary><span>Neues aus dem Journal</span><small>${nw.length} Einträge</small></summary><div class="area-fold-content"><ul>${nw.map(x=>`<li>${x.d.slice(5)} · ${e(x.r)}: ${e(x.t)}</li>`).join("")}</ul></div></details>`:""}
+  <details class="area-fold"><summary><span>Offene Arbeitsschritte</span><small>${steps.length} ${steps.length===1?"Schritt":"Schritte"}</small></summary><div class="area-fold-content">${steps.length?`<ul>${steps.map(t=>`<li>${e(t)}</li>`).join("")}</ul>`:`<p class="note">Hier sind noch keine offenen Schritte hinterlegt.</p>`}</div></details>
+  <details class="area-fold"><summary><span>Quellen und Belege</span><small>${a.src.length} Einträge</small></summary><div class="area-fold-content"><p class="note">Quelle anklicken, um sie in der Literaturansicht zu öffnen.</p><div class="chips">${a.src.map(chip).join("")}</div></div></details>
+  <details class="area-fold"><summary><span>Stichpunkte und Notizen</span><small>${mine.length} Stichpunkte</small></summary><div class="area-fold-content">${mine.length?`<ul>${mine.map(c=>`<li>${e(c.c)}: ${e(c.t)}</li>`).join("")}</ul>`:`<p class="note">Noch keine Stichpunkte für diesen Bereich.</p>`}<div class="area-add-note"><input type="text" id="an" placeholder="Stichpunkt hinzufügen"><button class="go" id="aa">Hinzufügen</button></div>${ACC.noteBox("area-"+a.id,a.n)}</div></details></div>`;
   $("aback").onclick=()=>{S.area="";sv();rA()};
+  $("a-open-task").onclick=()=>{S.area="";sv();show(TABS.findIndex(t=>t[0]===a.tab))};
   $("aa").onclick=()=>{const t=$("an").value.trim();if(!t)return;(S.coll=S.coll||[]).push({id:Date.now(),t,c:"Idee",d:new Date().toISOString().slice(0,10),a:a.id});sv();rA()};
   document.querySelectorAll("[data-ls]").forEach(b=>b.onclick=()=>{S.ls=b.dataset.ls;sv();show(TABS.findIndex(t=>t[0]==="v7"))});return}
  const total=stat(MS.map(m=>m[0])),pc=total[1]?Math.round(100*total[0]/total[1]):0,cnt={g:0,y:0,r:0,n:0};AREAS.forEach(a=>cnt[a.st]++);
- const tdy=diff(t0(),iso(new Date())),wk=Math.max(0,Math.floor(tdy/7))+1;
- $("v15").innerHTML=bilanz()+`<div class="kp"><div><b>Woche ${wk}</b><span>seit Projektstart ${fmtD(t0())}</span></div><div><b>${pc} %</b><span>Schritte erledigt (${total[0]} von ${total[1]})</span></div><div><b>${cnt.g} · ${cnt.y} · ${cnt.r} · ${cnt.n}</b><span>Bereiche: im Plan · hakt · blockiert · nicht begonnen</span></div><div><b>${MGR.filter((x,i)=>!S["mg"+i]).length}</b><span>offene Aufgaben im Aufgabenplan</span></div></div>
- <h4>Aufgabenplan (Dr. Claudis als Manager)</h4><div class="mgr"><h3>Wer macht was</h3><table>${MGR.map((x,i)=>`<tr><td><input type="checkbox" id="mg${i}" data-mg="mg${i}" ${S["mg"+i]?"checked":""}></td><td><label for="mg${i}">${e(x[0])}</label></td><td><span class="who ${x[1]==="Claude"?"c":x[1]==="Betreuer"?"b":""}">${x[1]}</span></td><td style="color:var(--mute);font-size:12px">${e(x[2])}</td></tr>`).join("")}</table></div>
- <h4>Bereiche: Klick öffnet die nächste Ebene</h4><div class="ar">${AREAS.map(a=>{const z=aStat(a);return `<div class="ac ${a.st}" data-area="${a.id}"><h3>${e(a.n)}</h3><div class="sub2"><span class="sg ${a.st}">${ARL[a.st]}</span></div><div class="pbar"><i style="width:${z.f}%"></i></div><div class="kv"><b>Fortschritt</b>${a.ms.length?z.f+" % ("+a.ms.join(", ")+")":"noch kein Paket"}</div><div class="kv"><b>Zeitfenster</b>${z.rng?e(z.rng)+" · "+e(z.rest):"offen"}</div><div class="kv"><b>Hakt</b>${e(a.hk[0])}</div><div class="kv"><b>Nächste Aktion</b>${e(a.nx)}</div></div>`}).join("")}</div><p class="note nar">Ebene 1 ist dieses Lagebild, Ebene 2 die Bereichsseite mit Erklärung, Stand, Neuem, Schritten, Quellen und deinen Stichpunkten. Die Ampel setze ich als Manager nach Stand der Arbeit; der Fortschritt kommt aus deinen Häkchen.</p>`;
- document.querySelectorAll("[data-area]").forEach(c=>c.onclick=()=>{S.area=c.dataset.area;sv();rA();window.scrollTo&&window.scrollTo(0,0)});
+ const tdy=diff(t0(),iso(new Date())),wk=Math.max(0,Math.floor(tdy/7))+1,openManager=MGR.filter((x,i)=>!S["mg"+i]).length,openOwn=ownTasks.filter(x=>!x.done).length;
+ $("v15").innerHTML=`<details class="fold"><summary>Eckdaten und Projektverlauf</summary>${bilanz()}</details>
+ <div class="overview-meta"><span>Woche ${wk}</span><span class="dot">·</span><span>Projektstart ${fmtD(t0())}</span><span class="overview-meta-spacer"></span><span>${cnt.r?cnt.r+" blockiert · ":""}${cnt.y} Bereiche brauchen Aufmerksamkeit</span></div>
+ <div class="kp overview-kpis"><div><b>${pc} %</b><span>Gesamtfortschritt · ${total[0]} von ${total[1]} Schritten</span></div><div><b>${openManager+openOwn}</b><span>Offene Aufgaben</span></div></div>
+ <h4>Eigene Aufgaben</h4><div class="mgr own-tasks-panel"><form id="ut-form" class="coll task-form"><input id="ut-title" type="text" maxlength="180" required placeholder="Aufgabe hinzufügen"><input id="ut-owner" type="text" maxlength="80" placeholder="Zuständig"><input id="ut-due" type="text" inputmode="numeric" placeholder="Fällig am (TT.MM.JJJJ)" aria-label="Fällig am, Format Tag Punkt Monat Punkt Jahr"><button class="go" type="submit">Hinzufügen</button></form>${ownTasks.length?`<div class="own-task-list">${ownTasks.map((x,i)=>`<div class="task task-row ${x.done?"done":""}"><input type="checkbox" data-udone="${i}" ${x.done?"checked":""}><label>${e(x.title)}<small>${[e(x.owner||""),e(x.due?new Date(x.due+"T00:00:00").toLocaleDateString("de-DE"):"")].filter(Boolean).join(" · ")||"Keine Zuständigkeit oder Fälligkeit"}</small></label><button class="task-delete" type="button" data-udelete="${i}" aria-label="Aufgabe löschen">Löschen</button></div>`).join("")}</div>`:`<p class="note own-task-empty">Eigene Aufgaben mit Zuständigkeit und Fälligkeit legst du hier an.</p>`}</div>
+ <details class="fold manager-fold"><summary>Vorgeplanter Aufgabenplan <span>${openManager} offen</span></summary><div class="mgr"><table>${MGR.map((x,i)=>`<tr><td><input type="checkbox" id="mg${i}" data-mg="mg${i}" ${S["mg"+i]?"checked":""}></td><td><label for="mg${i}">${e(x[0])}</label></td><td><span class="who ${x[1]==="Claude"?"c":x[1]==="Betreuer"?"b":""}">${x[1]}</span></td><td style="color:var(--mute);font-size:12px">${e(x[2])}</td></tr>`).join("")}</table></div></details>
+ <h4>Bereiche</h4><p class="overview-hint">Status und nächster Schritt je Bereich. Öffne eine Karte für Details.</p><div class="ar">${AREAS.map(a=>{const z=aStat(a);return `<div class="ac ${a.st}" data-area="${a.id}" tabindex="0" role="button" aria-label="Bereich ${e(a.n)} öffnen"><div class="area-card-top"><h3>${e(a.n)}</h3><span class="sg ${a.st}">${ARL[a.st]}</span></div><div class="pbar"><i style="width:${z.f}%"></i></div><div class="area-next"><span>Nächster Schritt</span><b>${e(a.nx)}</b></div></div>`}).join("")}</div>`;
+ const dueInput=$("ut-due");dueInput.oninput=()=>dueInput.setCustomValidity("");
+ $("ut-form").onsubmit=ev=>{ev.preventDefault();const title=$("ut-title").value.trim();if(!title)return;const raw=dueInput.value.trim();let due="";if(raw){const m=raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(!m){dueInput.setCustomValidity("Bitte das Datum als TT.MM.JJJJ eingeben.");dueInput.reportValidity();return}const d=new Date(+m[3],+m[2]-1,+m[1]);if(d.getFullYear()!==+m[3]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[1]){dueInput.setCustomValidity("Bitte ein gültiges Datum als TT.MM.JJJJ eingeben.");dueInput.reportValidity();return}due=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`} (S.userTasks=S.userTasks||[]).push({title,owner:$("ut-owner").value.trim(),due,done:false});sv();rA()};
+ document.querySelectorAll("[data-udone]").forEach(x=>x.onchange=()=>{ownTasks[+x.dataset.udone].done=x.checked;sv();rA()});
+ document.querySelectorAll("[data-udelete]").forEach(x=>x.onclick=()=>{ownTasks.splice(+x.dataset.udelete,1);sv();rA()});
+ document.querySelectorAll("[data-area]").forEach(c=>{const open=()=>{S.area=c.dataset.area;sv();rA();window.scrollTo&&window.scrollTo(0,0)};c.onclick=open;c.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}}});
  document.querySelectorAll("[data-mg]").forEach(x=>x.onchange=()=>{S[x.dataset.mg]=x.checked;sv();rA()});
 }
 
@@ -1708,15 +1769,26 @@ function lab(){
  <div class="res">Benötigt (exakt): <code>${ex.toLocaleString("de-DE")} Byte</code> (${(Number(ex)/1073741824).toFixed(3)} GiB)<br>Als 32-Bit-Zahl gerechnet: <code>${w.toLocaleString("de-DE")} Byte</code> ${over?`<span class="bad">Überlauf: der Wert ist übergelaufen</span>`:`<span class="okk">kein Überlauf</span>`}<br>${over?`Wird mit dem übergelaufenen Wert reserviert und mit dem exakten geschrieben, fehlen <code>${(ex-w).toLocaleString("de-DE")} Byte</code>: Schreiben außerhalb des Puffers (CWE-787).`:`Der Wert passt in 32 Bit. Erst ab n = <code>${thr.toLocaleString("de-DE")}</code> läuft es bei diesen Parametern über.`}
  <br>Kleinstes n mit Überlauf bei d=${d}, ${b} Byte: <code>${thr.toLocaleString("de-DE")}</code></div>
  <p class="note">Unteres Ende der Bits (32 Bit): grün zählt, rot wäre das abgeschnittene obere Ende.</p>${bitsOf(ex,over?40:32)}<p class="note nar">Lehrbeispiel zur Fehlerklasse (Ganzzahlüberlauf, dann Schreiben außerhalb des Puffers). Es ist nicht der Code von pgvector oder einem anderen Produkt. Zahlenbeispiel: 768 Dimensionen sind der Wert, den nomic-embed-text laut RAG-NIMBF liefert. Gegenmaßnahme: 64-Bit-Größen und geprüfte Multiplikation.</p></div>`}
+const TECH_GUIDE=[
+ {why:"Modelle und Bibliotheken sind gelieferte Software. Ein manipuliertes Gewicht kann sich wie eine normale Antwort verhalten.",try:"F\u00fcr ein Modell Herkunft, Version und Hash notieren. Pakete und Container auf feste Versionen pinnen.",ask:"K\u00f6nnte ein Update das Verhalten \u00e4ndern, ohne dass sich der Anwendungscode \u00e4ndert?"},
+ {why:"Embeddings und Gewichte tragen Inhalte und Verhalten in den Kern des Systems.",try:"Ein Testdokument einbetten, Zugriff und Speicherung verfolgen und pr\u00fcfen, ob sensible Inhalte im Vektorbestand landen.",ask:"Welche Information bleibt sch\u00fctzenswert, obwohl sie nicht mehr als Klartext vorliegt?"},
+ {why:"Dokumente werden zu Kontext f\u00fcr das Modell. Retrieval-Rechte entscheiden, welche Mandanteninhalte sichtbar werden.",try:"Eine harmlose Anweisung in ein Testdokument legen und pr\u00fcfen, ob Quellen als Daten oder als Befehle behandelt werden.",ask:"Wer kontrolliert, ob der gefundene Abschnitt in den Prompt gelangen darf?"},
+ {why:"APIs verbinden Nutzeridentit\u00e4t, Workflows und Geheimnisse. Ein Fehler kann aus einer Eingabe einen privilegierten Vorgang machen.",try:"F\u00fcr jeden API-Schritt notieren: Identit\u00e4t, erlaubte Aktion, validierte Eingabe und erreichbare Geheimnisse.",ask:"Wird die Berechtigung am Zielobjekt erneut gepr\u00fcft oder nur am Einstieg?"},
+ {why:"Vektorindizes verarbeiten viele Zahlen und Speichergr\u00f6\u00dfen. Falsche Berechnungen k\u00f6nnen Speicherfehler ausl\u00f6sen.",try:"Das Byte-Labor variieren: Anzahl, Dimension und Bytes pro Wert \u00e4ndern und den \u00dcberlauf nachvollziehen.",ask:"Was passiert, wenn Anzahl mal Dimension mal Elementgr\u00f6\u00dfen den Zahlentyp \u00fcberschreitet?"},
+ {why:"Sprachen und Laufzeiten bestimmen, welche Fehler automatisch abgefangen und welche dem Code \u00fcberlassen werden.",try:"Eine Grenze bei null, genau am Ende und eins hinter dem Ende vergleichen. Den Test mit Sanitizer oder Fuzzer wiederholen.",ask:"Welche Invariante muss der Code vor jedem Lesen und Schreiben pr\u00fcfen?"},
+ {why:"Prozessrechte und Isolation begrenzen, wie weit ein Fehler im Dienst wirken kann.",try:"Container-Rechte, schreibbare Pfade, Netzwerkzugriffe und gemountete Secrets f\u00fcr den Lab-Dienst inventarisieren.",ask:"Was kann der Prozess nach einer Codeausf\u00fchrung tats\u00e4chlich erreichen?"},
+ {why:"CPU-Caches k\u00f6nnen Zeitunterschiede verraten. Das ist vor allem bei gemeinsam genutzter Hardware relevant.",try:"Den Angriffspfad als Voraussetzungskette skizzieren: gemeinsamer Host, messbarer Kanal, wiederholbare Beobachtung.",ask:"Ist das in der Referenzarchitektur eine reale Angriffsfl\u00e4che oder nur Hintergrundwissen?"},
+ {why:"Physische Speichereffekte bilden eine untere Grenze des Schichtenmodells, sind f\u00fcr das lokale RAG-Lab aber kein direkter Testfall.",try:"Rowhammer als Literaturfall einordnen und Prim\u00e4rquelle, Voraussetzungen und Gegenma\u00dfnahme gegenpr\u00fcfen.",ask:"Was zeigt dieser Hardware-Fall  \u00fcber Sicherheitsgrenzen, und was gerade nicht \u00fcber RAG?"}
+];
 function rD(){
- const i=+(S.ly===undefined?4:S.ly),l=LAY[i];
- let h=`<p class="note nar">Von oben nach unten: Je tiefer die Schicht, desto früher entsteht ein Fehler und desto weiter wirkt er nach oben. Klick auf eine Schicht zeigt Funktionsweise, Fehlerklasse, Beispiele und Gegenmaßnahme.</p><h4>Schichtenmodell eines RAG-Systems<span class="bd own">eigene Darstellung</span></h4><div class="stk">${LAY.map((x,k)=>`<div class="ly ${k===i?"on":""}" data-ly="${k}"><span class="no">${LAY.length-k}</span><div><b>${e(x.n)}</b><span>${e(x.s)}</span></div><em>${e(x.who)}</em></div>`).join("")}</div>`;
- h+=`<h4>${e(l.n)}</h4><div class="ex2"><p>${e(l.what)}</p></div><div class="cols" style="margin-top:12px"><div class="box bad"><h5>Typische Fehlerklasse</h5><p style="margin:0;font-size:14px">${e(l.cls)}</p><h5 style="margin-top:12px">Beispiele und Belege</h5>${l.ex.map(v=>`<div class="th" style="border:0;padding:4px 0"><span class="tg ${v[0]}">${e(EVL[v[0]])}</span> ${e(v[1])}</div>`).join("")}</div><div class="box good"><h5>Gegenmaßnahme auf dieser Schicht</h5><p style="margin:0;font-size:14px;line-height:1.55">${e(l.mit)}</p><h5 style="margin-top:12px">Zuständig</h5><p style="margin:0;font-size:14px">${e(l.who)}</p></div></div>`;
- h+=ACC.noteBox("layer-"+i,l.n);h+=`<h4>Byte-Labor: wie ein Überlauf entsteht<span class="bd own">eigene Rechnung</span></h4>${lab()}`;
- $("v16").innerHTML=h;
+ const i=Math.max(0,Math.min(LAY.length-1,+(S.ly===undefined?4:S.ly))),l=LAY[i],g=TECH_GUIDE[i],next=i<LAY.length-1?LAY[i+1]:null;
+ let h=`<section class="tech-intro"><div><span class="start-kicker">VOM SILIZIUM BIS ZUM RAG-SYSTEM</span><h3>Jede Schicht hat eine eigene Fehlerlogik</h3><p>Der Lernweg bleibt gleich: Mechanik verstehen, Angriffsfl\u00e4che einordnen, Beleg pr\u00fcfen und Schutz ableiten. Die Beispiele und Experimente \u00e4ndern sich mit der Schicht.</p></div><div class="tech-intro-count"><b>${i+1}<small> / ${LAY.length}</small></b><span>Schichten</span></div></section><div class="tech-method"><b>Arbeitsweg f\u00fcr jede Schicht</b><div class="tech-method-steps"><span><b>1</b> Mechanik verstehen</span><span><b>2</b> Grenze und Eingabe finden</span><span><b>3</b> Wirkung belegen</span><span><b>4</b> Schutz erneut pr\u00fcfen</span></div></div><h4>Wo befinden wir uns im System? <span class="bd own">${i+1} von ${LAY.length} ausgew&#228;hlt</span></h4><div class="layer-gallery">${LAY.map((x,k)=>`<button type="button" class="layer-asset ${k===i?"is-active":""}" data-ly="${k}" aria-pressed="${k===i}"><span class="layer-asset-image" role="img" aria-label="Illustration: ${e(x.n)}" style="background-position:${(k%3)*50}% ${Math.floor(k/3)*50}%"></span><span class="layer-asset-copy"><span class="layer-asset-number">${String(k+1).padStart(2,"0")}</span><b>${e(x.n)}</b><small>${e(x.s)}</small></span>${k===i?'<span class="layer-asset-current">AKTUELLE EBENE</span>':""}</button>`).join("")}</div><section class="tech-selected"><header><div class="layer-selected-image" role="img" aria-label="Illustration: ${e(l.n)}" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></div><div><span class="start-kicker">SCHICHT ${String(i+1).padStart(2,"0")} \u00b7 ${i===0?"AUSSEN":"TIEFER IM SYSTEM"}</span><h3>${e(l.n)}</h3><p>${e(l.s)}</p></div><span class="tech-step-count">${i+1}<small> / ${LAY.length}</small></span></header><div class="tech-explainer"><div><small>SO FUNKTIONIERT ES</small><p>${e(l.what)}</p></div><div><small>WARUM DAS F\u00dcR RAG Z\u00c4HLT</small><p>${e(g.why)}</p></div></div><div class="tech-study-grid"><article><span>FEHLERKLASSE</span><b>${e(l.cls)}</b></article><article><span>LERNPROBE</span><b>${e(g.try)}</b></article><article><span>PR\u00dcFFRAGE</span><b>${e(g.ask)}</b></article></div><div class="cols tech-evidence-grid"><section class="box"><h5>Beispiele und Belege</h5>${l.ex.map(v=>`<div class="tech-example"><span class="tg ${v[0]}">${e(EVL[v[0]])}</span><p>${e(v[1])}</p></div>`).join("")}</section><section class="box"><h5>Schutz und Zust\u00e4ndigkeit</h5><p>${e(l.mit)}</p><small>Zust\u00e4ndig: ${e(l.who)}</small></section></div><div class="tech-next">${i>0?`<button type="button" data-ly="${i-1}">&#8592; Vorige Schicht</button>`:'<span>Beginn des Lernpfads</span>'}${next?`<button type="button" class="primary" data-ly="${i+1}">Weiter: ${e(next.n)} &#8594;</button>`:'<span>Ende des Lernpfads</span>'}</div></section>`;
+ if(i===4)h+=`<h4>Interaktives Beispiel: Gr\u00f6\u00dfenberechnung im Index</h4><p class="note">Ver\u00e4ndere die Eingaben und beobachte, wann eine 32-Bit-Berechnung  \u00fcberl\u00e4uft. Das ist ein Lehrmodell, kein Test des echten pgvector-Codes.</p>${lab()}`;
+ h+=ACC.noteBox("layer-"+i,l.n);$("v16").innerHTML=h;
  document.querySelectorAll("[data-ly]").forEach(x=>x.onclick=()=>{S.ly=+x.dataset.ly;sv();rD()});
  ["bn","bd","bb"].forEach(k=>{const x=$(k);if(x)x.onchange=()=>{S[k]=x.value;sv();rD()}});
 }
+
 
 const DEC=[["09.12.","Titel und Beschreibung (EN) freigegeben: Security Aspects of Retrieval-Augmented Generation (and MCP), Threat Modeling, Pentest, Mitigation"],["09.12.","Zwei Stränge am gleichen Ziel: LLM vor ARTEX geschaltet (A) und manuell (B). Der Mensch versteht, die KI erledigt das Aufwendige"],["09.12.","MCP kommt erst, wenn der Kern steht, im Titel in Klammern"],["09.12.","Zitierstil IEEE. Gliederung vorläufig, wird mit dem Stand der Fachliteratur angepasst"],["09.12.","Fokus: Sicherheit von RAG bis auf Bit- und Byte-Ebene, mit Hardware-Prinzipien"],["09.12.","Forschungsfrage bleibt bewusst offen, bis Literatur und Threat Model stehen"],["09.12.","Werkzeug als kompilierte C#-App für Windows und Linux, nicht Python"]];
 function weeklyActivity(){const J=window.JOURNEY;if(!J)return null;const today=new Date(),N=12,b=new Array(N).fill(0);J.commits.forEach(c=>{const d=new Date(c.date+"T00:00:00Z"),w=Math.floor((today-d)/(7*86400000));if(w>=0&&w<N)b[N-1-w]++});return b}
@@ -1779,24 +1851,24 @@ function rMt(){
  document.querySelectorAll("[data-mdel]").forEach(b=>b.onclick=()=>{if(confirm("Besprechung löschen?")){M.splice(+b.dataset.mdel,1);sv();rMt()}});
 }
 const TABS=[
-["v15","Lagebild",rA,"Wo stehen wir? Ampel je Bereich, Aufgabenplan und Zeitschätzung. Klick öffnet die nächste Ebene.","BA-Space"],
-["v0","Start",r0,"Überblick, Fortschritt und die Vorgaben des Betreuers.","BA-Space"],
-["v16","Technik-Tiefe",rD,"Vom Bit zum Unternehmen: Schichtenmodell, Fehlerklassen, Gegenmaßnahmen und ein Byte-Labor.","Verstehen"],
-["v7","Literatur",rL,"Welche Quellen zu welchem PASTA-Schritt und zu welchem Pentest-Strang gehören, und wo noch Lücken sind.","Recherche"],
-["v11","Puzzle",rP,"Passagen aus Papers und grauer Literatur festhalten und Kapiteln zuordnen. Leere Kapitel sind Lücken.","Recherche"],
-["v12","Glossar",rG,"Abkürzungen ausgeschrieben.","Recherche"],
-["v6","Journey",rJ,"Zeitplan und Board der Pakete.","Planung"],
-["v1","Schritte",r1,"Jedes Paket in kleine, abhakbare Schritte.","Planung"],
-["v13","Ökosystem",rE,"Welche Komponenten gibt es, wo sitzen Bedrohungen, was ist real belegt, was ist noch offen.","Experiment"],
-["v14","Kompetenzkarte",rK,"Wo stehe ich im manuellen Pentesting und wohin will ich.","Experiment"],
-["v10","Messung",rM,"Läufe erfassen, Metriken für KI und manuellen Pentest vergleichen, SOC-Protokolle erzeugen.","Experiment"],
-["v17","Notizen",rN,"Alle Notizen an einem Ort, durchsuchbar, abheftbar.","Journal"],
-["v18","Besprechung",rMt,"Die Runde vorbereiten, festhalten und abheften.","Journal"],
-["v9","Tagebuch",rT,"Was wann in welchem Repo gemacht wurde, Notizen aus docs/tagebuch (Obsidian-tauglich) und die Themenkarte.","Journal"],
-["v2","Gliederung",r2,"Aufbau der Arbeit (vorläufiges Schema, wird angepasst).","Schreiben"],
-["v5","Abbildungen",r5,"Diagramme, Skizzenblock und Abbildungsplan mit Quellenideen.","Schreiben"],
-["v4","Sammlung",r4,"Ideen, Quellen und Fragen sammeln und als Markdown exportieren.","Schreiben"],
-["v8","Betreuer-Ansicht",rB,"Stand der Arbeit auf einer Seite, nur für die BA: zum Besprechen und Ausdrucken.","Betreuer"]];
+["v0","Start",r0,"Dein n\u00e4chster Meilenstein, die n\u00e4chsten Aufgaben und der Projektstand.","\u00dcbersicht"],
+["v16","Technik-Tiefe",rD,"Technische Systeme mit einer wiederverwendbaren Methode Schicht f\u00fcr Schicht zerlegen.","Wissen"],
+["v7","Literatur",rL,"Quellen nach Thema, Pr\u00fcfstatus und Relevanz durchsuchen.","Wissen"],
+["v11","Puzzle",rP,"Passagen aus Quellen festhalten und Kapiteln zuordnen.","Wissen"],
+["v12","Glossar",rG,"Begriffe und Abk\u00fcrzungen nachschlagen.","Wissen"],
+["v6","Journey",rJ,"Zeitplan und Board der Arbeitspakete.","Planung"],
+["v1","Meilensteine",r1,"Meilenstein \u2192 Arbeitspakete \u2192 Einzelschritte \u2192 Abnahmekriterien.","Planung"],
+["v15","Lagebild",rA,"Status der Bereiche, offene Punkte und Zeitsch\u00e4tzung.","Planung"],
+["v13","\u00d6kosystem",rE,"Komponenten, Bedrohungen und Belegstatus.","Praxis"],
+["v14","Kompetenzkarte",rK,"Kompetenzen im manuellen Pentesting erfassen.","Praxis"],
+["v10","Messung",rM,"L\u00e4ufe erfassen und Ergebnisse vergleichen.","Praxis"],
+["v17","Notizen",rN,"Notizen an einem Ort durchsuchen und abheften.","Dokumentation"],
+["v18","Besprechung",rMt,"Besprechungen vorbereiten und protokollieren.","Dokumentation"],
+["v9","Tagebuch",rT,"Arbeitsverlauf und Themen festhalten.","Dokumentation"],
+["v2","Gliederung",r2,"Aufbau der Arbeit planen.","Erstellen"],
+["v5","Abbildungen",r5,"Diagramme und Abbildungsplan verwalten.","Erstellen"],
+["v4","Sammlung",r4,"Ideen, Quellen und Fragen sammeln.","Erstellen"],
+["v8","Betreuer-Ansicht",rB,"Den aktuellen Stand f\u00fcr Besprechungen aufbereiten.","Berichte"]];
 const ICONS=[
  '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>',
  '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 2.5l5.5 5v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M6 14.5V9.5h4v5"/></svg>',
@@ -1814,21 +1886,23 @@ const ICONS=[
  '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><circle cx="5.5" cy="6" r="1.1"/><path d="M2.5 12l3.3-3.2 2.4 2.2 2.2-2.6 3.1 3.6"/></svg>',
  '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2l1.6-6h7.8l1.6 6v3.3a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M2.5 9.2h3.3l1 1.6h2.4l1-1.6h3.3"/></svg>',
  '<svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.2" cy="5.2" r="2.2"/><path d="M2.2 13.5c0-2.2 1.8-3.6 4-3.6s4 1.4 4 3.6"/><path d="M10.8 7.8l1.3 1.3 2.4-2.6"/></svg>'
-];
-const THK="baTheme",SUN_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>',MOON_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z"/></svg>';
+ ];
+const ICON_BY_VIEW={"v15":ICONS[0],"v0":ICONS[1],"v16":ICONS[2],"v7":ICONS[3],"v11":ICONS[4],"v12":ICONS[5],"v6":ICONS[6],"v1":ICONS[7],"v13":ICONS[8],"v14":ICONS[9],"v10":ICONS[10],"v17":ICONS[11],"v18":ICONS[12],"v9":ICONS[13],"v2":ICONS[14],"v5":ICONS[15],"v4":ICONS[7],"v8":ICONS[11],"v20":ICONS[3],"v21":ICONS[10]};
+const THK="accelerator.copy.theme",SUN_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>',MOON_I='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z"/></svg>';
 function applyTheme(t){document.documentElement.dataset.theme=t;const b=$("theme-toggle");if(b){b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.textContent=t==="dark"?"Hell":"Dunkel"}}
 applyTheme(localStorage.getItem(THK)==="dark"?"dark":"light");
 if($("theme-toggle"))$("theme-toggle").onclick=()=>{const nx=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem(THK,nx);applyTheme(nx)};
 (window.EXT||[]).forEach(x=>{const i=x.after?TABS.findIndex(t=>t[1]===x.after):-1,row=[x.view,x.label,x.fn,x.desc||"",x.group||"Weitere"];if(i>=0)TABS.splice(i+1,0,row);else TABS.push(row)});
 TABS.forEach(t=>{if(!document.getElementById(t[0])){const d=document.createElement("div");d.id=t[0];d.className="hide";document.querySelector("main.main").appendChild(d)}});
-let side="",gl="";TABS.forEach((t,i)=>{if(t[4]!==gl){gl=t[4];side+=`<div class="g">${gl}</div>`}side+=`<a data-t="${i}"><span>${t[1]}</span></a>`});
+let side="",gl="";const savedPage=Math.max(0,TABS.findIndex(t=>t[0]===S.lastView)),activeGroup=TABS[savedPage>=0?savedPage:0][4];TABS.forEach((t,i)=>{if(t[4]!==gl){gl=t[4];const open=Object.hasOwn(S.navGroups||{},gl)?!!S.navGroups[gl]:gl===activeGroup;side+=`<button class="g" type="button" data-group-toggle="${e(gl)}" aria-expanded="${open}"><span>${e(gl)}</span><span class="chev" aria-hidden="true"></span></button>`}const open=Object.hasOwn(S.navGroups||{},gl)?!!S.navGroups[gl]:gl===activeGroup;side+=`<a data-t="${i}" data-group="${e(gl)}"${open?"":" class=\"hide\""} aria-current="${i===savedPage?"page":"false"}">${ICON_BY_VIEW[t[0]]||""}<span>${e(t[1])}</span></a>`});
 $("side").innerHTML=side;$("stand").textContent="Stand "+new Date().toISOString().slice(0,10);
-function show(i){S.last=i;sv();TABS.forEach((t,j)=>{$(t[0]).classList.toggle("hide",j!==i)});document.querySelectorAll("#side a").forEach((b,j)=>b.classList.toggle("on",j===i));
- rCur();$("pgt").textContent=TABS[i][1];$("tdesc").textContent=TABS[i][3];$("crumb").textContent="BA-Space"+(TABS[i][4]==="BA-Space"?"":" / "+TABS[i][4])+" / "+TABS[i][1];TABS[i][2]();
- const hs=[...document.querySelectorAll("#"+TABS[i][0]+" h4, #"+TABS[i][0]+" .ch2")];hs.forEach((x,k)=>x.id="hd"+k);
+document.querySelectorAll("#side .g").forEach(b=>b.onclick=()=>{const group=b.dataset.groupToggle,open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(open));S.navGroups=S.navGroups||{};S.navGroups[group]=open;document.querySelectorAll(`#side a[data-group="${CSS.escape(group)}"]`).forEach(a=>a.classList.toggle("hide",!open));sv()});
+function show(i){S.last=i;S.lastView=TABS[i][0];const group=TABS[i][4],gb=[...document.querySelectorAll("#side .g")].find(b=>b.dataset.groupToggle===group);if(gb&&gb.getAttribute("aria-expanded")!=="true"){gb.setAttribute("aria-expanded","true");S.navGroups=S.navGroups||{};S.navGroups[group]=true;document.querySelectorAll("#side a").forEach(a=>{if(a.dataset.group===group)a.classList.remove("hide")})}sv();TABS.forEach((t,j)=>{$(t[0]).classList.toggle("hide",j!==i)});document.querySelectorAll("#side a").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-current",j===i?"page":"false")});
+ rCur();$("pgt").textContent=TABS[i][1];$("tdesc").textContent=TABS[i][3];$("crumb").textContent="Accelerator"+(TABS[i][4]==="Übersicht"?"":" / "+TABS[i][4])+" / "+TABS[i][1];TABS[i][2]();
+ const hs=[...document.querySelectorAll("#"+TABS[i][0]+" h4, #"+TABS[i][0]+" .ch2")].filter(x=>!x.closest("details")&&x.getClientRects().length);hs.forEach((x,k)=>x.id="hd"+k);
  $("toc").innerHTML=hs.length>1?"<b>Auf dieser Seite</b>"+hs.map((x,k)=>`<a data-h="hd${k}">${e(x.textContent)}</a>`).join(""):"";
  document.querySelectorAll("#toc a").forEach(a=>a.onclick=()=>{const t=document.getElementById(a.dataset.h);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})}
-document.querySelectorAll("#side a").forEach((b,i)=>b.onclick=()=>{show(i);window.scrollTo&&window.scrollTo(0,0)});
+document.querySelectorAll("#side a").forEach((b,i)=>b.onclick=()=>{show(i);window.scrollTo&&window.scrollTo(0,0)});const brandHome=document.querySelector(".logo");if(brandHome)brandHome.onclick=ev=>{ev.preventDefault();show(TABS.findIndex(t=>t[0]==="v0"));window.scrollTo&&window.scrollTo(0,0)};
 $("prt").onclick=()=>window.print();
 function sIndex(){const x=[],go=v=>TABS.findIndex(t=>t[0]===v);
  Object.keys(SRC2).forEach(k=>{const s=SRC2[k];x.push({k:"Quelle",t:s[0],s:s[1]+" · "+s[2]+" · "+s[3],i:go("v7")})});
@@ -1846,7 +1920,7 @@ function sRun(){const q=$("q").value.trim().toLowerCase(),box=$("qr");if(q.lengt
  document.querySelectorAll("#qr a[data-r]").forEach(a=>a.onclick=()=>{box.classList.add("hide");show(r[+a.dataset.r].i)})}
 $("q").oninput=sRun;$("q").onfocus=sRun;
 
-function boot(){const hp=location.hash.slice(1).split("-");if(hp[1])S.area=hp[1];show(Math.min(TABS.length-1,Math.max(0,hp[0]!==""&&!isNaN(parseInt(hp[0]))?parseInt(hp[0]):(+S.last||0))));
+function boot(){const hp=location.hash.slice(1).split("-");if(hp[1])S.area=hp[1];const hashed=hp[0]!==""&&!isNaN(parseInt(hp[0]))?parseInt(hp[0]):-1,saved=TABS.findIndex(t=>t[0]===S.lastView),initial=hashed>=0&&hashed<TABS.length?hashed:(saved>=0?saved:0);show(initial);
 document.addEventListener&&document.addEventListener("keydown",ev=>{if(ev.key==="/"&&document.activeElement&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){ev.preventDefault();$("q").focus()}});}
 if(SRVOK&&window.fetch){fetch("/api/state").then(r=>r.json()).then(d=>{if(d&&d.ts&&d.ts>(S.ts||0)){S=d;localStorage.setItem(K,JSON.stringify(S))}}).catch(()=>{}).then(boot)}else boot();
 </script>

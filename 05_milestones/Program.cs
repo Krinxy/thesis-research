@@ -24,11 +24,6 @@ app.Use(async (ctx, next) =>
 {
     var host = ctx.Request.Host.Value;
     if (host != $"127.0.0.1:{opt.Port}" && host != $"localhost:{opt.Port}") { ctx.Response.StatusCode = 403; return; }
-    // Fremde Webseiten duerfen keine Daten ziehen (auch keine Skripteinbindung): Fetch-Metadata pruefen.
-    var site = ctx.Request.Headers["Sec-Fetch-Site"].ToString();
-    if (site != "" && site != "same-origin" && site != "none") { ctx.Response.StatusCode = 403; return; }
-    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
-    ctx.Response.Headers["Cross-Origin-Resource-Policy"] = "same-origin";
     if (ctx.Request.Method == "POST")
     {
         var origin = ctx.Request.Headers.Origin.ToString();
@@ -46,13 +41,19 @@ app.MapGet("/", async ctx =>
     using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("index.html")!;
     await s.CopyToAsync(ctx.Response.Body);
 });
-app.MapGet("/m/{name}.js", (string name) =>
+app.MapGet("/assets/layers-sprite.png", async ctx =>
 {
-    if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^[a-z0-9_\-]{1,40}$")) return Results.NotFound();
-    using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream($"m/{name}.js");
-    if (s is null) return Results.NotFound();
-    using var r = new StreamReader(s);
-    return Results.Content(r.ReadToEnd(), "application/javascript; charset=utf-8");
+    using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("layers-sprite.png");
+    if (s is null) { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    ctx.Response.ContentType = "image/png";
+    await s.CopyToAsync(ctx.Response.Body);
+});
+app.MapGet("/assets/accelerator.css", async ctx =>
+{
+    using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("accelerator.css");
+    if (s is null) { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    ctx.Response.ContentType = "text/css; charset=utf-8";
+    await s.CopyToAsync(ctx.Response.Body);
 });
 app.MapGet("/api/health", () => Results.Json(new { ok = true, vault }));
 app.MapGet("/api/state", () => Results.Content(File.Exists(statePath) ? File.ReadAllText(statePath) : "{}", "application/json"));
@@ -68,12 +69,23 @@ app.MapPost("/api/state", async ctx =>
     File.Move(tmp, statePath, true);
     await ctx.Response.WriteAsJsonAsync(new { ok = true });
 });
-app.MapGet("/data/{name}.js", (string name) =>
+app.MapGet("/data/{name}.js", async (string name, HttpContext ctx) =>
 {
-    var allowed = new[] { "papers", "cves" };
-    if (!allowed.Contains(name)) return Results.NotFound();
+    if (name != "papers" && name != "cves") { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    ctx.Response.ContentType = "application/javascript; charset=utf-8";
     var f = Path.Combine(vault, "docs", "data", name + ".js");
-    return Results.Content(File.Exists(f) ? File.ReadAllText(f) : "", "application/javascript; charset=utf-8");
+    if (File.Exists(f)) { await ctx.Response.WriteAsync(await File.ReadAllTextAsync(f)); return; }
+    using var embedded = Assembly.GetExecutingAssembly().GetManifestResourceStream($"data.{name}.js");
+    if (embedded is null) { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    await embedded.CopyToAsync(ctx.Response.Body);
+});
+app.MapGet("/assets/modules/{name}.js", async (string name, HttpContext ctx) =>
+{
+    if (name != "papers" && name != "cves") { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    using var embedded = Assembly.GetExecutingAssembly().GetManifestResourceStream($"m.{name}.js");
+    if (embedded is null) { ctx.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    ctx.Response.ContentType = "application/javascript; charset=utf-8";
+    await embedded.CopyToAsync(ctx.Response.Body);
 });
 // Notizen und Besprechungen: nur Markdown unter notes/ und meetings/ im Vault.
 static bool SafeRel(string rel) => System.Text.RegularExpressions.Regex.IsMatch(rel, @"^(notes|meetings)/[A-Za-z0-9_\-][A-Za-z0-9_\-.]{0,100}\.md$") && !rel.Contains("..");
