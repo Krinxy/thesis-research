@@ -1,8 +1,8 @@
 @echo off
-rem Startet den Accelerator mit dem uebergeordneten Ordner als Vault. Baut beim ersten Mal.
+rem Starts Milestones with the parent folder as the vault. Builds on first run.
 cd /d "%~dp0"
-if not exist out\win-x64\accelerator.exe (
-  echo Erstes Bauen, das dauert eine Minute ...
-  dotnet publish -c Release -r win-x64 -o out\win-x64 || (echo Bauen fehlgeschlagen. Ist das .NET 10 SDK installiert? & pause & exit /b 1)
+if not exist out\win-x64\milestones.exe (
+  echo First build, this takes about a minute ...
+  dotnet publish -c Release -r win-x64 -o out\win-x64 || (echo Build failed. Is the .NET 10 SDK installed? & pause & exit /b 1)
 )
-out\win-x64\accelerator.exe --vault ..
+out\win-x64\milestones.exe --vault ..
