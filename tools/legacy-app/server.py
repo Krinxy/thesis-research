@@ -1,7 +1,7 @@
 """Lokale Oberflaeche fuer die Literatur-Werkzeuge (nur 127.0.0.1, ausser openpyxl keine Abhaengigkeiten).
 
-Start:  python -X utf8 -I app/server.py        dann http://127.0.0.1:8765
-Fuehrt nur freigegebene Skripte aus tools/ aus. Schreiben nach Zotero nur mit Bestaetigung und nur,
+Start:  python -X utf8 -I tools/legacy-app/server.py        dann http://127.0.0.1:8765
+Fuehrt nur freigegebene Skripte aus tools/scripts/ aus. Schreiben nach Zotero nur mit Bestaetigung und nur,
 wenn der Dry-Run mindestens einen neuen Eintrag meldet. Kein Commit-Knopf (Commit macht der Autor).
 """
 import json
@@ -16,11 +16,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 APP = Path(__file__).resolve().parent
 PORT = 8765
-XLSX = ROOT / "paper_ratings.xlsx"
-DIRS = {"data", "methodik", "tools", "design", "team", "app"}
+XLSX = ROOT / "01_literature" / "01_literature/paper_ratings.xlsx"
+DIRS = {"00_project", "01_literature", "02_method", "03_analysis", "04_writing", "05_milestones", "tools"}
 PY = [sys.executable, "-X", "utf8", "-I"]
 
 
@@ -83,7 +83,7 @@ def batch(n):
         if r[0] not in labels:
             labels.append(r[0])
         if r[0] == f"Batch {n:02d}":
-            m = re.search(r"methodik/05_lesenotizen/[\w.\-]+\.md", str(r[12] or ""))
+            m = re.search(r"01_literature/reading-notes/[\w.\-]+\.md", str(r[12] or ""))
             rows.append({"pos": r[1], "titel": r[2], "arxiv": r[5] or "", "pdf": r[6] or "", "gruppe": r[7] or "",
                          "status": r[10] or "offen", "notiz": m.group(0) if m else ""})
     return {"n": n, "total": len(labels), "rows": rows}
@@ -120,21 +120,21 @@ def abstract_for(ident):
     except Exception:
         return {"abstract": "", "note": ""}
     a = ab.get(ident) or ab.get(ident.lower()) or {}
-    note = f"methodik/05_lesenotizen/{ident}.md"
+    note = f"01_literature/reading-notes/{ident}.md"
     return {"abstract": a.get("summary", ""), "note": note if (ROOT / note).exists() else ""}
 
 
 def do_zotero(csv_name, apply):
-    if not re.fullmatch(r"dryrun[a-z0-9_]*\.csv", csv_name) or not (ROOT / "data" / csv_name).exists():
+    if not re.fullmatch(r"dryrun[a-z0-9_]*\.csv", csv_name) or not (ROOT / "01_literature" / "data" / csv_name).exists():
         return {"ok": False, "out": "Unbekannte CSV-Datei."}
-    dry = run(["tools/zotero_push.py", "--csv", csv_name, "--ids", "all"], 180)
+    dry = run(["tools/scripts/zotero_push.py", "--csv", csv_name, "--ids", "all"], 180)
     m = re.search(r"(\d+) neu, (\d+) Duplikate", dry["out"])
     neu, dup = (int(m.group(1)), int(m.group(2))) if m else (None, None)
     if not apply:
         return {**dry, "neu": neu, "dup": dup}
     if not neu:
         return {"ok": False, "out": "Nichts anzulegen (0 neu), es wurde nichts geschrieben.\n" + dry["out"][:400], "neu": neu, "dup": dup}
-    res = run(["tools/zotero_push.py", "--csv", csv_name, "--ids", "all", "--apply"], 300)
+    res = run(["tools/scripts/zotero_push.py", "--csv", csv_name, "--ids", "all", "--apply"], 300)
     return {**res, "neu": neu, "dup": dup}
 
 
@@ -148,15 +148,15 @@ def api_post(d):
         return do_zotero(str(d.get("csv", "")), True)
     if a == "leseplan":
         n = int(d.get("size", 6))
-        return run(["tools/build_leseplan.py", str(n)]) if 1 <= n <= 30 else {"ok": False, "out": "Batchgroesse 1 bis 30."}
+        return run(["tools/scripts/build_leseplan.py", str(n)]) if 1 <= n <= 30 else {"ok": False, "out": "Batchgroesse 1 bis 30."}
     if a == "screening":
-        return run(["tools/build_screening.py"])
+        return run(["tools/scripts/build_screening.py"])
     if a == "screening_status":
-        return run(["tools/screening_status.py"])
+        return run(["tools/scripts/screening_status.py"])
     if a == "screening_merge":
-        return run(["tools/merge_screening.py"])
+        return run(["tools/scripts/merge_screening.py"])
     if a == "links":
-        return run(["tools/check_links.py"])
+        return run(["tools/scripts/check_links.py"])
     if a == "git":
         s = git("status", "--short")
         return {"ok": True, "out": (f"{len(s.splitlines())} geaenderte Pfade\n" + s) if s else "Arbeitsverzeichnis sauber."}
@@ -164,11 +164,11 @@ def api_post(d):
         kind, path = d.get("kind"), str(d.get("path", ""))
         if kind == "excel":
             os.startfile(XLSX)
-            return {"ok": True, "out": "paper_ratings.xlsx wird geoeffnet."}
+            return {"ok": True, "out": "01_literature/paper_ratings.xlsx wird geoeffnet."}
         if kind == "dir" and path in DIRS:
             os.startfile(ROOT / path)
             return {"ok": True, "out": f"Ordner {path}/ wird geoeffnet."}
-        if kind == "note" and re.fullmatch(r"methodik/05_lesenotizen/[\w.\-]+\.md", path) and (ROOT / path).exists():
+        if kind == "note" and re.fullmatch(r"01_literature/reading-notes/[\w.\-]+\.md", path) and (ROOT / path).exists():
             os.startfile(ROOT / path)
             return {"ok": True, "out": f"{path} wird geoeffnet."}
         return {"ok": False, "out": "Pfad nicht freigegeben."}

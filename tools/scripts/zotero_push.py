@@ -1,8 +1,8 @@
 """Legt Dry-Run-Zeilen in Zotero (lokale API) in BA_RAG_MCP_Security/01_Inbox an.
 
-Liest: data/<--csv> (Standard dryrun.csv), data/tag_vorschlag.csv (layer:), Zotero (Duplikatpruefung per DOI, arXiv-ID, Titel).
+Liest: 01_literature/data/<--csv> (Standard dryrun.csv), 01_literature/data/tag_vorschlag.csv (layer:), Zotero (Duplikatpruefung per DOI, arXiv-ID, Titel).
 Schreibt: nur mit --apply nach Zotero (Key aus ZOTERO_LOCAL_KEY bzw. ZOTERO_LOCAL_KEY_FILE); sonst Dry-Run.
-Aufruf: python -I tools/zotero_push.py [--csv dryrun_p2p3.csv] [--ids 1-5|all] [--apply]
+Aufruf: python -I tools/scripts/zotero_push.py [--csv dryrun_p2p3.csv] [--ids 1-5|all] [--apply]
 """
 import argparse
 import csv
@@ -13,7 +13,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://localhost:23119/api/users/0"
 TREE = {
     "00_Methodik": {},
@@ -95,7 +95,7 @@ def creators(authors, itype_g):
 def extra_tags(r):
     """layer: aus tag_vorschlag.csv, pasta: aus 'PASTA 4,6' in den Notizen."""
     out = []
-    p = ROOT / "data" / "tag_vorschlag.csv"
+    p = ROOT / "01_literature" / "data" / "tag_vorschlag.csv"
     if p.exists():
         for x in csv.DictReader(open(p, encoding="utf-8")):
             if x["quelle"] == "dryrun" and x["title"] == r["title"] and x["layer_vorschlag"]:
@@ -149,7 +149,7 @@ def main():
     a = ap.parse_args()
     KEY = key()
     SERVER_ID = urllib.request.urlopen("http://localhost:23119/api/users/0/collections?limit=1").headers["Zotero-Server-ID"]
-    rows = list(csv.DictReader(open(ROOT / "data" / a.csv, encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / "01_literature" / "data" / a.csv, encoding="utf-8")))
     if a.ids != "all":
         want = set()
         for p in a.ids.split(","):

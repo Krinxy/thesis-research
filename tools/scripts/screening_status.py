@@ -3,7 +3,7 @@
 Liest: cache/screening_ki/in_XX.json (Pakete), out_XX.json (Agent-Ergebnisse), Blatt 'KI' (Kopie).
 Schreibt nichts. Meldet je Paket: OK / FEHLT / UNVOLLSTAENDIG / UNGUELTIG und welche Zeilen noch offen sind.
 Exit-Code 0 nur, wenn alle Pakete OK sind und alle Zeilen in 'KI' eine Entscheidung haben.
-Aufruf: python -X utf8 -I tools/screening_status.py
+Aufruf: python -X utf8 -I tools/scripts/screening_status.py
 """
 import json
 import re
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "cache" / "screening_ki"
 ENTSCH = {"include", "unsicher", "exclude"}
 THEMEN = {"RAG", "MCP", "Agent", "Threat Modeling", "Sonstiges"}
@@ -91,7 +91,7 @@ pil = D / "out_00_pilot.json"
 if pil.exists():
     gesamt.update(e["entscheidung"] for e in json.load(open(pil, encoding="utf-8")))
 tmp = Path(tempfile.mkdtemp()) / "x.xlsx"
-shutil.copy(ROOT / "paper_ratings.xlsx", tmp)
+shutil.copy(ROOT / "01_literature" / "01_literature/paper_ratings.xlsx", tmp)
 rows = [r for r in load_workbook(tmp, read_only=True)["KI"].iter_rows(min_row=2, values_only=True) if r[1]]
 fertig = sum(1 for r in rows if len(r) > 9 and r[9])
 print(f"\nBlatt KI: {fertig} von {len(rows)} Zeilen mit Entscheidung. Verteilung (Pakete+Pilot): {dict(gesamt)}")

@@ -1,9 +1,9 @@
-"""Schreibt die KI-Screening-Ergebnisse (cache/screening_ki/out_XX.json) in das Blatt 'KI' von paper_ratings.xlsx.
+"""Schreibt die KI-Screening-Ergebnisse (cache/screening_ki/out_XX.json) in das Blatt 'KI' von 01_literature/paper_ratings.xlsx.
 
 Regeln: nur in LEERE Zellen schreiben (Eingaben bleiben unangetastet), Zuordnung ueber den Schluessel
 (arXiv/DOI bzw. Titel) wie in build_screening.py, ungueltige Werte werden uebersprungen und gemeldet.
 Das Blatt 'Ich' wird nie veraendert. Excel muss geschlossen sein. Backup nach cache/.
-Aufruf: python -X utf8 -I tools/merge_screening.py
+Aufruf: python -X utf8 -I tools/scripts/merge_screening.py
 """
 import json
 import re
@@ -13,8 +13,8 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-ROOT = Path(__file__).resolve().parent.parent
-X = ROOT / "paper_ratings.xlsx"
+ROOT = Path(__file__).resolve().parents[2]
+X = ROOT / "01_literature" / "01_literature/paper_ratings.xlsx"
 THEMEN = {"RAG", "MCP", "Agent", "Threat Modeling", "Sonstiges"}
 EVID = {"konzept", "poc", "empirisch", "vn", ""}
 ENTSCH = {"include", "unsicher", "exclude"}

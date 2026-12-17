@@ -1,11 +1,11 @@
-"""Baut in paper_ratings.xlsx die Blaetter 'Ich' und 'KI' (gleiches Layout, gleiche Zeilen) fuers Screening.
+"""Baut in 01_literature/paper_ratings.xlsx die Blaetter 'Ich' und 'KI' (gleiches Layout, gleiche Zeilen) fuers Screening.
 
-Zeilen: Bewertung (neue Paper), PASTA-Runden, TM-Erweiterung und Reverse Engineering (data/dryrun_tm_ext.csv, data/dryrun_re.csv, falls vorhanden),
+Zeilen: Bewertung (neue Paper), PASTA-Runden, TM-Erweiterung und Reverse Engineering (01_literature/data/dryrun_tm_ext.csv, 01_literature/data/dryrun_re.csv, falls vorhanden),
 Anbieter-Quellen (P2/P3), Altkorpus. Spalten fuer das, was beim Lesen festgehalten wird: gelesen,
 Thema, Mischung, Red Team (was genau), Evidenz, Entscheidung, Sterne, Begruendung.
 Handeingaben bleiben beim Neubau erhalten (Zuordnung ueber arXiv/DOI bzw. Titel). Backup nach cache/.
 Zusaetzlich: schlichte Ueberschriften auf allen Blaettern.
-Aufruf: python -X utf8 -I tools/build_screening.py
+Aufruf: python -X utf8 -I tools/scripts/build_screening.py
 """
 import csv, re, shutil
 from datetime import date
@@ -14,8 +14,8 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path(__file__).resolve().parent.parent
-X = ROOT / "paper_ratings.xlsx"
+ROOT = Path(__file__).resolve().parents[2]
+X = ROOT / "01_literature" / "01_literature/paper_ratings.xlsx"
 shutil.copy(X, ROOT / f"cache/paper_ratings.backup_{date.today()}_review.xlsx")
 wb = load_workbook(X)
 EIN = ["gelesen", "Thema", "gemischt mit", "Red Team: was genau", "Evidenz", "Entscheidung", "Sterne", "Begründung"]
@@ -39,7 +39,7 @@ for name in ("Screening", "Screening-Kriterien"):
 
 
 def rd(f):
-    p = ROOT / "data" / f
+    p = ROOT / "01_literature" / "data" / f
     return list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
 
 

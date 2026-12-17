@@ -1,9 +1,9 @@
 """Metadaten-Verifikation: Autoren, Jahr, DOI, Venue per arXiv-API bzw. Crossref (Titel muss passen).
 
-Liest: data/sources.csv.
-Schreibt: data/sources_verified.csv (v_*-Spalten) und methodik/verify.md (Log, ueberschreibt die Datei).
+Liest: 01_literature/data/sources.csv.
+Schreibt: 01_literature/data/sources_verified.csv (v_*-Spalten) und 01_literature/verify.md (Log, ueberschreibt die Datei).
 Nicht verifizierbare Felder bleiben leer. Kein Zotero-Zugriff.
-Aufruf: python -I tools/verify_metadata.py
+Aufruf: python -I tools/scripts/verify_metadata.py
 """
 import csv
 import difflib
@@ -17,7 +17,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 UA = "thesis-research-verifier (mailto:dominic.bechtold@icloud.com)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -103,7 +103,7 @@ def crossref_search(title):
 
 
 def main():
-    rows = list(csv.DictReader(open(ROOT / "data" / "sources.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / "01_literature" / "data" / "sources.csv", encoding="utf-8")))
     arx = arxiv_batch([r["arxiv"] for r in rows if r["arxiv"]])
     log = []
     out = []
@@ -149,12 +149,12 @@ def main():
         out.append({**r, "v_status": status, "v_origin": origin, "v_title": v_title, "v_authors": v_authors,
                     "v_year": v_year, "v_doi": v_doi, "v_venue": v_venue})
     cols = list(out[0].keys())
-    with open(ROOT / "data" / "sources_verified.csv", "w", encoding="utf-8", newline="") as f:
+    with open(ROOT / "01_literature" / "data" / "sources_verified.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(out)
-    with open(ROOT / "methodik" / "verify.md", "w", encoding="utf-8") as f:
-        f.write("# Verifikationslog\n\nErzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in data/sources_verified.csv leer.\n\n")
+    with open(ROOT / "01_literature" / "verify.md", "w", encoding="utf-8") as f:
+        f.write("# Verifikationslog\n\nErzeugt von tools/scripts/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in 01_literature/data/sources_verified.csv leer.\n\n")
         n_ok = sum(1 for o in out if o["v_status"] == "ok")
         f.write(f"Status: {n_ok}/{len(out)} Eintraege per arXiv/Crossref mit passendem Titel verifiziert.\n\n")
         for rid, msg in log:

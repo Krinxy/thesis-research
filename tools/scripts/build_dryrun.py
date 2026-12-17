@@ -1,14 +1,14 @@
 """Baut den Dry-Run fuer den Zotero-Import (Itemtyp, Tags, geplante Korpus-Collection).
 
-Liest: data/sources_verified.csv.
-Schreibt: data/dryrun.csv (alle Quellen mit Ziel 01_Inbox, scr:unsicher); kein Zotero-Zugriff.
-Aufruf: python -I tools/build_dryrun.py
+Liest: 01_literature/data/sources_verified.csv.
+Schreibt: 01_literature/data/dryrun.csv (alle Quellen mit Ziel 01_Inbox, scr:unsicher); kein Zotero-Zugriff.
+Aufruf: python -I tools/scripts/build_dryrun.py
 """
 import csv
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 ITEM_TYPES = {
     "1": "conferencePaper", "2": "conferencePaper", "3": "journalArticle", "21": "conferencePaper",
@@ -29,7 +29,7 @@ def ev_tag(raw):
 
 
 def main():
-    rows = list(csv.DictReader(open(ROOT / "data" / "sources_verified.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / "01_literature" / "data" / "sources_verified.csv", encoding="utf-8")))
     out = []
     for r in rows:
         t = r["type"]
@@ -57,7 +57,7 @@ def main():
             "needs_manual": "ja" if r["v_status"] != "ok" else "",
             "notes": r["notes"],
         })
-    with open(ROOT / "data" / "dryrun.csv", "w", encoding="utf-8", newline="") as f:
+    with open(ROOT / "01_literature" / "data" / "dryrun.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)

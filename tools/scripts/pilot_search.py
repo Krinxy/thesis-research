@@ -1,8 +1,8 @@
 """Pilot-Suche: misst den Recall der Suchstrings (Strang D/E/F) gegen die bekannten Quellen.
 
-Liest: data/sources.csv (arXiv-IDs); fragt die arXiv-API ab.
+Liest: 01_literature/data/sources.csv (arXiv-IDs); fragt die arXiv-API ab.
 Schreibt: cache/pilot_search.json (Query, Gesamttreffer, Recall, Hits/Misses); Zotero unberuehrt.
-Aufruf: python -I tools/pilot_search.py
+Aufruf: python -I tools/scripts/pilot_search.py
 """
 import csv
 import json
@@ -14,7 +14,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "cache"
 ATOM = "{http://www.w3.org/2005/Atom}"
 MAX = 400
@@ -78,7 +78,7 @@ def matches(query, ids):
 
 
 def main():
-    rows = list(csv.DictReader(open(ROOT / "data" / "sources.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(ROOT / "01_literature" / "data" / "sources.csv", encoding="utf-8")))
     known = {r["arxiv"]: r["id"] for r in rows if r["arxiv"]}
     CACHE.mkdir(exist_ok=True)
     result = {}

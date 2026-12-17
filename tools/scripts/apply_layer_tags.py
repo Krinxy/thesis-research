@@ -1,4 +1,4 @@
-"""Fuegt layer:-Tags aus data/tag_vorschlag.csv zu bestehenden Zotero-Items hinzu (bestehende Tags bleiben). Dry-Run ohne --apply."""
+"""Fuegt layer:-Tags aus 01_literature/data/tag_vorschlag.csv zu bestehenden Zotero-Items hinzu (bestehende Tags bleiben). Dry-Run ohne --apply."""
 import argparse
 import csv
 import json
@@ -6,7 +6,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://localhost:23119/api/users/0"
 ap = argparse.ArgumentParser()
 ap.add_argument("--apply", action="store_true")
@@ -23,7 +23,7 @@ def call(method, path, body=None):
         return json.loads(r.read() or b"null")
 
 
-plan = {r["id_oder_key"]: r for r in csv.DictReader(open(ROOT / "data" / "tag_vorschlag.csv", encoding="utf-8")) if r["quelle"] == "zotero" and r["layer_vorschlag"]}
+plan = {r["id_oder_key"]: r for r in csv.DictReader(open(ROOT / "01_literature" / "data" / "tag_vorschlag.csv", encoding="utf-8")) if r["quelle"] == "zotero" and r["layer_vorschlag"]}
 batch = []
 for k, r in plan.items():
     item = call("GET", f"/items/{k}")

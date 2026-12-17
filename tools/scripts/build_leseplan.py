@@ -1,8 +1,8 @@
-"""Fuegt paper_ratings.xlsx das Blatt 'Leseplan' hinzu (Lese-Batches = Tagesabschnitte).
+"""Fuegt 01_literature/paper_ratings.xlsx das Blatt 'Leseplan' hinzu (Lese-Batches = Tagesabschnitte).
 
 Sterne bleiben in 'Bewertung' / 'Korpus (bestehend)' (eine Quelle der Wahrheit); der Leseplan
 zieht sie per Formel. Vorhandene Eingaben werden nie ueberschrieben; Backup nach cache/.
-Aufruf: python -I tools/build_leseplan.py [Batchgroesse, Standard 6]
+Aufruf: python -I tools/scripts/build_leseplan.py [Batchgroesse, Standard 6]
 """
 import shutil, sys
 from datetime import date
@@ -11,8 +11,8 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-ROOT = Path(__file__).resolve().parent.parent
-X = ROOT / "paper_ratings.xlsx"
+ROOT = Path(__file__).resolve().parents[2]
+X = ROOT / "01_literature" / "01_literature/paper_ratings.xlsx"
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 shutil.copy(X, ROOT / f"cache/paper_ratings.backup_{date.today()}_leseplan.xlsx")
 wb = load_workbook(X)

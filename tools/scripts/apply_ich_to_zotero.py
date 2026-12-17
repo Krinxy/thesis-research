@@ -1,11 +1,11 @@
-"""Uebertraegt Entscheidungen aus Blatt 'Ich' (paper_ratings.xlsx, Spalte J) nach Zotero:
+"""Uebertraegt Entscheidungen aus Blatt 'Ich' (01_literature/paper_ratings.xlsx, Spalte J) nach Zotero:
 scr:-Tag setzen und Item von 01_Inbox nach 02_Screening/<Include|Unsicher|Exclude> verschieben.
-Dry-Run (schreibt data/dryrun_ich_zotero.csv), Zotero nur mit --apply. Aufruf: python -I tools/apply_ich_to_zotero.py [--apply]"""
+Dry-Run (schreibt 01_literature/data/dryrun_ich_zotero.csv), Zotero nur mit --apply. Aufruf: python -I tools/scripts/apply_ich_to_zotero.py [--apply]"""
 import argparse, csv, json, os, re, urllib.request
 from pathlib import Path
 import openpyxl
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://localhost:23119/api/users/0"
 ap = argparse.ArgumentParser(); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
 SID = urllib.request.urlopen(BASE + "/collections?limit=1").headers["Zotero-Server-ID"]
@@ -46,7 +46,7 @@ byid = {}
 for i in items:
     if aid(i): byid.setdefault(aid(i), []).append(i)
 
-ws = openpyxl.load_workbook(ROOT / "paper_ratings.xlsx")["Ich"]
+ws = openpyxl.load_workbook(ROOT / "01_literature" / "01_literature/paper_ratings.xlsx")["Ich"]
 rows, batch = [], []
 for r in range(2, ws.max_row + 1):
     dec, ax = ws.cell(r, 10).value, str(ws.cell(r, 3).value or "").strip()
@@ -65,7 +65,7 @@ for r in range(2, ws.max_row + 1):
         if row["status"] == "aendern":
             batch.append({"key": hit[0]["key"], "version": d["version"], "tags": [{"tag": t} for t in newtags], "collections": colls})
     rows.append(row)
-out = ROOT / "data" / "dryrun_ich_zotero.csv"
+out = ROOT / "01_literature" / "data" / "dryrun_ich_zotero.csv"
 with open(out, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 print(len(rows), "Ich-Zeilen,", len(batch), "Items werden geaendert ->", out.name)

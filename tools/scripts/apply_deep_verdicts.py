@@ -1,9 +1,9 @@
-"""Traegt Volltext-Urteile (cache/deep/<arxiv>.json) ins Blatt 'KI' von paper_ratings.xlsx ein.
+"""Traegt Volltext-Urteile (cache/deep/<arxiv>.json) ins Blatt 'KI' von 01_literature/paper_ratings.xlsx ein.
 
 Nur Eintraege mit lesetiefe "Volltext" ersetzen das bisherige Abstract-Urteil in 'KI'; das alte Urteil
 bleibt als Vermerk in der Begruendung erhalten. 'Ich' wird nie veraendert. Im 'Leseplan' wird die Notiz-
 spalte gesetzt, falls leer. Ungueltige Dateien werden uebersprungen und gemeldet. Backup nach cache/.
-Excel muss geschlossen sein. Aufruf: python -X utf8 -I tools/apply_deep_verdicts.py
+Excel muss geschlossen sein. Aufruf: python -X utf8 -I tools/scripts/apply_deep_verdicts.py
 """
 import json
 import re
@@ -13,9 +13,9 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "cache" / "deep"
-X = ROOT / "paper_ratings.xlsx"
+X = ROOT / "01_literature" / "01_literature/paper_ratings.xlsx"
 ENTSCH = {"include", "unsicher", "exclude"}
 THEMEN = {"RAG", "MCP", "Agent", "Threat Modeling", "Sonstiges"}
 EVID = {"konzept", "poc", "empirisch", "vn", ""}
@@ -76,8 +76,8 @@ for row in ws.iter_rows(min_row=2):
 lp = wb["Leseplan"]
 for row in lp.iter_rows(min_row=2):
     a = str(row[5].value or "").strip().lower()
-    if a in res and not row[12].value and (ROOT / f"methodik/05_lesenotizen/{a}.md").exists():
-        row[12].value = f"KI-Notiz (ungeprueft): methodik/05_lesenotizen/{a}.md"
+    if a in res and not row[12].value and (ROOT / f"01_literature/reading-notes/{a}.md").exists():
+        row[12].value = f"KI-Notiz (ungeprueft): 01_literature/reading-notes/{a}.md"
 wb.save(X)
 print(f"{n} Urteile im Blatt 'KI' auf Volltext aktualisiert, {len(skip)} Dateien uebersprungen")
 for f, e in skip:

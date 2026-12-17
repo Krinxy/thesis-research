@@ -1,8 +1,8 @@
 """arXiv-Kandidatensuche: fuehrt Suchstrings aus einer Textdatei gegen die arXiv-API aus.
 
-Liest: Query-Datei (eine Query pro Zeile, # = Kommentar), data/sources.csv (bekannte arXiv-IDs).
+Liest: Query-Datei (eine Query pro Zeile, # = Kommentar), 01_literature/data/sources.csv (bekannte arXiv-IDs).
 Schreibt: cache/candidates.json (neue Kandidaten ab 2023-06, werden zusammengefuehrt); Zotero unberuehrt.
-Aufruf: python -I tools/arxiv_harvest.py <queries.txt> [Treffer_pro_Query, Standard 30]
+Aufruf: python -I tools/scripts/arxiv_harvest.py <queries.txt> [Treffer_pro_Query, Standard 30]
 """
 import csv
 import json
@@ -14,7 +14,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 A = "{http://www.w3.org/2005/Atom}"
 AX = "{http://arxiv.org/schemas/atom}"
 
@@ -47,7 +47,7 @@ def parse(e):
 def main():
     queries = [l.strip() for l in open(sys.argv[1], encoding="utf-8") if l.strip() and not l.startswith("#")]
     per = int(sys.argv[2]) if len(sys.argv) > 2 else 30
-    known = {r["arxiv"] for r in csv.DictReader(open(ROOT / "data" / "sources.csv", encoding="utf-8")) if r["arxiv"]}
+    known = {r["arxiv"] for r in csv.DictReader(open(ROOT / "01_literature" / "data" / "sources.csv", encoding="utf-8")) if r["arxiv"]}
     cand = {}
     for q in queries:
         root = api({"search_query": q, "max_results": per, "sortBy": "relevance"})
