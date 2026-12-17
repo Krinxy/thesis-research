@@ -1,6 +1,6 @@
 # Screening-Kriterien (Entwurf, vom Autor zu bestätigen)
 
-Grundlage für das KI-Screening im Blatt `KI` von `paper_ratings.xlsx`. Dein eigenes Screening im Blatt `Ich` läuft unabhängig davon. Ändere diese Datei, wenn dir ein Kriterium nicht passt; das KI-Screening lässt sich danach neu laufen.
+Grundlage für das KI-Screening im Blatt `KI` von `01_literature/paper_ratings.xlsx`. Dein eigenes Screening im Blatt `Ich` läuft unabhängig davon. Ändere diese Datei, wenn dir ein Kriterium nicht passt; das KI-Screening lässt sich danach neu laufen.
 
 Scope laut Autor: RAG, MCP und Agenten; Ziel ist Threat Modeling, mit Red-Team- und Reverse-Engineering-Anteil.
 

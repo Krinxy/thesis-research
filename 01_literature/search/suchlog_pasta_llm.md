@@ -1,8 +1,8 @@
 # Suchprotokoll: PASTA + LLM/Agent/MCP/RAG und angrenzende Threat-Modeling-Suchen
 
-Datum der Suche: 2026-10-24. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, bis 100 Treffer je Anfrage, Tool `tools/arxiv_harvest.py`). Rohdaten (alle Treffer inkl. Metadaten, je Anfrage die ID-Liste): `cache/suche_pasta_llm_raw.json`. Metadaten ausschliesslich aus der API. Es wurde nur Titel/Abstract/Kategorie-Index durchsucht (`all:` = alle Felder inkl. Titel/Abstract/Kommentar, nicht Volltext). Andere Datenbanken (Google Scholar, Semantic Scholar, IEEE, ACM, Springer) wurden NICHT durchsucht.
+Datum der Suche: 2026-10-24. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, bis 100 Treffer je Anfrage, Tool `tools/scripts/arxiv_harvest.py`). Rohdaten (alle Treffer inkl. Metadaten, je Anfrage die ID-Liste): `cache/suche_pasta_llm_raw.json`. Metadaten ausschliesslich aus der API. Es wurde nur Titel/Abstract/Kategorie-Index durchsucht (`all:` = alle Felder inkl. Titel/Abstract/Kommentar, nicht Volltext). Andere Datenbanken (Google Scholar, Semantic Scholar, IEEE, ACM, Springer) wurden NICHT durchsucht.
 
-Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer, `ausgewaehlt` = davon als neue Kandidaten in `paper_ratings.xlsx` / `data/dryrun_ragleak.csv` aufgenommen (nach Dedup gegen data/dryrun.csv, data/dryrun_ragleak.csv, data/sources.csv, data/sources_verified.csv, data/zotero_extras.csv, data/zotero_library.json per arXiv-ID und normalisiertem Titel).
+Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer, `ausgewaehlt` = davon als neue Kandidaten in `01_literature/paper_ratings.xlsx` / `01_literature/data/dryrun_ragleak.csv` aufgenommen (nach Dedup gegen 01_literature/data/dryrun.csv, 01_literature/data/dryrun_ragleak.csv, 01_literature/data/sources.csv, 01_literature/data/sources_verified.csv, 01_literature/data/zotero_extras.csv, 01_literature/data/zotero_library.json per arXiv-ID und normalisiertem Titel).
 
 | ID | Suchstring | total | abgerufen | ausgewaehlt |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Alle Aussagen gelten nur fuer arXiv, Stand 2026-10-24, Titel/Abstract/Kommentar-
 
 ## Aufgenommene Kandidaten (25, alle scr:unsicher, src:preprint, peer:no; ev:/owasp:/stride: leer)
 
-Einordnung nach Gruppen siehe `tools/build_ragleak_excel.py` (Block "Erweiterung 2026-10-24"). Gruppe gesamt jetzt: A 1, B 15, C 10, D 12, E 13, F 17 (inkl. der urspruenglichen 43 Zeilen). Bereich, PASTA-Stufe und Themen sind Vorschlaege aus dem Abstract, nicht verifiziert.
+Einordnung nach Gruppen siehe `tools/scripts/build_ragleak_excel.py` (Block "Erweiterung 2026-10-24"). Gruppe gesamt jetzt: A 1, B 15, C 10, D 12, E 13, F 17 (inkl. der urspruenglichen 43 Zeilen). Bereich, PASTA-Stufe und Themen sind Vorschlaege aus dem Abstract, nicht verifiziert.
 
 Nicht aufgenommen trotz Treffer (Begruendung): PASTA-Anwendungen in fremden Domaenen (2507.14007, 2208.02592, 2009.13300); LLM-als-Werkzeug-fuer-Threat-Modeling in Hardware/Automotive/6G (2505.06821, 2504.18083, 2505.04101, 2605.10808, 2607.27528, 2610.03820: Attack-Tree-/STRIDE-Automatisierung, kein Bezug zu RAG/MCP/Agenten als Schutzobjekt); reine Performance/Kosten bei Multi-Tenant (2401.07119, 2607.12188); Akronym-Kollisionen PASTA (Q03).
 

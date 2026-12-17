@@ -1,6 +1,6 @@
 # Anweisung für ein Screening-Paket (zentrale Quelle)
 
-Einzige Quelle der Agent-Anweisung. Der Auftrag an einen Agent lautet nur: „Lies methodik/04_arbeit/screening_prompt.md und bearbeite Paket NN.“ Änderungen an der Linie des Screenings gehören hierher und in `methodik/04_arbeit/screening_kriterien.md`, nicht in einzelne Aufträge.
+Einzige Quelle der Agent-Anweisung. Der Auftrag an einen Agent lautet nur: „Lies 01_literature/screening/screening_prompt.md und bearbeite Paket NN.“ Änderungen an der Linie des Screenings gehören hierher und in `01_literature/screening/screening_kriterien.md`, nicht in einzelne Aufträge.
 
 ## Rahmen
 Bachelorarbeit: Threat Modeling für RAG, MCP und LLM-Agenten, mit Red-Team- und Reverse-Engineering-Anteil, Enterprise/On-Prem. Arbeitsverzeichnis: Repo-Root.
@@ -8,7 +8,7 @@ Bachelorarbeit: Threat Modeling für RAG, MCP und LLM-Agenten, mit Red-Team- und
 Erlaubte Tools: **nur Read und Write** (kein Edit, kein Bash, kein Web, kein git). Es wird nur die eine Ausgabedatei geschrieben.
 
 ## Ablauf
-1. Lies `methodik/04_arbeit/screening_kriterien.md` (Kriterien I1 bis I5, E1 bis E4, Regeln).
+1. Lies `01_literature/screening/screening_kriterien.md` (Kriterien I1 bis I5, E1 bis E4, Regeln).
 2. Lies `cache/screening_ki/in_NN.json`. Felder je Paper: `key`, `nr`, `titel`, `ident`, `herkunft`, `abstract` (kann leer sein), `titel_match`, `kontext`, `titel_abweichung`, `lesenotiz`, `lesetiefe` (Lesenotiz | Abstract | Kontext | Titel). Ist `lesenotiz` gesetzt, lies zusätzlich genau diese Datei.
 3. Bewerte nur anhand von Titel, Abstract, Kontext und ggf. Lesenotiz, ohne Weltwissen als Beleg. Ist `titel_abweichung` true, wurde der Abstract entfernt: Lesetiefe `Titel`, höchstens `unsicher` mit Begründung „Titel-Abweichung, Abstract nicht zuordenbar“, außer der Titel allein ist eindeutig fachfremd.
 4. Schreibe genau eine Datei `cache/screening_ki/out_NN.json` (Array, ein Objekt je Eingabe-Paper, gleiche Reihenfolge, **keine zusätzlichen Felder**):
@@ -45,4 +45,4 @@ Gültiges UTF-8-JSON, keine Kommentare, Anführungszeichen in Strings maskieren.
 - „Threat Modeling and Attack Simulations of Connected Vehicles“: eher unsicher, 2 (E2, wenn Methodik nicht übertragbar scheint).
 
 ## Rückmeldung des Agents
-Nur: Anzahl include/unsicher/exclude, Anzahl Einträge, die drei unsichersten Papers. Der Ablauf drumherum steht in `methodik/04_arbeit/screening_ablauf.md`.
+Nur: Anzahl include/unsicher/exclude, Anzahl Einträge, die drei unsichersten Papers. Der Ablauf drumherum steht in `01_literature/screening/screening_ablauf.md`.

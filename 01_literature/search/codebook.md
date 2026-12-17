@@ -1,12 +1,12 @@
 # Codebuch für Zotero-Tags (Version 0.1, 13.10.2026)
 
-> Stand 13.10.2026, teils überholt (Quellenzahl, Tags). Aktueller Zählstand: team/STATUS.md.
+> Stand 13.10.2026, teils überholt (Quellenzahl, Tags). Aktueller Zählstand: 00_project/STATUS.md.
 
 Regeln
 1. Jede Quelle erhält genau **eine Primärkategorie** (Collection unter `03_Korpus`); Mehrfachzuordnung nur über zusätzliche Collections, nicht über Tags.
 2. Tags sind klein geschrieben, Format `präfix:wert`. Versionen stehen im Wert (`owasp:LLM09:2026`).
 3. Im Zweifel `scr:unsicher` lassen; kein Tag ohne Beleg im Volltext oder Abstract.
-4. Reliabilität: 10 % der Quellen (zufällig, Seed festhalten) nach einer Woche erneut codieren und Übereinstimmung (Cohens Kappa oder einfache Übereinstimmung) in `methodik/` protokollieren.
+4. Reliabilität: 10 % der Quellen (zufällig, Seed festhalten) nach einer Woche erneut codieren und Übereinstimmung (Cohens Kappa oder einfache Übereinstimmung) in `02_method/` protokollieren.
 
 | Präfix | Werte | Definition und Abgrenzung |
 |---|---|---|
@@ -18,7 +18,7 @@ Regeln
 | `stride:` | `S`, `T`, `R`, `I`, `D`, `E` | Bedrohungskategorie im Sinne von STRIDE, die die Quelle primär adressiert. |
 | `linddun:` | `L`, `I`, `Nr`, `D`, `Dd`, `U`, `Nc` | Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance. |
 | `comp:` | `vectorstore`, `embedding`, `llm`, `orchestrator`, `mcp-server`, `mcp-client`, `idp`, `policy`, `tooling`, `audit` | Architekturkomponente im Fokus. |
-| `tb:` | `user-orch`, `orch-llm`, `orch-mcp`, `mcp-backend`, `ingest`, `tenant` | Vertrauensgrenze (siehe `design/architecture_sketch.md`). |
+| `tb:` | `user-orch`, `orch-llm`, `orch-mcp`, `mcp-backend`, `ingest`, `tenant` | Vertrauensgrenze (siehe `03_analysis/design/architecture_sketch.md`). |
 | `mit:` | `abac`, `rls`, `prefilter`, `token-exchange`, `audience-binding`, `allowlist`, `hitl`, `audit-log`, `sandbox`, `detector`, `attestation` | Mitigationstyp, falls die Quelle eine bewertet. |
 | `ctx:` | `onprem`, `cloud`, `multitenant`, `single-tenant`, `enterprise`, `gdpr` | Einsatzkontext, den die Quelle tatsächlich adressiert (nicht nur nennt). |
 

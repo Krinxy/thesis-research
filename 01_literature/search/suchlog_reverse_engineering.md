@@ -1,10 +1,10 @@
 # Suchprotokoll: Reverse Engineering im Kontext LLM/Agent/MCP/RAG (Gruppe H)
 
-Datum der Suche: 2026-11-01. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, je Anfrage bis 40 Treffer, `api`/`parse` aus `tools/arxiv_harvest.py`). Metadaten ausschliesslich aus der API; DOI/Venue nicht geliefert, daher leer bzw. `arXiv`. Nur Titel/Abstract-Index (`abs:`/`all:`), kein Volltext. Andere Datenbanken nicht durchsucht.
+Datum der Suche: 2026-11-01. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, je Anfrage bis 40 Treffer, `api`/`parse` aus `tools/scripts/arxiv_harvest.py`). Metadaten ausschliesslich aus der API; DOI/Venue nicht geliefert, daher leer bzw. `arXiv`. Nur Titel/Abstract-Index (`abs:`/`all:`), kein Volltext. Andere Datenbanken nicht durchsucht.
 
-Dedup: gegen `data/dryrun.csv`, `data/dryrun_ragleak.csv`, `data/dryrun_p2p3.csv` (`data/dryrun_tm_ext.csv` existiert nicht) und die Zotero-Bibliothek (lokale API, lesend, `items/top`, limit=100 mit Paging, 518 Items) per arXiv-ID, Titel, DOI/Journal-Ref. Von 546 eindeutigen Treffern blieben 511 nach Dedup; daraus wurden 25 nach Themennaehe ausgewaehlt.
+Dedup: gegen `01_literature/data/dryrun.csv`, `01_literature/data/dryrun_ragleak.csv`, `01_literature/data/dryrun_p2p3.csv` (`01_literature/data/dryrun_tm_ext.csv` existiert nicht) und die Zotero-Bibliothek (lokale API, lesend, `items/top`, limit=100 mit Paging, 518 Items) per arXiv-ID, Titel, DOI/Journal-Ref. Von 546 eindeutigen Treffern blieben 511 nach Dedup; daraus wurden 25 nach Themennaehe ausgewaehlt.
 
-Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer (max. 40), `aufgenommen` = Zahl der aus dieser Anfrage stammenden Kandidaten in `data/dryrun_re.csv` (ein Kandidat kann mehreren Anfragen zugeordnet sein).
+Spalten: `total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer (max. 40), `aufgenommen` = Zahl der aus dieser Anfrage stammenden Kandidaten in `01_literature/data/dryrun_re.csv` (ein Kandidat kann mehreren Anfragen zugeordnet sein).
 
 | ID | Suchstring | total | abgerufen | aufgenommen |
 |---|---|---|---|---|

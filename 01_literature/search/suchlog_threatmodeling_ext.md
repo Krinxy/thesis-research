@@ -1,8 +1,8 @@
 # Suchprotokoll: Threat-Modeling-Erweiterung (STRIDE/PASTA/LINDDUN/Attack Trees/MAESTRO/OWASP/Risiko) fuer RAG, MCP, Agenten
 
-Datum der Suche: 2026-11-01. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, bis 50 Treffer je Anfrage, `api`/`parse` aus `tools/arxiv_harvest.py`). Rohdaten lagen nur im Temp-Ordner (nicht im Repo). Metadaten ausschliesslich aus der API; Titel/Abstract-Suche (`all:` bzw. `abs:`), nicht Volltext. Andere Datenbanken NICHT durchsucht.
+Datum der Suche: 2026-11-01. Quelle: arXiv-API (`export.arxiv.org/api/query`, `sortBy=relevance`, bis 50 Treffer je Anfrage, `api`/`parse` aus `tools/scripts/arxiv_harvest.py`). Rohdaten lagen nur im Temp-Ordner (nicht im Repo). Metadaten ausschliesslich aus der API; Titel/Abstract-Suche (`all:` bzw. `abs:`), nicht Volltext. Andere Datenbanken NICHT durchsucht.
 
-`total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer (max. 50), `neu` = abgerufen und weder in data/dryrun.csv, data/dryrun_ragleak.csv, data/dryrun_p2p3.csv noch in Zotero (nur lesend, `items/top`, 518 Items; Abgleich per arXiv-ID, DOI, normalisiertem Titel) und ab 2023-01, `aufgenommen` = in `data/dryrun_tm_ext.csv`. Q29-Q36 wurden nach Q01-Q28 als Nachschaerfung ergaenzt.
+`total` = von arXiv gemeldete Trefferzahl, `abgerufen` = geladene Treffer (max. 50), `neu` = abgerufen und weder in 01_literature/data/dryrun.csv, 01_literature/data/dryrun_ragleak.csv, 01_literature/data/dryrun_p2p3.csv noch in Zotero (nur lesend, `items/top`, 518 Items; Abgleich per arXiv-ID, DOI, normalisiertem Titel) und ab 2023-01, `aufgenommen` = in `01_literature/data/dryrun_tm_ext.csv`. Q29-Q36 wurden nach Q01-Q28 als Nachschaerfung ergaenzt.
 
 | ID | Suchstring | total | abgerufen | neu | aufgenommen |
 |---|---|---|---|---|---|

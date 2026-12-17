@@ -1,6 +1,6 @@
 # Verifikationslog
 
-Erzeugt von tools/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in data/sources_verified.csv leer.
+Erzeugt von tools/scripts/verify_metadata.py. Felder, die nicht verifizierbar waren, bleiben in 01_literature/data/sources_verified.csv leer.
 
 Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
@@ -335,7 +335,7 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - #359 (PASTA-Buch): Crossref schreibt Ucedavélez, die Notiz bisher UcedaVélez; Volltext und Peer-Review-Status nicht geprueft (peer:no als Vorsicht).
 - #344: Abstract nennt MAESTRO (7 Layer), nicht PASTA-Stufen; "STRIDE/PASTA statisch" nur aus Suchtreffer, Volltext offen.
 - Relevanz-Einordnung (Stufe 3-7) in notes ist meine Lesart, nicht aus den Papern verifiziert. Keine owasp:-Tags vergeben (manuell vom Autor).
-- tools/zotero_push.py: Itemtyp book (DOI, publisher) ergaenzt.
+- tools/scripts/zotero_push.py: Itemtyp book (DOI, publisher) ergaenzt.
 - Nicht aufgenommen (Randtreffer): ThreatGPT, AAGATE, A2A-Paper, Robotik-Threat-Modeling; bei Bedarf nachziehen.
 
 ## PASTA-Runde 2 (22.10.2026)
@@ -346,12 +346,12 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - Mapping auf PASTA-Stufen in notes = meine Lesart.
 
 ## Vollstaendiger Push (22.10.2026)
-- Alle 376 Zeilen aus data/dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus data/zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
+- Alle 376 Zeilen aus 01_literature/data/dryrun.csv sind in Zotero (01_Inbox, scr:unsicher); Zotero zaehlt danach 422 Top-Level-Items (inkl. frueherer Eintraege aus 01_literature/data/zotero_extras.csv). Zweiter Dry-Run: 0 neu, 376 Duplikate.
 - Darunter 31 "unverifiziert" und 10 "titel-abweichung": in Zotero, aber Metadaten dort nicht belegt; vor Nutzung im Text manuell pruefen (siehe jeweilige Eintraege oben).
 
 ## PASTA-Runde 3 (22.10.2026)
 - #380-388: 9 arXiv-Quellen (API-geprueft), 0 Duplikate, in 01_Inbox mit scr:unsicher.
-- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in methodik/02_rahmen/pasta_threat_modeling.md.
+- #344 (2508.10043) Volltext geprueft: nennt PASTA nur als Kritikpunkt (statische Grenzen, feste Angreiferziele), stuetzt sich auf eine zitierte Quelle; Details in 02_method/framework/pasta_threat_modeling.md.
 - Semantic-Scholar-Abfrage lieferte in diesem Lauf kein Ergebnis (Timeout); nicht ausgewertet.
 
 ## PASTA-Runde 4 (22.10.2026)
@@ -363,7 +363,7 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 ## PASTA-Runde 5, Snowballing (22.10.2026)
 - Methode: OpenAlex-Referenzlisten von 8 Seeds (Thremolia, Konev-Survey, Nweke-Review, 2506.23260 u. a.; bei 4 Seeds lieferte OpenAlex keine Referenzen) plus 60 Werke, die das PASTA-Buch ab 2024-06 zitieren. Daraus 14 handverlesen, Metadaten per Crossref.
-- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus data/dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
+- #407-420 gepusht (11 neu in Zotero): #410 (ThreMoLIA, ACM) war Duplikat und wurde aus 01_literature/data/dryrun.csv entfernt; #415 (STRIFE) und #414 u. a. als journalArticle/conferencePaper angelegt.
 - Uebersprungen, weil Itemtyp bookSection im Push-Skript fehlt: 10.1007/978-3-031-92833-8_14 (Automation vs. Mensch im Threat Modeling) und 10.1007/978-3-032-05188-2_15 (Threat-Extraktion mit LLM-Agenten). Auf Wunsch Skript erweitern.
 - PASTA-Bezug aus Zitationsbeziehung, nicht aus Volltext geprueft.
 
@@ -372,9 +372,9 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 - Die Stufen-Zuordnung in notes (Stufe 1-7) ist meine Lesart aus Titel/Abstract-Treffer, nicht aus dem Volltext. Stufe 1 und 2 sind duenn belegt (Compliance/Scope-Literatur fuer Agenten kaum vorhanden), Stufe 5 (Vulnerability/CVSS) ebenfalls: nur 2 passende Treffer.
 - Nicht aufgenommen: Randtreffer ohne Security-/Threat-Bezug (Finanz-, Medizin-, Fahrzeug-Agenten), Code-Vulnerability-Detection-Paper.
 
-## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe methodik/01_suche/suchlog_pasta_llm.md)
+## Paper-Scout 2026-10-24 (Suche PASTA+LLM/Agent/MCP/RAG, siehe 01_literature/search/suchlog_pasta_llm.md)
 
-- 25 neue Kandidaten in data/dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
+- 25 neue Kandidaten in 01_literature/data/dryrun_ragleak.csv (Datei neu gebaut, 68 Zeilen, IDs 341 bis 408 nach Gruppe sortiert neu vergeben; die 43 bisherigen Zeilen sind inhaltlich erhalten, Backup in cache/dryrun_ragleak.backup_2026-10-24.csv): Titel, Autoren, Datum, Abstract direkt aus der arXiv-API.
 - Leer gelassen, nicht verifiziert: DOI (nicht von arXiv geliefert, Crossref nicht abgefragt), Venue und Peer-Review-Status (alle als Preprint, peer:no; einen Venue-Hinweis im arXiv-Kommentar uebernimmt das Skript nur in die Notiz, nicht ins Feld venue).
 - ev:, owasp:, stride: bewusst leer (manuell vom Autor). Bereich, PASTA-Stufe, Themen, Naehe = Vorschlaege aus dem Abstract.
 - 2606.22214 (TRACE) nennt PASTA nur im Vergleich, kein LLM-Bezug; als Rahmen-Kandidat aufgenommen, Relevanz unsicher.
@@ -389,10 +389,10 @@ Status: 299/340 Eintraege per arXiv/Crossref mit passendem Titel verifiziert.
 
 ## red-protocol-Quellen, Dry-Run (23.11.2026)
 
-Quellen aus red-protocol/writing/references.bib, cross-checked gegen arXiv-API bzw. genai.owasp.org. Dry-Run-Zeilen in data/dryrun_redprotocol.csv (#625-629), noch nicht gepusht (Zotero lokal nicht erreichbar, siehe unten).
+Quellen aus red-protocol/writing/references.bib, cross-checked gegen arXiv-API bzw. genai.owasp.org. Dry-Run-Zeilen in 01_literature/data/dryrun_redprotocol.csv (#625-629), noch nicht gepusht (Zotero lokal nicht erreichbar, siehe unten).
 
-- zou2025poisonedrag (PoisonedRAG, arXiv:2402.07867) per arXiv-API verifiziert (Titel/Autoren exakt, Kommentarfeld bestaetigt "To appear in USENIX Security Symposium 2025"). **Nicht in den Dry-Run aufgenommen** -- bereits in data/zotero_library.json (Key NGYAXZNT, itemType conferencePaper, Collection BLLCR5IX), waere Duplikat. Hinweis: der bestehende Zotero-Eintrag hat ein leeres creators-Feld; per arXiv waeren die richtigen Autoren Wei Zou, Runpeng Geng, Binghui Wang, Jinyuan Jia -- Nachtrag in Zotero ist ein Autoren-Fix am Bestand, kein neuer Push, hier nur vermerkt.
-- owaspagentic2026 (OWASP Top 10 for Agentic Applications) per genai.owasp.org verifiziert. **Nicht in den Dry-Run aufgenommen** -- bereits in data/zotero_library.json (Key LGBPPG3E, Collection BLLCR5IX, bereits scr:include mit owasp:ASI01-03). Korrektur fuer references.bib: offizieller Titel ist "OWASP Top 10 for Agentic Applications **for 2026**" (nicht nur "...Applications"), kanonische URL https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/, Organisation "OWASP Gen AI Security Project" (Autorfeld im bib schon korrekt).
+- zou2025poisonedrag (PoisonedRAG, arXiv:2402.07867) per arXiv-API verifiziert (Titel/Autoren exakt, Kommentarfeld bestaetigt "To appear in USENIX Security Symposium 2025"). **Nicht in den Dry-Run aufgenommen** -- bereits in 01_literature/data/zotero_library.json (Key NGYAXZNT, itemType conferencePaper, Collection BLLCR5IX), waere Duplikat. Hinweis: der bestehende Zotero-Eintrag hat ein leeres creators-Feld; per arXiv waeren die richtigen Autoren Wei Zou, Runpeng Geng, Binghui Wang, Jinyuan Jia -- Nachtrag in Zotero ist ein Autoren-Fix am Bestand, kein neuer Push, hier nur vermerkt.
+- owaspagentic2026 (OWASP Top 10 for Agentic Applications) per genai.owasp.org verifiziert. **Nicht in den Dry-Run aufgenommen** -- bereits in 01_literature/data/zotero_library.json (Key LGBPPG3E, Collection BLLCR5IX, bereits scr:include mit owasp:ASI01-03). Korrektur fuer references.bib: offizieller Titel ist "OWASP Top 10 for Agentic Applications **for 2026**" (nicht nur "...Applications"), kanonische URL https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/, Organisation "OWASP Gen AI Security Project" (Autorfeld im bib schon korrekt).
 - weeger2026blueprint (arXiv:2604.01395) per arXiv-API verifiziert, neu in Dry-Run #625. Autorenkorrektur: bib nennt "Stiehl, Thomas", arXiv-Autorenliste nennt "Annika Stiehl" -- im Dry-Run korrigiert.
 - song2020membership (arXiv:2004.00053) per arXiv-API verifiziert, exakt wie im bib. Neu in Dry-Run #626.
 - hubness2026 (arXiv:2602.22427, bib-Autorfeld war {{verify}}) per arXiv-API verifiziert: Idan Habler, Vineeth Sai Narajala, Stav Koren, Amy Chang, Tiffany Saade. Neu in Dry-Run #627.
@@ -400,7 +400,7 @@ Quellen aus red-protocol/writing/references.bib, cross-checked gegen arXiv-API b
 - coer2026 (arXiv:2609.07529, bib-Autorfeld war {{verify}}) per arXiv-API verifiziert: Boyang Zhang, Qingxin Xiao, Lingwei Dang, Qingyao Wu. Kommentarfeld nennt nur "synchronized with the current ICLR manuscript" -- Annahme bei ICLR nicht bestaetigt, als preprint behandelt. Neu in Dry-Run #629.
 - owaspragrisk ("OWASP guidance on shared vector store / cross-context leakage risk") **nicht verifizierbar und nicht aufgenommen**: bib-Eintrag selbst markiert als sekundaer zitiert ohne Primaerquelle; Suche auf genai.owasp.org (?s=vector+store+cross-context) findet keine eigenstaendige Seite zu diesem Thema, nur die bereits vorhandene "LLM08:2025 Vector and Embedding Weaknesses" (schon in 01_Inbox). Kein Feld erfunden, Eintrag bleibt in references.bib als {{verify}}/offen stehen.
 - owasp:-Tag-Vorschlaege in #626-629 nutzen die 2026er-Nummerierung (owasp:LLM09:2026 = Vector and Embedding Weaknesses, nach dem Swap LLM08<->LLM09 zwischen 2025/2026, siehe Volltext-Runde 01.11.2026 oben); #629 zusaetzlich owasp:ASI02 (Tool Misuse) fuer die Agentic-Taxonomie. Alle Tags sind Vorschlaege (scr:unsicher), Autor entscheidet final (siehe CLAUDE.md: OWASP-Mapping wird manuell vergeben).
-- **Blocker:** tools/zotero_push.py braucht fuer den Dry-Run selbst schon ZOTERO_LOCAL_KEY (bzw. ZOTERO_LOCAL_KEY_FILE) und eine laufende lokale Zotero-Instanz (Port 23119) fuer die Duplikatpruefung -- beides war in dieser Session nicht verfuegbar (Verbindung auf 23119 refused, kein Key in der Umgebung). Duplikatpruefung oben daher nur gegen den Snapshot data/zotero_library.json, nicht live. Dry-Run-CSV ist fertig, aber noch nicht mit dem Skript durchlaufen; siehe Bericht an den Autor fuer die Befehle nach Freigabe.
+- **Blocker:** tools/scripts/zotero_push.py braucht fuer den Dry-Run selbst schon ZOTERO_LOCAL_KEY (bzw. ZOTERO_LOCAL_KEY_FILE) und eine laufende lokale Zotero-Instanz (Port 23119) fuer die Duplikatpruefung -- beides war in dieser Session nicht verfuegbar (Verbindung auf 23119 refused, kein Key in der Umgebung). Duplikatpruefung oben daher nur gegen den Snapshot 01_literature/data/zotero_library.json, nicht live. Dry-Run-CSV ist fertig, aber noch nicht mit dem Skript durchlaufen; siehe Bericht an den Autor fuer die Befehle nach Freigabe.
 
 ## 2026-12-09 Stichprobe: pentest_manuell_vs_ki.md
 - 6 Claims gegen Primärquellen geprüft (arXiv 2512.09882, 2611.35470, 2512.14233; XBOW-Blog; arXiv 2506.02617; EDB CVE-2026-3172): 6 bestätigt, 0 abweichend. Methode: Abruf über Zusammenfassungsmodell, kein Roh-PDF; bei 2611.35470 nur die ersten 100000 von 120817 Zeichen gelesen.
