@@ -1,24 +1,46 @@
-# thesis-research: BA RAG+MCP Security (Literaturrecherche)
+# thesis-research: Bachelor thesis on RAG + MCP security
 
-Landkarte des Repos. Regeln und Zotero-Zugang stehen in `CLAUDE.md`, Zählstände und offene Entscheidungen in `team/STATUS.md`. Jeder Ordner hat eine `INDEX.md` (`data/`: `README.md`).
+This repo holds everything for the bachelor thesis (BA) itself: literature, method, analysis, writing and the milestone tracker.
+The code, the attack harness and the lab runs live in the sibling repo `../red-protocol`. Rule of thumb: **if it runs, it goes to red-protocol; if you read or write it for the thesis, it goes here.**
 
-| Wo | Was | Einstieg |
+Working title: *Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, AI-Assisted and Manual Penetration Testing, and Mitigation Strategies.*
+
+## Where is what
+
+The folders are numbered in the order the work flows. Every folder has its own `README.md`.
+
+| Folder | What it holds | Open first |
 |---|---|---|
-| `paper_ratings.xlsx` | Arbeitsdatei: `Ich` (meine Einträge), `KI` (Modell-Screening mit Begründung), `Leseplan` (Batches = Tagesabschnitte), Bewertung, Korpus | Blatt `Ich` |
-| `methodik/` | Methode, Suchprotokolle, PASTA/STRIDE-Rahmen, Analysen, `verify.md` (Metadaten-Log), `archiv/` | `methodik/INDEX.md` |
-| `design/` | Architekturskizze, Red-Team-Hypothesen, Angriffsmuster, Secure Blueprint | `design/INDEX.md` |
-| `data/` | CSV/JSON: Quellen, Dry-Runs, Tag-Vorschläge, Zotero-Snapshot | `data/README.md` |
-| `tools/` | Skripte (Harvest, Verify, Dry-Run, Push, Tags, Excel, Link-Check) | `tools/INDEX.md` |
-| `app/` | lokale Oberfläche mit Knöpfen (Zotero prüfen/anlegen, Excel bauen, Lesen) | `app/start.cmd` |
-| `team/` | Status-Log, Team-Auftrag, Launcher | `team/STATUS.md` |
-| `.scratch/`, `docs/` | lokaler Issue-Tracker (PASTA-Tickets), Tracker-Konfiguration | `.scratch/INDEX.md` |
-| `vendor/` | fremde Skill-Sammlungen (nicht Teil der Arbeit) | `vendor/README.md` |
-| `cache/` | Rohdaten, Backups, PDFs (nicht in Git) | – |
+| `00_project/` | Project steering: status and counts, direction, team brief, diary, open issues, research log | `00_project/STATUS.md` |
+| `01_literature/` | Finding and judging sources: search protocols, screening, the rating workbook, reading notes, PDFs, Zotero data | `01_literature/paper_ratings.xlsx` |
+| `02_method/` | How the work is done: PASTA and STRIDE framework, attack methodology, manual vs AI pentest | `02_method/framework/pasta_vorgehen.md` |
+| `03_analysis/` | Results of thinking: gap matrix, literature gaps, CVE inventory, design (architecture, hypotheses, blueprint), diagrams | `03_analysis/gap_matrix.md` |
+| `04_writing/` | The thesis text. Writing has **not started**; `drafts/` holds notes and restructuring ideas only | `04_writing/aufbau_checkliste.md` |
+| `05_milestones/` | The Milestones app: run the exe to view and enter milestones, tasks and notes | `05_milestones/run.cmd` |
+| `tools/` | Scripts (Zotero, Excel, screening, link check), the old Python UI, external tool collections | `tools/scripts/README.md` |
+| `archive/` | Superseded indexes and reports, kept for history | - |
+| `cache/` | Raw data, backups, PDFs in progress (not in git) | - |
 
-## Arbeitsablauf
-Quelle finden (`tools/arxiv_harvest.py`) → Metadaten prüfen (`tools/verify_metadata.py`, Log in `methodik/verify.md`) → Dry-Run-CSV in `data/` → Freigabe → `tools/zotero_push.py --apply` → Lesen in Batches (`Leseplan`) → Sterne/Tags (Autor) → Gap-Matrix.
+## Workflow
 
-## Konventionen
-- Verweise in Dokumenten immer repo-relativ mit Ordner (`data/dryrun.csv`); `python -I tools/check_links.py` prüft das.
-- Zählstände nur in `team/STATUS.md`.
-- Kein Commit ohne Ansage des Autors; keine Worktrees; keine Secrets im Repo.
+1. **Find** sources: `tools/scripts/arxiv_harvest.py`, search logs in `01_literature/search/`.
+2. **Verify** metadata: `tools/scripts/verify_metadata.py`, log in `01_literature/verify.md`.
+3. **Dry run** to a CSV in `01_literature/data/`, owner approves, then `tools/scripts/zotero_push.py --apply`.
+4. **Screen and read**: sheets `Ich`/`KI`/`Leseplan` in `01_literature/paper_ratings.xlsx`, one reading note per paper in `01_literature/reading-notes/`.
+5. **Analyse** in `03_analysis/` (gaps, threats), using the method in `02_method/` and findings from `../red-protocol`.
+6. **Write** in `04_writing/`.
+7. **Track** progress in the Milestones app (`05_milestones/`) and the diary (`00_project/diary/`).
+
+## Milestones app
+
+```
+05_milestones\run.cmd
+```
+Builds on first start (needs the .NET 10 SDK), then opens `http://127.0.0.1:8765` with this repo as the vault. Local only, no login: never expose it to a network.
+
+## Conventions
+
+- Paths in documents are always repo-relative with folder (`01_literature/data/dryrun.csv`); `python -I tools/scripts/check_links.py` checks them.
+- Counts live only in `00_project/STATUS.md`.
+- Rules for agents and contributors: `CLAUDE.md`.
+- Navigation and READMEs are English; older notes are German and stay as they are.

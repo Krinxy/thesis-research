@@ -1,4 +1,4 @@
-# PASTA-Rahmen für die Threat Analysis + fly-brain-Notiz
+# PASTA-Rahmen für die Threat Analysis
 
 Stand: 22.10.2026. Quelle der Stufen: Folie des Autors (Bild, 7 Stufen) plus handschriftliche Notizen. Keine Metadaten aus dem Report übernommen; arXiv-Einträge unten per arXiv-API geprüft.
 
@@ -22,7 +22,7 @@ Offen: STRIDE-Einordnung unter Stufe 4 ist die Sicht der Folie. In der Praxis wi
 
 Primärquelle PASTA: UcedaVélez & Morana, *Risk Centric Threat Modeling* (Wiley, 2015). Aus Suchergebnissen nur indirekt bestätigt, **Metadaten noch nicht per Crossref geprüft** (Aufgabe).
 
-Vier arXiv-Paper, per arXiv-API verifiziert (ID, Titel, Datum, Autoren). Noch **nicht** in `data/dryrun.csv` und nicht in Zotero; Aufnahme nach Freigabe über den üblichen Dry-Run.
+Vier arXiv-Paper, per arXiv-API verifiziert (ID, Titel, Datum, Autoren). Noch **nicht** in `01_literature/data/dryrun.csv` und nicht in Zotero; Aufnahme nach Freigabe über den üblichen Dry-Run.
 
 | arXiv | Titel | Datum | Autoren | Warum relevant |
 |-------|-------|-------|---------|----------------|
@@ -33,27 +33,9 @@ Vier arXiv-Paper, per arXiv-API verifiziert (ID, Titel, Datum, Autoren). Noch **
 
 Negativbefund (Suche vom 22.10.2026, nur Websuche, nicht systematisch): kein Paper gefunden, das PASTA mit allen sieben Stufen explizit auf einen LLM-Agenten mit MCP und RAG anwendet. Das wäre ein Beitrag der BA, ist aber erst nach einer systematischen Suche (arXiv, Scholar, IEEE, ACM) belastbar. Vorerst als **ungeprüft** behandeln.
 
-## 3. fly-brain (https://github.com/Lulzx/fly-brain)
-
-Was das Repo laut README und `AGENTS.md` ist (nur diese beiden Dateien gelesen):
-
-- Browser-Simulation: Konnektom einer männlichen Fruchtfliege (165.122 Neuronen, rund 104 Mio. Synapsen) als LIF-Spiking-Netz in einem MuJoCo-Körper; Stack JS, WebAssembly, WebGPU, Bend; MIT-Lizenz.
-- Leitfrage des README: welche Verhaltensweisen kommen allein aus der Verdrahtung, welche musste man von außen ergänzen. Die beiden Listen selbst standen nicht im gelesenen Text; sie stehen laut README in `docs/guide/what-the-wiring-gives.md` (nicht gelesen).
-- Formalisierung in Bend (`LAWS.bend`, `PROOF.bend`, Perturbationen); die bewiesenen Gesetze sind nicht belegt.
-- `AGENTS.md` ist eine Anweisungsdatei für Coding-Agenten (Bend-Befehle, Proof vor Commit, parallelisieren).
-- Kein Erscheinungsdatum, kein Paper, keine Validierungszahlen im gelesenen Text. Reifegrad: Forschungsprototyp.
-
-**Der Bezug zur BA ist im Repo nicht angegeben.** Zwei Lesarten, beide Hypothesen von mir, nicht belegt:
-
-1. Analogie: "was gibt die Architektur von selbst, was muss von außen ergänzt werden" entspricht der Trennung in Eigenschaften der Original-Architektur gegenüber nachträglich eingebauten Mitigationen (Stufe 7).
-2. `AGENTS.md` als Beispiel einer Anweisungsdatei, die ein Agent aus einem Repo liest, also eine Injection-Fläche an der Daten/Instruktions-Grenze.
-
-**Offen, vom Autor zu klären:** welchen Aspekt von fly-brain die BA vertiefen soll. Bis dahin nicht als Zotero-Quelle anlegen (kein Paper, Metadaten nicht verifizierbar). Falls gewünscht: als webpage mit URL, accessDate und Wayback-Link, `src:grey-t3`.
-
-## 4. Nächste Schritte
+## 3. Nächste Schritte
 
 - [ ] Dry-Run-CSV für die 4 arXiv-Paper, nach Freigabe pushen.
 - [ ] Crossref/Verlag für UcedaVélez & Morana 2015.
 - [x] Volltext 2508.10043 geprüft (22.10.2026, arXiv-PDF): Das Paper wendet MAESTRO an (7 Layer). PASTA kritisiert es nur im Related Work und in der Einleitung: PASTA sei prozessorientiert, aber mit festen Systemgrenzen, setze vorab feste Angreiferziele und feste Datenflüsse voraus und passe daher schlecht zu lernenden, adaptiven Agenten. Es stützt sich dabei auf eine zitierte Quelle ([11], Juuso) und liefert keine eigene Messung. Beleg also schwach, aber als Gegenposition für Stufe 3/4 zitierbar.
 - [ ] Systematische Suche "PASTA + LLM/agentic/MCP/RAG".
-- [ ] fly-brain: `docs/guide/what-the-wiring-gives.md`, `docs/guide/sources.md`, `LAWS.bend` lesen, sobald der Autor den Blickwinkel nennt.

@@ -10,7 +10,7 @@ Security Aspects of Retrieval-Augmented Generation (and MCP): Threat Modeling, A
 
 ## Kern
 - Thema: Sicherheit von RAG und MCP, Fokus Vektordatenbanken und deren native Komponenten.
-- Hypothese (zu prüfen, nicht gesetzt): wie früher SQL-Injection sind heute Speicherfehler (Overflow, OOB, Use-after-free, Integer-Overflow) in nativen Vektor-DB- und ANN-Komponenten eine neue Klasse. Evidenz: `methodik/03_analyse/vektordb_cves.md` (Agent-Lauf 2026-12-09: 7 von 44 Einträgen Speichersicherheit, 7 von 30 CVEs, 6 von 7 in C/C++; Auth/Authz 20, Path Traversal 9. Fazit des Agents: Hypothese stark gestellt nicht gestützt, Evidenz dünn; Stichwortsuche ist nur eine Untergrenze; ES/OpenSearch nicht belegt. Zahlen vor Zitat am Original stichprobenartig prüfen, ungeprüft bis Stichproben am Original).
+- Hypothese (zu prüfen, nicht gesetzt): wie früher SQL-Injection sind heute Speicherfehler (Overflow, OOB, Use-after-free, Integer-Overflow) in nativen Vektor-DB- und ANN-Komponenten eine neue Klasse. Evidenz: `03_analysis/vektordb_cves.md` (Agent-Lauf 2026-12-09: 7 von 44 Einträgen Speichersicherheit, 7 von 30 CVEs, 6 von 7 in C/C++; Auth/Authz 20, Path Traversal 9. Fazit des Agents: Hypothese stark gestellt nicht gestützt, Evidenz dünn; Stichwortsuche ist nur eine Untergrenze; ES/OpenSearch nicht belegt. Zahlen vor Zitat am Original stichprobenartig prüfen, ungeprüft bis Stichproben am Original).
 - Methode: Double Diamond (Discover, Define, Develop, Deliver), PASTA/STRIDE als Bedrohungsmodell, PRISMA für die Literatursuche.
 - Pentest hybrid: KI-Tooling (z.B. ARTEX) und manuelle Analyse (Hypothese, Code-Review, Fuzzing, ASan). Der Vergleich ist ein Ergebnis. Nur gegen die eigene lokale Instanz.
 - Form: Bachelorarbeit (kein Paper), Gliederung nach KIT-Pyramide, Zitierstil IEEE *(BA-Vorlage der Uni noch prüfen)*. Anspruch: sauber, erklärt, sortiert, kein Slop.
@@ -32,7 +32,7 @@ Quelle: Notizen des Betreuers, dem Autor zur Verfügung gestellt. Der Betreuer n
 
 ## Fundstück zur Motivation (Social Media, nicht zitierfähig)
 - Beitrag auf X von @techmuted vom 14.04.2026 (als Screenshot in einer Video-App gesehen, Original nicht geprüft): Schwachstellen 2016 seien unsanitisiertes SQL, 2026 manipulierte Pakete, die über ein unabhängiges Subsystem Adminrechte geben. Dazu Reddit-Kommentare: Schwachstellen reichen bis in die Hardware (Rowhammer), und die Suche danach lasse sich an Maschinen delegieren, die rund um die Uhr arbeiten.
-- Verwendung: höchstens als Ausgangsidee, nie als Beleg. Belege für die Einleitung bleiben: CVE-Inventar (methodik/03_analyse/vektordb_cves.md) und die Studien KI gegen Mensch (methodik/03_analyse/pentest_manuell_vs_ki.md).
+- Verwendung: höchstens als Ausgangsidee, nie als Beleg. Belege für die Einleitung bleiben: CVE-Inventar (03_analysis/vektordb_cves.md) und die Studien KI gegen Mensch (02_method/pentest_manuell_vs_ki.md).
 - Aussagen im Beitrag sind Pointe und Meinung, keine Messung. Nicht übernehmen, ohne Primärquelle zu finden.
 
 ## Beispiele für KI-gestützte Funde (Angaben des Autors, 25.11.2026), vom Autor als sehr gut bewertet
@@ -50,10 +50,10 @@ Quelle: Notizen des Betreuers, dem Autor zur Verfügung gestellt. Der Betreuer n
 - Hardware-Beispiele (Rowhammer, Spectre, ASLR, NX) sind Allgemeinwissen ohne geprüfte Primärquelle, vor dem Zitieren belegen.
 
 ## Zwei Handlungsstränge und ein Blueprint
-- Arbeitsteilung (Autor, 2026-12-09): Der Mensch versteht, wonach gesucht wird (Hypothese, Ursache, Bewertung). Die KI erledigt das Aufwendige, das sonst ewig dauert (Recon, Enumeration, Payload-Läufe, Variationen, Re-Test). Strang B (nur Mensch) läuft als Vergleich. Skizze: docs/diagrams/arbeitsteilung.puml.
+- Arbeitsteilung (Autor, 2026-12-09): Der Mensch versteht, wonach gesucht wird (Hypothese, Ursache, Bewertung). Die KI erledigt das Aufwendige, das sonst ewig dauert (Recon, Enumeration, Payload-Läufe, Variationen, Re-Test). Strang B (nur Mensch) läuft als Vergleich. Skizze: 03_analysis/diagrams/arbeitsteilung.puml.
 - Strang A, KI-Pentest: ein LLM steuert Pentest-Tooling, um Sicherheitslücken zu finden. Protokoll: Modell, Prompt, Tool-Aufrufe, Funde, Fehlalarme.
 - Strang B, manueller Pentest: eigenes Vorgehen mit Hypothese, Code-Review, Fuzzing, ASan. Jeder Schritt im Lab-Notizbuch, damit nachvollziehbar ist, wie man vorging.
-- Ergebnis: Vergleich A gegen B und Mitigation je Finding (womit, was, wofür), jede Maßnahme auf ein Finding zurückgeführt und per Re-Test belegt. Ein Blueprint (design/secure_blueprint.md) erst danach, falls Zeit bleibt.
+- Ergebnis: Vergleich A gegen B und Mitigation je Finding (womit, was, wofür), jede Maßnahme auf ein Finding zurückgeführt und per Re-Test belegt. Ein Blueprint (03_analysis/design/secure_blueprint.md) erst danach, falls Zeit bleibt.
 - Vorbedingung für jede aktive Prüfung: schriftlicher Scope (Allowlist, Testfenster, nur lokales Lab), Abbruchregel. Keine Dritten.
 
 ## Bezug zur Arbeit des Partners (Niclas Hart)

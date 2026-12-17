@@ -1,9 +1,9 @@
 # Issue tracker: Local Markdown
 
-Issues liegen als Markdown-Dateien in `.scratch/` (Vorlage: `vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md`).
+Issues liegen als Markdown-Dateien in `00_project/issues/` (Vorlage: `tools/vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md`).
 
-- Ein Vorhaben pro Ordner: `.scratch/<slug>/`, Spec/Karte als `spec.md` bzw. `map.md`.
-- Tickets: `.scratch/<slug>/issues/<NN>-<slug>.md`, ab `01`, eine Datei pro Ticket.
+- Ein Vorhaben pro Ordner: `00_project/issues/<slug>/`, Spec/Karte als `spec.md` bzw. `map.md`.
+- Tickets: `00_project/issues/<slug>/issues/<NN>-<slug>.md`, ab `01`, eine Datei pro Ticket.
 - Kopf je Ticket: `Status:`, `Category:`, `Blocked by:` (Nummern oder `-`).
 - Verlauf unten unter `## Comments`. Ergebnis unter `## Answer`.
 - Frontier: offene, nicht blockierte Tickets, kleinste Nummer zuerst.

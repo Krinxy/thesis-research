@@ -1,9 +1,9 @@
 # PASTA-Literaturrecherche (Karte)
 
-Stand: 22.10.2026. Ziel: Literatur zum PASTA-Prinzip (7 Stufen, `methodik/02_rahmen/pasta_threat_modeling.md`) fuer Agent + MCP + RAG sammeln und in Zotero (01_Inbox) halten.
+Stand: 22.10.2026. Ziel: Literatur zum PASTA-Prinzip (7 Stufen, `02_method/framework/pasta_threat_modeling.md`) fuer Agent + MCP + RAG sammeln und in Zotero (01_Inbox) halten.
 
 ## Decisions-so-far
-- Runden 1-6 gepusht (Zaehlstaende: Stand 22.10., siehe team/STATUS.md; Details in `methodik/verify.md`).
+- Runden 1-6 gepusht (Zaehlstaende: Stand 22.10., siehe 00_project/STATUS.md; Details in `01_literature/verify.md`).
 - Suchquellen bisher: arXiv, Crossref, OpenAlex. Semantic Scholar: HTTP 429.
 - Stufen 1, 2, 5 duenn belegt (nur arXiv geprueft).
 
@@ -12,4 +12,4 @@ Stand: 22.10.2026. Ziel: Literatur zum PASTA-Prinzip (7 Stufen, `methodik/02_rah
 - Wie viele der 116 haben PASTA wirklich im Volltext?
 
 ## Hilfsmaterial
-- `vendor/` enthaelt Agent-Skills (Recherche, Tickets, Triage, Reverse Engineering), siehe `vendor/README.md`.
+- `tools/vendor/` enthaelt Agent-Skills (Recherche, Tickets, Triage, Reverse Engineering), siehe `tools/vendor/README.md`.

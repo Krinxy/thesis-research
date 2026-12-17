@@ -1,6 +1,6 @@
 # PASTA-Vorgehen für RAG + MCP + Agenten in drei Einsatzprofilen (Entwurf, 24.10.2026)
 
-Baut auf `methodik/02_rahmen/pasta_threat_modeling.md` (7 Stufen laut Folie), `design/architecture_sketch.md` (Lab, TB1-TB6, Härtung C0-C4) und `methodik/03_analyse/attack_methodology.md` auf. Alles hier ist ein **Vorschlag zur Diskussion**; Aussagen über Anthropic-Produkte sind Annahmen, die vor Verwendung an Primärquellen (Doku, Spezifikation, Datenschutz-/Trust-Seiten) geprüft werden müssen.
+Baut auf `02_method/framework/pasta_threat_modeling.md` (7 Stufen laut Folie), `03_analysis/design/architecture_sketch.md` (Lab, TB1-TB6, Härtung C0-C4) und `02_method/attack_methodology.md` auf. Alles hier ist ein **Vorschlag zur Diskussion**; Aussagen über Anthropic-Produkte sind Annahmen, die vor Verwendung an Primärquellen (Doku, Spezifikation, Datenschutz-/Trust-Seiten) geprüft werden müssen.
 
 ## 1. Kernidee: ein PASTA, drei Profile, ein Delta
 
@@ -24,13 +24,13 @@ Bezug zu RAGLeak: im Profil **P1** ist ein heruntergeladener Generator/LoRA-Adap
 |---|---|---|---|---|
 | 1 Objectives | Welches Geschäftsziel, welche Compliance (DSGVO, Mandantentrennung, Auditierbarkeit)? | **pro Profil** | je Profil 1 Seite: Ziel, Schutzgüter (Vertraulichkeit Mandantendaten, Integrität Tool-Aktionen), Impact-Skala | ENTERPRISE_ONPREM, Standards/Grey t1 |
 | 2 Tech. Scope | Was ist in/außerhalb der Grenze, welche Abhängigkeiten (Modell, Pakete, MCP-Server, Embedding)? | **pro Profil** | Scope-Tabelle mit "kontrolliere ich / Anbieter / Dritte" pro Komponente | Lieferkette (Gruppe D der Excel), AIBOM |
-| 3 Decomposition | Akteure, Assets, Entry Points, DFD, Trust Boundaries | **gemeinsam**, Boundaries je Profil markiert | DFD aus `design/architecture_sketch.md`, erweitert um **TB7 Modellbeschaffung** und **TB8 Anbieter/Egress** (nur P2/P3) | Threat-Model-Papers (Gruppe F) |
+| 3 Decomposition | Akteure, Assets, Entry Points, DFD, Trust Boundaries | **gemeinsam**, Boundaries je Profil markiert | DFD aus `03_analysis/design/architecture_sketch.md`, erweitert um **TB7 Modellbeschaffung** und **TB8 Anbieter/Egress** (nur P2/P3) | Threat-Model-Papers (Gruppe F) |
 | 4 Threat Analysis | Welche Bedrohungen je Boundary? | gemeinsam, Anwendbarkeit je Profil | STRIDE je Prozess/Datenfluss, LINDDUN je Speicher; Katalog mit ID | Gruppen B, E, F |
 | 5 Vuln/Weakness | Welche konkreten Schwächen/CVEs/CWE passen zu den Bedrohungen? | gemeinsam | Tabelle Bedrohung → Schwäche → Beleg (CVE/CWE/Paper), Scoring-Methode festlegen (CVSS vs. CWSS) | Grey Literature, CVE-Advisories |
 | 6 Attack Modeling | Wie sieht der Angriff als Baum aus, welcher wird nachgespielt? | gemeinsam, Lab = P1 | Attack Trees, 3 bis 5 Szenarien (Cross-Tenant über MCP, RAG-Poisoning, Supply-Chain-Backdoor à la RAGLeak, Agent-als-Pivot) | Gruppen B, D, E |
 | 7 Risk & Impact | Risiko = Likelihood × Impact, welche Gegenmaßnahme, Restrisiko? | **pro Profil** | Risikoregister je Profil; Vorher/Nachher aus dem Lab (C0 bis C4) | Gruppe C, MITIGATIONS |
 
-Warum so geschnitten: Das Lab ist (laut Skizze) P1. P2 und P3 lassen sich im Lab nicht ohne Weiteres messen, ohne fremde Dienste anzugreifen (Einsatzregeln in `design/redteam_hypotheses.md`). Sie werden **analytisch** über dasselbe Modell behandelt: gleiche Angriffsbäume, aber mit eingetragener Kontrollverteilung und den Gegenmaßnahmen, die dort verfügbar sind. Das ist ehrlich als Grenze der Arbeit zu benennen.
+Warum so geschnitten: Das Lab ist (laut Skizze) P1. P2 und P3 lassen sich im Lab nicht ohne Weiteres messen, ohne fremde Dienste anzugreifen (Einsatzregeln in `03_analysis/design/redteam_hypotheses.md`). Sie werden **analytisch** über dasselbe Modell behandelt: gleiche Angriffsbäume, aber mit eingetragener Kontrollverteilung und den Gegenmaßnahmen, die dort verfügbar sind. Das ist ehrlich als Grenze der Arbeit zu benennen.
 
 ## 3. Wie die Profile die Gegenmaßnahmen verändern (Hypothesen für Stufe 7)
 
@@ -38,7 +38,7 @@ Warum so geschnitten: Das Lab ist (laut Skizze) P1. P2 und P3 lassen sich im Lab
 - **P2**: Egress-Kontrolle und Kontext-Minimierung vor dem API-Aufruf (was verlässt das Netz?), Maskierung, Zero-Retention/Region-Optionen des Anbieters (zu belegen), eigene Policy vor jedem Tool-Call. Modellseitige Kontrollen entfallen.
 - **P3**: nur Konfiguration und Auswahl: welche Connectors, welche Scopes, Allowlist vertrauenswürdiger MCP-Server, Consent-Dialoge, Tenant-Admin-Einstellungen. Die Gegenmaßnahmen sind schwächer und stärker an Anbieter-Zusagen gebunden; hier sind Grey-Literature-Quellen der Anbieter nötig (`src:grey-t1/t2`, mit AACODS-Tier).
 
-Verbindung zum Muster aus `design/consistent_attack_pattern.md`: Verteidigungen werden einzeln und nicht-adaptiv gemessen. PASTA Stufe 6/7 liefert die Struktur, um sie **kombiniert und gegen einen adaptiven Angreifer** zu wiederholen (derselbe Baum, jede Härtungsstufe).
+Verbindung zum Muster aus `03_analysis/design/consistent_attack_pattern.md`: Verteidigungen werden einzeln und nicht-adaptiv gemessen. PASTA Stufe 6/7 liefert die Struktur, um sie **kombiniert und gegen einen adaptiven Angreifer** zu wiederholen (derselbe Baum, jede Härtungsstufe).
 
 ## 4. Reihenfolge der Arbeit
 
@@ -56,11 +56,11 @@ Verbindung zum Muster aus `design/consistent_attack_pattern.md`: Verteidigungen 
 - Sind P2 und P3 gewollt, oder reichen On-Prem (P1) plus ein Abschnitt "Abgrenzung zu gehosteten Diensten"? Mehr Profile heißt mehr analytische, aber weniger gemessene Teile.
 - Soll Anthropic (Claude, MCP-Spezifikation, Connectors) als **konkretes** P3 dienen oder nur als Beispiel für "Anbieter-Ökosystem"? Konkret braucht belegte Primärquellen und Stand-Datum, weil Produkte sich schnell ändern.
 - Wo sitzt STRIDE endgültig (Stufe 3, 4 oder 6)? Vorschlag: Stufe 4, mit Begründung, dass die Folie es dort führt.
-- Risikoskala: OWASP Risk Rating (steht bereits in `methodik/03_analyse/attack_methodology.md`) oder CVSS/CWSS aus Stufe 5?
+- Risikoskala: OWASP Risk Rating (steht bereits in `02_method/attack_methodology.md`) oder CVSS/CWSS aus Stufe 5?
 
 ## 6. Stufen 1 und 2 je Profil, Entwurf Session 1 (24.10.2026)
 
-Belege für P2/P3 stehen in `methodik/03_analyse/quellen_p2_p3.md` (Quellen-ID in Klammern). Mittel-Konfidenz-Aussagen dort sind vor wörtlichem Zitat am Original zu prüfen. P1-Zeilen sind Annahmen aus `design/architecture_sketch.md`, nicht extern belegt.
+Belege für P2/P3 stehen in `03_analysis/quellen_p2_p3.md` (Quellen-ID in Klammern). Mittel-Konfidenz-Aussagen dort sind vor wörtlichem Zitat am Original zu prüfen. P1-Zeilen sind Annahmen aus `03_analysis/design/architecture_sketch.md`, nicht extern belegt.
 
 ### Stufe 1: Objectives (Schutzgüter und Compliance)
 

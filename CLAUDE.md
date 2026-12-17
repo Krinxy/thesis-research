@@ -1,42 +1,26 @@
-# Projekt: BA RAG+MCP Security (Literaturrecherche)
+# Rules for this repo (thesis-research)
 
-## Ziel
-Quellen aus methodik/report_phase1.md in Zotero überführen und für die Gap-Matrix taggen.
+Bachelor thesis on RAG + MCP security. Map of the repo: `README.md`. Code and lab work belong in `../red-protocol`, not here.
 
-## Harte Regeln
-- Metadaten NIE aus dem Report übernehmen, ohne sie zu prüfen. Autoren, Jahr, DOI
-  und Venue per arXiv-API bzw. Crossref holen. Titel muss zum Report-Titel passen.
-- Nichts erfinden. Wenn ein Feld nicht verifizierbar ist: leer lassen und in
-  methodik/verify.md loggen.
-- Immer erst Dry-Run (Ausgabe als CSV), dann nach meiner Freigabe pushen.
-- Vor jedem Anlegen auf Duplikate prüfen (DOI, arXiv-ID, Titel).
-- Keine Secrets ins Repo. Keys nur aus Umgebungsvariablen (ZOTERO_API_KEY, ZOTERO_USER_ID).
+## Where things go
+- Project status, direction, diary, issues: `00_project/` (counts only in `00_project/STATUS.md`, diary as one file per day in `00_project/diary/` (named by date)).
+- Sources: search logs `01_literature/search/`, screening `01_literature/screening/`, one note per paper `01_literature/reading-notes/<arXiv-ID>.md` (template `VORLAGE.md`), PDFs `01_literature/pdfs/`, CSV/JSON `01_literature/data/`, metadata log `01_literature/verify.md`. Working file: `01_literature/paper_ratings.xlsx`.
+- Method: `02_method/`. Analysis and design: `03_analysis/`. Thesis text: `04_writing/` (drafts are notes, not the thesis).
+- Milestones app: only inside `05_milestones/`. Scripts: `tools/scripts/`. Never add files to the repo root besides `README.md` and `CLAUDE.md`.
+- New folder or file kind: add it to the folder's `README.md` in the same change.
 
-## Collections
-BA_RAG_MCP_Security/ 01_Inbox, 02_Screening (Include/Exclude/Unsicher),
-03_Korpus/{FOUNDATIONS,THREATS,MITIGATIONS,ENTERPRISE_ONPREM}, 00_Methodik
+## Hard rules
+- Never invent content. Every number needs a source or a file; unverified items are marked "to check" or "open". Social media finds are not evidence.
+- Never take metadata from a report unchecked: authors, year, DOI and venue come from the arXiv API or Crossref, and the title must match. Fields that cannot be verified stay empty and are logged in `01_literature/verify.md`.
+- Always dry run first (CSV), push to Zotero only after the owner approves. Check duplicates first (DOI, arXiv ID, title).
+- No secrets in the repo. Keys only from environment variables (`ZOTERO_API_KEY`, `ZOTERO_USER_ID`, `ZOTERO_LOCAL_KEY` or `ZOTERO_LOCAL_KEY_FILE`).
+- No commit or push without the owner saying so. No worktrees, no side branches. No Co-Authored-By lines.
+- Never use the long dash character (U+2014). Navigation and READMEs in English; spell out abbreviations on first use.
 
-## Tag-Schema (Präfixe)
-owasp: (mit Version, z.B. owasp:LLM09:2026), stride:, linddun:, comp:, tb:,
-ev: (konzept|poc|empirisch|vn), mit:, ctx:, src: (white|preprint|grey-t1..t3),
-scr: (include|exclude|unsicher), peer: (yes|no)
-
-## Itemtypen
-Paper -> journalArticle/conferencePaper, arXiv -> preprint,
-Blog/Spec/OWASP -> webpage (URL + accessDate + Wayback-Link im Feld Extra)
-
-## Entscheidungen
-- Alle 47 Quellen starten in 01_Inbox mit scr:unsicher (Screening ist noch nicht passiert).
-- OWASP-Mapping der Gap-Matrix wird manuell vom Autor vergeben, nicht abgeleitet.
-- Stand der Quelle: methodik/report_phase1.md, 07.10.2026.
-
-## Zotero-Zugang (lokale API)
-- Zotero 10 laeuft lokal, API unter http://localhost:23119/api/users/0. Lesen ohne Key; Schreiben braucht einen Key aus POST /api/local/authorize (Body {"appName": "...", "remember": true}, Header Zotero-Server-ID aus einer API-Antwort).
-- Der Key kommt aus ZOTERO_LOCAL_KEY oder der Datei in ZOTERO_LOCAL_KEY_FILE und liegt NIE im Repo.
-- tools/zotero_push.py: Dry-Run ist Standard, --apply schreibt, --ids waehlt Bereich; prueft Duplikate (DOI, arXiv-ID, Titel). Stand 13.10.2026: alle 66 Quellen in 01_Inbox mit scr:unsicher.
-
-## Ordnerstruktur (seit 01.11.2026)
-- `data/`: alle CSV/JSON (dryrun*.csv, sources*.csv, tag_vorschlag.csv, zotero_extras.csv, zotero_library.json). `zotero_push.py --csv` erwartet nur den Dateinamen, z.B. `dryrun_p2p3.csv`.
-- `methodik/`: Texte und Reports (inkl. report_phase1.md, research_phase2.md); `design/`: Architektur/Red-Team; `tools/`: Skripte; `team/`: Status; `cache/` (gitignored): Rohdaten/Backups.
-- Root: nur CLAUDE.md, README.md (Landkarte), paper_ratings.xlsx. Jeder Ordner hat eine INDEX.md (data/: README.md).
-- Nicht committen, bevor der Autor es sagt.
+## Zotero
+- Collections: `BA_RAG_MCP_Security/` with `00_Methodik`, `01_Inbox`, `02_Screening` (Include/Exclude/Unsicher), `03_Korpus/{FOUNDATIONS,THREATS,MITIGATIONS,ENTERPRISE_ONPREM}`.
+- Tag prefixes: `owasp:` (with version, e.g. `owasp:LLM09:2026`), `stride:`, `linddun:`, `comp:`, `tb:`, `ev:` (konzept|poc|empirisch|vn), `mit:`, `ctx:`, `src:` (white|preprint|grey-t1..t3), `scr:` (include|exclude|unsicher), `peer:` (yes|no).
+- Item types: paper -> journalArticle/conferencePaper, arXiv -> preprint, blog/spec/OWASP -> webpage (URL + accessDate + Wayback link in Extra).
+- Local API: Zotero runs at `http://localhost:23119/api/users/0`. Reading needs no key; writing needs a key from `POST /api/local/authorize` (body `{"appName": "...", "remember": true}`, header `Zotero-Server-ID` from an API response).
+- `tools/scripts/zotero_push.py`: dry run by default, `--apply` writes, `--ids` selects a range, `--csv` takes only the file name inside `01_literature/data/` (e.g. `dryrun_p2p3.csv`).
+- The OWASP mapping of the gap matrix is set by the author by hand, never derived.

@@ -3,7 +3,12 @@
 __pycache__/
 cache/
 
-# Accelerator: persoenlicher Arbeitsstand
-.accelerator/state.json
-# Accelerator: erzeugte Datendateien (neu erzeugen mit tools/export_data.py und tools/build_journey.py)
-docs/data/
+# Milestones app: personal working state
+.milestones/state.json
+.milestones/mcp.token
+# Milestones app: generated data (rebuild with tools/scripts/export_data.py and tools/scripts/build_journey.py)
+05_milestones/data/
+# Milestones app: build output
+05_milestones/bin/
+05_milestones/obj/
+05_milestones/out/
