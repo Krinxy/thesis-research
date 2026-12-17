@@ -1,10 +1,12 @@
-# design/ Index
+# 03_analysis/design/
 
-Alle vier Dokumente tragen im Kopf den Stand 13.10.2026. Zweck jeweils aus der Kopfzeile bzw. dem ersten Absatz.
+Design documents: lab architecture, red-team hypotheses, the central attack-pattern finding and the secure blueprint. All four are drafts dated 2026-10-13, content in German.
 
-| Datei | Zweck | Stand | baut auf / wird genutzt von |
-|---|---|---|---|
-| `design/architecture_sketch.md` | Kleinstes On-Prem-System (Docker Compose, lokale Open-Weight-Modelle), in dem agenten-vermittelte Cross-Tenant-Eskalation ueber den MCP-Tool-Layer deterministisch erzeugt und haertungsweise gemessen werden kann (Entwurf). | 13.10.2026 | Wird genutzt von `design/redteam_hypotheses.md`, `design/consistent_attack_pattern.md`, `design/secure_blueprint.md`. |
-| `design/redteam_hypotheses.md` | Red-Team-Hypothesen (H1 bis H4) fuer RAG + MCP + Agenten mit Einsatzregeln; Ziel: belastbare neue Schwachstellenklasse finden und messen, nur im selbst aufgebauten Lab. | 13.10.2026 | Baut auf `design/architecture_sketch.md`, `data/sources.csv`, `methodik/03_analyse/attack_methodology.md`, `design/consistent_attack_pattern.md`. |
-| `design/consistent_attack_pattern.md` | Ergebnis der Negativsuche: wiederkehrendes Muster ueber jede einzelne Verteidigungsschicht in RAG/MCP/Agenten-Systemen (Kernaussage der Arbeit). | 13.10.2026 | Baut auf `methodik/01_suche/negative_search_method.md`, `design/architecture_sketch.md`, `design/secure_blueprint.md`, `methodik/03_analyse/attack_methodology.md`. Wird genutzt von `design/redteam_hypotheses.md`, `design/secure_blueprint.md`. |
-| `design/secure_blueprint.md` | Wie man ein RAG/MCP/Agenten-System am sichersten betreibt: klassische Infrastrukturthemen (Docker, Secrets, Identitaet, Datenbanken, Netzwerk, Formate) an der Architektur durchdekliniert, mit Quellen. | 13.10.2026 | Baut auf `design/architecture_sketch.md`, `methodik/03_analyse/attack_methodology.md`, `design/consistent_attack_pattern.md`. Wird genutzt von `design/consistent_attack_pattern.md`. |
+| File/Folder | What it is | When to open it |
+|---|---|---|
+| `03_analysis/design/architecture_sketch.md` | Smallest on-prem system (Docker Compose, local open-weight models) in which agent-mediated cross-tenant escalation via the MCP tool layer can be reproduced and measured per hardening level. Used by the other three files. | Before building or describing the lab. |
+| `03_analysis/design/redteam_hypotheses.md` | Red-team hypotheses H1 to H4 for RAG + MCP + agents, with rules of engagement (own lab only). Builds on `03_analysis/design/architecture_sketch.md`, `01_literature/data/sources.csv`, `02_method/attack_methodology.md`, `03_analysis/design/consistent_attack_pattern.md`. | When planning attack experiments. |
+| `03_analysis/design/consistent_attack_pattern.md` | Result of the negative search (`01_literature/search/negative_search_method.md`): the recurring pattern across single defence layers; the central claim of the thesis. | When you need the core argument. |
+| `03_analysis/design/secure_blueprint.md` | How to run a RAG/MCP/agent system as securely as possible: classic infrastructure topics (Docker, secrets, identity, databases, network, formats) applied to the architecture, with sources. | When planning mitigations. |
+
+Diagrams for this architecture: `03_analysis/diagrams/`.
