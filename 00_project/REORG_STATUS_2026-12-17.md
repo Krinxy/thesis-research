@@ -50,4 +50,5 @@ Restructured into `method/` (Vorgehen, PASTA), `attack/` with `manual/` and `ai/
 - Progress audit (LLM, to check): `00_project/progress_audit_2026-12-17.md`. About 23 % overall, manual strand about 47 %, AI strand about 9 %, 0 of 50 pages, material about 35 %.
 - Tool repos vetted (read only, recommendation discuss, do not install): `03_analysis/tool_repos_2026-12-17.md`.
 - Research question: draft in the app (Start, Edit), not final.
-- Still nothing committed.
+- Committed and pushed 2026-12-17 (feature-wise commits, both repos). Generated app data in `05_milestones/data/` stays gitignored: rebuild with the `tools/scripts/export_*.py` scripts.
+- Later additions: grey literature round (40 candidates, dry run), literature waves method (`02_method/literature_waves.md`), blueprint attacker view (9 black-box, 4 grey-box, 1 white-box, 1 to check), Progress "AI assessment vs My tracking", supervisor brief, READMEs rewritten.
