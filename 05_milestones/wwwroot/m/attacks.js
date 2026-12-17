@@ -38,8 +38,8 @@
     ".atk-sec>h4{margin:0 -16px 10px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--surface-alt);border-radius:var(--rad) var(--rad) 0 0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}" +
     ".atk-detail{margin-top:14px}.atk-head2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 10px}" +
     ".atk-head2 h3{margin:0}.atk-head2 .atk-meta{margin:0}" +
-    ".atk-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}.atk-col{display:grid;gap:14px;min-width:0}" +
-    "@media(max-width:1000px){.atk-cols{grid-template-columns:1fr}}" +
+    ".atk-flow{display:grid;gap:14px;margin-top:14px;max-width:110ch}" +
+    
     ".atk-sev{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink-2)}" +
     ".atk-sev.critical{background:var(--err-bg);color:var(--err)}.atk-sev.high{background:var(--warn-bg);color:var(--warn)}.atk-sev.medium{background:var(--acc-soft);color:var(--acc)}" +
     ".atk-none{color:var(--mute);font-style:italic;margin:6px 0}.atk-meta{color:var(--mute);font-size:12.5px;margin:2px 0 8px}" +
@@ -324,10 +324,10 @@
     return section("References", ax || mit ? (ax ? '<p class="atk-meta">arXiv identifiers mentioned in the definition and finding files:</p><ul>' + ax + "</ul>" : "") + mit : none());
   }
   function detail(c, st, harness, md_) {
-    var left = secDefinition(c, st) + section("How it works", c.howMd ? clip(c.id + ":how", md(c.howMd), st) : none()) + secReferences(c, st);
-    var right = secExample(c, st) + secTrigger(c, harness, st) + secMitigation(c, st);
+    /* One block, top to bottom (IEEE-style order): definition, mechanism, example, trigger, findings, mitigation, references. */
+    var flow = secDefinition(c, st) + section("How it works", c.howMd ? clip(c.id + ":how", md(c.howMd), st) : none()) + secExample(c, st) + secTrigger(c, harness, st) + secFindings(c, st, md_) + secMitigation(c, st) + secReferences(c, st);
     return '<div class="atk-detail"><div class="atk-head2"><h3>' + esc(c.id) + " &middot; " + esc(c.name) + '</h3><p class="atk-meta">' + c.findings.length + " findings &middot; " + c.modules.length + " modules</p></div>" +
-      secFindings(c, st, md_) + '<div class="atk-cols"><div class="atk-col">' + left + '</div><div class="atk-col">' + right + "</div></div>" +
+      '<div class="atk-flow">' + flow + "</div>" +
       '<div style="margin-top:14px">' + ACC.noteBox("atk-" + c.id, "Notes on " + c.name) + "</div></div>";
   }
 
