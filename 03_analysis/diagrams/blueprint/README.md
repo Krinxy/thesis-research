@@ -1,15 +1,19 @@
-# 03_analysis/diagrams/blueprint/
+# 03_analysis/diagrams/blueprint
 
 Architecture diagrams of the lab target, copied unchanged from the lecturer's open-source project. They are third-party material, kept separate from our own diagrams.
 
+[Back to `03_analysis/diagrams/`](../README.md) | [Back to repository root](../../../README.md)
+
 ## Source
+
 - Project: Enterprise_RAG_Blueprint, https://github.com/aiengineeringblueprints/Enterprise_RAG_Blueprint (folder `architecture/`)
 - Publication named in the project README: "AI Engineering Blueprint for On-Premises Retrieval-Augmented Generation Systems" (Weeger), ICSA 2026 poster track.
 - Branch `main`, commit `1bf76b7e681bfb13ec89617919d8dd41d1894818` (committed 2026-07-08).
 - Fetched 2026-12-17 from `https://raw.githubusercontent.com/aiengineeringblueprints/Enterprise_RAG_Blueprint/main/architecture/<name>.pdf`.
 - Treated as untrusted data: stored as files only, never executed.
 
-## Files
+## Contents
+
 | File | What it shows (read from the picture) |
 |---|---|
 | `Deployment_Blackbox.pdf` | Docker deployment: browser, gateway, frontend, chain, loader, MinIO, Chroma, SQLite stores, monitoring, external model host. |
@@ -23,10 +27,17 @@ Architecture diagrams of the lab target, copied unchanged from the lecturer's op
 | `Use-Case-Diagram.pdf` | Actors Admin and User and their use cases. |
 | `CICD_pipeline.pdf` | Build and deploy pipeline (GitHub Actions). |
 
+## How to use and update
+
+1. Treat the PDFs as read-only third-party files; never edit them.
+2. A new diagram from the same project: fetch it as a file only (never executed), add a row to the table above and update the commit line under Source.
+
 ## Derived images
+
 The web copies live in `05_milestones/wwwroot/img/blueprint/` (one SVG per PDF, lowercase names, text converted to outlines, optimised). They are used by the Ecosystem tab of the Milestones app (before / after view with marked areas). The marks are our own overlay and are not part of these files.
 
 ## License
+
 The project is published under the MIT license. Attribution line used in the app: "Diagrams: Enterprise_RAG_Blueprint (Weeger et al.), MIT license". The copyright line of the project's LICENSE file reads "Copyright (c) 2025 aiengineeringblueprints" (the copyright holders are the Enterprise_RAG_Blueprint authors). The MIT license requires the notice below to stay with copies, so it is reproduced verbatim from the LICENSE file of the commit above.
 
 ```

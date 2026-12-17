@@ -1,25 +1,32 @@
-# Index: app/
+# tools/legacy-app
 
-Lokale Oberfläche ("Thesis Desk") für die wichtigsten Abläufe. Läuft nur auf `127.0.0.1`, braucht außer `openpyxl` nichts.
+Old local Python web UI ("Thesis Desk"), replaced by `05_milestones/`. Kept for reference. Listens on `127.0.0.1` only, needs nothing but `openpyxl`.
 
-| Datei | Zweck |
-|---|---|
-| `app/server.py` | kleiner Webserver; führt nur freigegebene Skripte aus `tools/` aus |
-| `app/dashboard.html` | Dashboard "Screening": Liste nach KI-Sternen, Lesebereich mit Abstract, KI-Urteil neben deinem Urteil aus der Excel; aktualisiert sich, wenn die Excel gespeichert wird |
-| `app/index.html` | die Oberfläche (Überblick, Lesen, Zotero, Excel, Prüfen) |
-| `app/start.cmd` | Doppelklick startet Server und öffnet den Browser |
+[Back to `tools/`](../README.md) | [Back to repository root](../../README.md)
 
-Dashboard: `http://127.0.0.1:8765/dashboard` (liest nur, schreibt nie in die Excel; Änderungen erscheinen nach dem Speichern in Excel, geprüft wird alle 4 Sekunden).
+## Contents
 
-Start per Terminal: `python -X utf8 -I app/server.py`, dann `http://127.0.0.1:8765`.
+| File | Purpose | Open it when |
+|---|---|---|
+| [`tools/legacy-app/server.py`](server.py) | Small web server; runs only allow-listed scripts from `tools/scripts/`. | You start or audit the old UI. |
+| [`tools/legacy-app/index.html`](index.html) | The UI (overview, reading, Zotero, Excel, checks). | Same. |
+| [`tools/legacy-app/dashboard.html`](dashboard.html) | "Screening" dashboard: list sorted by AI stars, reading pane with abstract, AI verdict next to the author's verdict from the Excel; read-only. | You review screening results visually. |
+| [`tools/legacy-app/start.cmd`](start.cmd) | Double-click starts the server and opens the browser. | Quickest way to launch. |
 
-## Was die Knöpfe tun
-- **Zotero, Prüfen:** `tools/zotero_push.py --csv <Datei> --ids all` ohne `--apply` (schreibt nichts).
-- **Zotero, In Zotero anlegen:** erst nach Bestätigungsdialog und nur, wenn der Dry-Run mindestens einen neuen Eintrag meldet.
-- **Excel:** `tools/build_leseplan.py` (Batchgröße) und `tools/build_screening.py`; Excel vorher schließen.
-- **Lesen:** zeigt den Batch aus dem Blatt `Leseplan`, öffnet PDF-Links und Lesenotizen.
-- **Prüfen:** `tools/check_links.py` und `git status --short` (nur Anzeige).
-- Es gibt bewusst keinen Commit- und keinen Löschen-Knopf.
+## How to use
 
-## Schutz
-Server nur auf Loopback, Anfragen nur mit passendem `Host`/`Origin` und Kopfzeile `X-App`; Skripte, CSV-Namen (`dryrun*.csv`) und zu öffnende Pfade stehen auf einer Positivliste.
+Start from a terminal, then open `http://127.0.0.1:8765` (dashboard at `/dashboard`):
+
+```
+python -X utf8 -I tools/legacy-app/server.py
+```
+
+The buttons run:
+
+- Zotero check (`tools/scripts/zotero_push.py` dry run) and Zotero create (only after a confirmation dialog).
+- Excel (`tools/scripts/build_leseplan.py`, `tools/scripts/build_screening.py`).
+- Checks (`tools/scripts/check_links.py`).
+
+There is deliberately no commit or delete button. Protection: loopback only, Host/Origin and `X-App` header checks, allow-lists for scripts, CSV names and paths.
+
+> The Milestones app uses the same default port 8765; do not run both at once.

@@ -1,52 +1,62 @@
-# tools/ Index
+# tools/scripts
 
-Aufruf immer mit `python -I tools/<skript>.py` (Konsole: `PYTHONIOENCODING=utf-8`). Pfade sind relativ zum Repo-Root; Daten liegen in `data/`, Logs in `methodik/`, Zwischenstaende in `cache/`.
-Skripte mit Zotero-Schreibzugriff sind Dry-Run, solange nicht `--apply` gesetzt ist.
+Python helpers for the literature pipeline (search, verification, Zotero, screening).
 
-| Skript | Zweck | liest | schreibt | schreibt in Zotero? | Stand |
-|---|---|---|---|---|---|
-| arxiv_harvest.py | arXiv-Kandidatensuche aus Query-Datei | Query-Datei (Arg 1), data/sources.csv, arXiv-API | cache/candidates.json | nein | Pfade data/ (01.11.2026) |
-| pilot_search.py | Recall der Suchstrings D/E/F gegen bekannte Quellen | data/sources.csv, arXiv-API | cache/pilot_search.json | nein | Pfade data/ (01.11.2026) |
-| verify_metadata.py | Metadaten per arXiv-API/Crossref verifizieren | data/sources.csv, arXiv-API, Crossref | data/sources_verified.csv, methodik/verify.md | nein | Log nach methodik/ (01.11.2026) |
-| build_dryrun.py | Dry-Run-CSV (Itemtyp, Tags, Ziel-Collection) bauen | data/sources_verified.csv | data/dryrun.csv | nein | Pfade data/ (01.11.2026) |
-| build_p2p3_dryrun.py | Dry-Run fuer P2/P3-Webquellen (Titel live, Wayback-Snapshot) | methodik/03_analyse/quellen_p2_p3.md, Webseiten, archive.org-API | data/dryrun_p2p3.csv | nein | Pfade data/ (01.11.2026) |
-| build_ragleak_excel.py | Bewertungs-Excel und Dry-Run zur RAGLeak-Nachbarschaft | arXiv-API, data/dryrun.csv, data/zotero_extras.csv, data/zotero_library.json, data/sources_verified.csv | paper_ratings.xlsx, data/dryrun_ragleak.csv | nein | Pfade data/ (01.11.2026) |
-| build_leseplan.py | Blatt "Leseplan" in paper_ratings.xlsx ergaenzen | paper_ratings.xlsx | paper_ratings.xlsx (Blatt Leseplan), Backup in cache/ | nein | 01.11.2026 |
-| zotero_push.py | Dry-Run-Zeilen in 01_Inbox anlegen (Duplikatpruefung DOI/arXiv-ID/Titel) | data/<--csv>, data/tag_vorschlag.csv, Zotero-API | Zotero (nur mit --apply) | ja (nur mit --apply) | Pfade data/ (01.11.2026) |
-| zotero_export.py | Zotero-Snapshot exportieren, Items ausserhalb dryrun.csv als Extras | Zotero-API, data/dryrun.csv | data/zotero_library.json, data/zotero_extras.csv | nein (nur Lesen) | Pfade data/ (01.11.2026) |
-| propose_tags.py | layer:-Tags nach Titel-Schluesselwoertern vorschlagen | data/zotero_library.json, data/dryrun_ragleak.csv | data/tag_vorschlag.csv | nein | Pfade data/ (01.11.2026) |
-| apply_layer_tags.py | layer:-Tags aus Vorschlag auf bestehende Zotero-Items setzen | data/tag_vorschlag.csv, Zotero-API | Zotero (nur mit --apply) | ja (nur mit --apply) | Pfade data/ (01.11.2026) |
-| apply_layer_manual.py | manuelle layer:-/scope:rand-Zuordnung (hartkodierte Item-Keys) | Zotero-API, Key aus ~/.zotero_local_key | Zotero (nur mit --apply) | ja (nur mit --apply) | 24.10.2026 |
-| ads_enrich.py | NASA-ADS-Abgleich pro arXiv-ID (Bibcode, Doctype, Venue, DOI) | data/dryrun_ragleak.csv (oder Arg 1), ADS-API, ADS_API_TOKEN | cache/ads_enrich.csv | nein | ungetestet (kein Token) |
+[Back to `tools/`](../README.md) | [Back to repository root](../../README.md)
 
-## Pipeline (Reihenfolge)
+## How to run
 
-1. Quellen: `data/sources.csv` (aus methodik/archiv/report_phase1.md); optional Suche erweitern mit `arxiv_harvest.py` / Recall pruefen mit `pilot_search.py`.
-2. verify: `verify_metadata.py` -> `data/sources_verified.csv`, Log `methodik/verify.md`.
-3. dryrun: `build_dryrun.py` -> `data/dryrun.csv`; Webquellen separat `build_p2p3_dryrun.py` -> `data/dryrun_p2p3.csv`.
-4. push: `zotero_push.py --csv <datei> --ids ...` erst als Dry-Run, nach Freigabe mit `--apply`.
-5. tags: `zotero_export.py` (Snapshot) -> `propose_tags.py` -> `data/tag_vorschlag.csv` -> `apply_layer_tags.py` bzw. `apply_layer_manual.py` (jeweils Dry-Run, dann `--apply`).
-6. excel: `build_ragleak_excel.py` -> `paper_ratings.xlsx` + `data/dryrun_ragleak.csv` (danach push wie in 4), dann `build_leseplan.py`.
+```
+python -I tools/scripts/<script>.py
+```
 
-Hinweis: `build_ragleak_excel.py` braucht den Snapshot aus `zotero_export.py` (Schritt 5); `propose_tags.py` braucht umgekehrt `dryrun_ragleak.csv`. Die Reihenfolge 5/6 ist daher in der Praxis verschraenkt. `ads_enrich.py` ist optional und steht ausserhalb der Kette.
-| check_links.py | prueft, ob alle in Markdown genannten Repo-Pfade existieren | alle *.md (ohne vendor/) | nichts (nur Ausgabe) | nein | 01.11.2026 |
-| build_screening.py | baut die Blaetter `Ich` und `KI` (gleiche Zeilen, Eingabespalten fuers Screening) in `paper_ratings.xlsx`, behaelt Handeingaben | `paper_ratings.xlsx`, `data/dryrun*.csv` | `paper_ratings.xlsx` (Backup in `cache/`) | nein | 01.11.2026 |
-| prepare_screening.py | holt Abstracts (arXiv, OpenAlex), schreibt Pakete fuer das KI-Screening | `paper_ratings.xlsx`, `cache/candidates.json`, `methodik/05_lesenotizen/` | `cache/abstracts.json`, `cache/screening_ki/in_NN.json` | nein | 01.11.2026 |
-| screening_status.py | prueft je Paket Vollstaendigkeit, Schema, Schluessel; meldet offene Zeilen | `cache/screening_ki/`, Blatt `KI` | nichts | nein | 01.11.2026 |
-| merge_screening.py | traegt KI-Ergebnisse in leere Zellen des Blatts `KI` ein, begrenzt include bei Titel/Kontext | `cache/screening_ki/out_NN.json` | `paper_ratings.xlsx` (Backup in `cache/`) | nein | 01.11.2026 |
-| apply_deep_verdicts.py | traegt Volltext-Urteile (`cache/deep/<arxiv>.json`) ins Blatt `KI` ein, alter Abstract-Wert bleibt als Vermerk | `cache/deep/*.json` | `paper_ratings.xlsx` (Backup in `cache/`) | nein | 01.11.2026 |
+- In the console set `PYTHONIOENCODING=utf-8`.
+- Paths are relative to the repo root; data lives in `01_literature/data/`, intermediate files in `cache/` (not in the repo).
+- Scripts that write to Zotero are dry runs unless `--apply` is set.
 
-## Was ist wirklich wichtig (Stand 01.11.2026, Einschätzung)
-Hängt davon ab, was du wiederholt brauchst. Nichts davon ist verschoben oder gelöscht.
+## Pipeline order
 
-| Rolle | Skripte | Warum |
+1. **Sources:** `01_literature/data/sources.csv`; extend with `arxiv_harvest.py`, check recall with `pilot_search.py`.
+2. **Verify:** `verify_metadata.py` -> `01_literature/data/sources_verified.csv`, log `01_literature/verify.md`.
+3. **Dry run:** `build_dryrun.py` -> `01_literature/data/dryrun.csv`; web sources via `build_p2p3_dryrun.py`.
+4. **Push:** `zotero_push.py` (dry run first, `--apply` after approval).
+5. **Tags:** `zotero_export.py` -> `propose_tags.py` -> `apply_layer_tags.py` / `apply_layer_manual.py`.
+6. **Excel:** `build_ragleak_excel.py` -> `01_literature/paper_ratings.xlsx`, then `build_leseplan.py`, `build_screening.py`.
+
+Steps 5 and 6 interlock in practice (`build_ragleak_excel.py` needs the snapshot from `zotero_export.py`). `ads_enrich.py` is optional.
+
+## Contents
+
+| File | Purpose | Open it when |
 |---|---|---|
-| Kern, laufend | `zotero_push.py`, `build_screening.py`, `build_leseplan.py`, `check_links.py` | Alltag: neue Quellen prüfen und anlegen, Excel-Blätter und Leseplan neu bauen, Verweise kontrollieren. Alle vier sind in der Oberfläche `app/` als Knöpfe. |
-| Kern, bei Bedarf | `arxiv_harvest.py`, `zotero_export.py` | `arxiv_harvest.py` liefert `api`/`parse` für Scout-Runden und wird von `build_ragleak_excel.py` importiert (nicht entfernen). `zotero_export.py` frischt den Snapshot `data/zotero_library.json` nach dem Sync auf. |
-| Einmalig / historisch | `build_dryrun.py`, `verify_metadata.py`, `pilot_search.py`, `build_ragleak_excel.py` | Haben die ersten 340 Quellen und die RAGLeak-Nachbarschaft erzeugt. Nur nötig, wenn ein neuer Report als Quelle kommt. |
-| Erledigt (Tags gesetzt) | `propose_tags.py`, `apply_layer_tags.py`, `apply_layer_manual.py` | `layer:`-Tags sind in Zotero. `apply_layer_manual.py` hat hartkodierte Item-Keys und liest den Key nur aus `~/.zotero_local_key`; vor erneutem Einsatz prüfen. |
-| Optional | `ads_enrich.py` | Venue/Peer-Check per NASA ADS, ungetestet, braucht `ADS_API_TOKEN`. |
+| [`tools/scripts/arxiv_harvest.py`](arxiv_harvest.py) | arXiv candidate search from a query file; also imported by `tools/scripts/build_ragleak_excel.py` (do not remove). | Scouting new papers. |
+| [`tools/scripts/pilot_search.py`](pilot_search.py) | Recall of search strings D/E/F against known sources. | Checking a search string. |
+| [`tools/scripts/verify_metadata.py`](verify_metadata.py) | Verifies metadata via arXiv API and Crossref. | After a new source list arrives. |
+| [`tools/scripts/build_dryrun.py`](build_dryrun.py) | Builds the dry-run CSV (item type, tags, target collection). | One-off, first 340 sources. |
+| [`tools/scripts/build_p2p3_dryrun.py`](build_p2p3_dryrun.py) | Dry run for P2/P3 web sources (live title, Wayback snapshot). | Adding web sources. |
+| [`tools/scripts/build_ragleak_excel.py`](build_ragleak_excel.py) | Builds the rating Excel and dry run for the RAGLeak neighbourhood. | Historical; only for a new report as source. |
+| [`tools/scripts/build_leseplan.py`](build_leseplan.py) | Adds the sheet "Leseplan" to `01_literature/paper_ratings.xlsx`. | Planning the next reading batch. |
+| [`tools/scripts/build_screening.py`](build_screening.py) | Builds sheets `Ich` and `KI` in `01_literature/paper_ratings.xlsx`, keeps manual input. | After new dry-run CSVs. |
+| [`tools/scripts/prepare_screening.py`](prepare_screening.py) | Fetches abstracts (arXiv, OpenAlex), writes packages for AI screening. | Before AI screening. |
+| [`tools/scripts/screening_status.py`](screening_status.py) | Checks each package for completeness and schema; reports open rows. | During AI screening. |
+| [`tools/scripts/merge_screening.py`](merge_screening.py) | Merges AI results into empty cells of sheet `KI`. | After AI screening. |
+| [`tools/scripts/apply_deep_verdicts.py`](apply_deep_verdicts.py) | Writes full-text verdicts into sheet `KI`. | After full-text reading. |
+| [`tools/scripts/zotero_push.py`](zotero_push.py) | Creates dry-run rows in Zotero `01_Inbox` (duplicate check by DOI/arXiv ID/title). | Pushing sources to Zotero. |
+| [`tools/scripts/zotero_export.py`](zotero_export.py) | Exports a Zotero snapshot to `01_literature/data/zotero_library.json` and `01_literature/data/zotero_extras.csv`. | After a Zotero sync. |
+| [`tools/scripts/propose_tags.py`](propose_tags.py) | Proposes `layer:` tags from title keywords. | Historical (tags already set). |
+| [`tools/scripts/apply_layer_tags.py`](apply_layer_tags.py) | Applies proposed `layer:` tags to Zotero (dry run unless `--apply`). | Historical. |
+| [`tools/scripts/apply_layer_manual.py`](apply_layer_manual.py) | Manual `layer:`/`scope:rand` assignment with hard-coded item keys. | Historical; check before reuse. |
+| [`tools/scripts/ads_enrich.py`](ads_enrich.py) | NASA ADS lookup per arXiv ID (venue, peer check); needs `ADS_API_TOKEN`, untested. | Optional. |
+| [`tools/scripts/check_links.py`](check_links.py) | Checks that every repo path named in Markdown exists. | After moving or renaming files. |
+| [`tools/scripts/build_journey.py`](build_journey.py) | Indexes git history of the thesis repos and `00_project/diary/*.md` into `05_milestones/data/journey.js` (read-only). | Feeds the milestones view. |
+| [`tools/scripts/export_data.py`](export_data.py) | Exports papers (from `01_literature/paper_ratings.xlsx`) and the CVE inventory (from `03_analysis/vektordb_cves.md`) to `05_milestones/data/` (read-only); `--cves-only` skips the papers (no `openpyxl` needed). | Feeds the milestones view. |
+| [`tools/scripts/export_library.py`](export_library.py) | Exports the Zotero snapshot `01_literature/data/zotero_library.json` and the optional `03_analysis/tool_repos_2026-12-17.json` to `05_milestones/data/library.js` (read-only). Optional `--candidates <csv>` (repeatable; default every `01_literature/data/dryrun_grey_*.csv`) adds dry-run rows not yet in Zotero as items flagged `candidate`; rows duplicating a library URL or title are skipped and counted. | Feeds the milestones Literature page. |
+| [`tools/scripts/apply_ich_to_zotero.py`](apply_ich_to_zotero.py) | Transfers decisions from sheet `Ich` (column J of `01_literature/paper_ratings.xlsx`) to Zotero: sets the `scr:` tag and moves the item from `01_Inbox` to `02_Screening/<Include, Unsicher or Exclude>`. Dry run writes `01_literature/data/dryrun_ich_zotero.csv`; Zotero only with `--apply`. | After the author has decided in sheet `Ich`. |
+| [`tools/scripts/export_redprotocol.py`](export_redprotocol.py) | Exports red-protocol attacks and thesis research sources to `05_milestones/data/attacks.js` and `05_milestones/data/research.js` (read-only; optional path to red-protocol as argument; standard library only; attack modules are parsed with `ast`, never imported). | Feeds the Attacks and Research tabs of the milestones view. |
+| [`tools/scripts/export_waves.py`](export_waves.py) | Reconstructs the literature waves (collect and read phases; hand-curated list with file references, counts computed from `01_literature/data/*.csv`, `05_milestones/data/papers.js` and `01_literature/reading-notes/`) and writes `05_milestones/data/waves.js` (read-only); method: `02_method/literature_waves.md`. | Feeds the Research waves view; re-run after a new search round or reading batch. |
 
-Vorschlag (noch nicht umgesetzt, bitte bestätigen): die Zeilen "Einmalig" und "Erledigt" nach `tools/archiv/` legen und die Pfade in `INDEX.md` und `app/` nachziehen.
-| `tools/build_journey.py` | Kern. Indexiert Git-Verlauf der BA-Repos und docs/tagebuch/*.md nach docs/data/journey.js für die Seite docs/meilensteine.html (Tagebuch, Themenkarte, Suche). Nur lesend. |
-| `tools/export_data.py` | Kern. Exportiert Papers (aus `paper_ratings.xlsx`) und das CVE-Inventar (aus `methodik/03_analyse/vektordb_cves.md`) nach `docs/data/` für den Accelerator. Nur lesend. |
+## How to update
+
+1. New script: add a row to the table above in the same change (file, purpose, when to open it).
+2. Scripts that write to Zotero must stay dry runs by default.
+3. After moving or renaming files run `python -I tools/scripts/check_links.py` from the repo root.
